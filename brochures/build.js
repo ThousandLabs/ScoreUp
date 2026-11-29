@@ -68,7 +68,7 @@ function html(a) {
   const steps4 = [
     ['Ouvre le lien', 'Ouvrez le lien', T('Scanne le QR code ci-dessous ou ouvre le lien dans Chrome (Safari sur iPhone).', 'Scannez le QR code ci-dessous ou ouvrez le lien dans Chrome (Safari sur iPhone).')],
     ['Installe l’appli', 'Installez l’appli', 'Menu (les 3 points) › « Installer l’application ». Sur iPhone : Partager › « Sur l’écran d’accueil ».'],
-    ['Essaie 48 h', 'Essayez 48 h', a.trialStep],
+    ['Essaie ' + (a.trialLabel || '48 h'), 'Essayez ' + (a.trialLabel || '48 h'), a.trialStep],
     ['Achète et active', 'Achetez et activez', T('Sur l’écran « Activer » : choisis ta formule, paie et envoie ta demande. Colle ensuite le code reçu.', 'Sur l’écran « Activer » : choisissez votre formule, payez et envoyez votre demande. Collez ensuite le code reçu.')]
   ].map((s, i) => `<div class="s4"><span class="n4">${i + 1}</span><b>${T(s[0], s[1])}</b><p>${s[2]}</p></div>`).join('');
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
@@ -149,7 +149,7 @@ h3{display:flex;align-items:center;gap:2.4mm;font:800 11pt Inter;margin:5mm 0 2.
    <li>${T('Paie par Wave avec le bouton « Payer avec Wave » de l’appli, ou par Orange Money au numéro ci-dessous (ou en espèces, en main propre).', 'Payez par Wave avec le bouton « Payer avec Wave » de l’appli, ou par Orange Money au numéro ci-dessous (ou en espèces, en main propre).')}</li>
    <li>${T('Indique le numéro qui a payé et touche « J’ai payé » : ta demande part sur WhatsApp.', 'Indiquez le numéro qui a payé et touchez « J’ai payé » : votre demande part sur WhatsApp.')}</li></ol>
    <div class="tel">71 121 65 81</div><p>${T('Ton code arrive dès que le paiement est vérifié. Groupe : une seule personne paie et envoie les identifiants de tous. Le QR code ouvre la conversation WhatsApp.', 'Votre code arrive dès que le paiement est vérifié. Groupe : une seule personne paie et envoie les codes appareil de tous. Le QR code ouvre la conversation WhatsApp.')}</p></div></div>
-  <div class="tr"><div class="tb">48 h<small>GRATUIT</small></div><div><b class="t">Essai gratuit de 48 h, sans payer</b><p>${a.trialText}</p></div></div>
+  <div class="tr"><div class="tb">${a.trialBadge || a.trialLabel || '48 h'}<small>GRATUIT</small></div><div><b class="t">Essai gratuit de ${a.trialLabel || '48 h'}, sans payer</b><p>${a.trialText}</p></div></div>
  </div>
  <div class="ft"><span><b>${a.name}</b> · Thousand Labs · ${short}</span><span>${a.foot2}</span></div>
 </section></body></html>`;
