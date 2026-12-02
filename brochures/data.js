@@ -16,7 +16,7 @@ module.exports = [
     { i: 'sparkle', t: 'Tes cours en questions', d: 'Prompt fourni, accès direct à Gemini, ChatGPT ou Claude, puis collage ou partage vers ScoreUp en une touche.' },
     { i: 'repeat', t: 'Révision éclair', d: '10 questions de toutes tes séries en un toucher, en commençant par tes erreurs à revoir aujourd’hui.' },
     { i: 'pencil', t: 'Corrigés sous contrôle', d: 'Signale une question douteuse, fais vérifier la série par une 2e IA, corrige la réponse en 2 secondes.' },
-    { i: 'book', t: 'Exercices et annales corrigés', d: 'Corrigé détaillé, avec courbes cumulatives, histogrammes et diagrammes circulaires dessinés tout seuls.' },
+    { i: 'book', t: 'Exercices et annales corrigés', d: 'Corrigé détaillé, avec courbes, histogrammes, diagrammes circulaires, diagrammes en boîte et pyramides des âges dessinés tout seuls.' },
     { i: 'cards', t: 'Motivation au quotidien', d: 'Flamme de série animée façon jeu, XP, niveaux, badges, combo, objectif du jour et joker. Chaque animation se désactive. Flashcards incluses.' },
     { i: 'target', t: 'Outils de révision au choix', n: 1, d: 'Lecture à voix haute, minuteur de sessions, « j’ai deviné », réponse d’abord, temps par question, fiche d’erreurs en PDF. Chacun s’active ou se désactive.' },
     { i: 'receipt', t: 'Écritures au journal', n: 1, d: 'Exercices de comptabilité en 3 niveaux (débutant à avancé), avec rappel de cours et correction calculée par l’appli.' }
