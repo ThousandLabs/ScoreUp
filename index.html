@@ -1189,6 +1189,7 @@ var TLL_EN={
 "Pour l’École de Management, tu reçois aussi 5 exercices corrigés de comptabilité et une annale corrigée de statistique descriptive (primes de 200 employés), à retrouver dans Annales.": "For the School of Management, you also get 5 accounting exercises with solutions and a past descriptive statistics paper with full solutions (bonuses of 200 employees), found in Past papers.",
 "L’essai gratuit passe de 48 heures à 5 jours : tu as le temps de réviser plusieurs fois avec ScoreUp avant de choisir une offre. Si ton essai a commencé il y a moins de 5 jours, il est prolongé automatiquement.": "The free trial goes from 48 hours to 5 days: you have time to revise several times with ScoreUp before choosing a plan. If your trial started less than 5 days ago, it is extended automatically.", "Nouveau pour l’École de Management : une annale corrigée de statistique descriptive (primes de 200 employés), avec ses courbes cumulatives croissante et décroissante, à faire en mode examen chronométré dans Annales.": "New for the School of Management: a past descriptive statistics paper with full solutions (bonuses of 200 employees), with its increasing and decreasing cumulative curves, to take as a timed exam in Past papers.",
 "Nouveau : une annale corrigée de statistique descriptive (primes de 200 employés, avec courbes cumulatives) a été ajoutée dans Annales.": "New: a past descriptive statistics paper with full solutions (bonuses of 200 employees, with cumulative curves) has been added to Past papers.",
+"Nouveau : une annale corrigée de statistiques descriptives (notes d’un devoir de mathématiques, avec diagramme en boîte) a été ajoutée dans Annales.": "New: a corrected past paper in descriptive statistics (marks from a maths test, with a box plot) has been added to Past papers.",
 "questions à revoir": "questions to review",
 "aujourd’hui": "today",
 "passé": "past",
@@ -2785,7 +2786,115 @@ Commentaire :
 - La moyenne (65,5) est supérieure à la médiane (53,33), qui est elle-même supérieure au mode (17,5). Cela confirme l'asymétrie à droite : quelques fortes primes (60 employés entre 100 000 et 140 000 F) tirent la moyenne vers le haut.
 - L'écart type d'environ 40 070 F est élevé par rapport à la moyenne.
 - Le CV d'environ 61 % est largement supérieur à 30 %. La série est donc très hétérogène : les primes sont très dispersées et inégalement réparties entre les employés. La moyenne est peu représentative de la série, et la médiane la résume mieux.
-P: 6`}];
+P: 6`},
+{id:"demo-stat-an2",name:"Statistiques descriptives – Annale : notes d’un devoir de mathématiques",cat:"Statistiques",kind:"an",txt:`ANNALE: Mathématiques (Statistiques descriptives) – Devoir – année non indiquée
+DUREE: 120
+EX: Exercice 3 – Notes d'un devoir de mathématiques
+Le tableau suivant représente les notes des élèves lors d'un devoir de mathématiques.
+Note (xi) | 4 | 6 | 7 | 9 | 11 | 12 | 14 | 18
+Effectif (ni) | 1 | 3 | 5 | 3 | 8 | 5 | 4 | 2
+Effectifs cumulés croissants | ... | ... | ... | ... | ... | ... | ... | ...
+Q: 1) a) Combien d'élèves comporte le groupe étudié ?
+N: 31
+C: L'effectif total est la somme des effectifs : N = 1 + 3 + 5 + 3 + 8 + 5 + 4 + 2 = 31.
+Vérification : 1 + 3 = 4 ; 4 + 5 = 9 ; 9 + 3 = 12 ; 12 + 8 = 20 ; 20 + 5 = 25 ; 25 + 4 = 29 ; 29 + 2 = 31.
+Le groupe compte 31 élèves.
+P: 1
+Q: 1) b) Déterminer la moyenne de cette classe.
+N: 10.45
+C: Formule : moyenne = (somme des ni × xi) / N.
+Produits ni × xi :
+Note | Effectif | ni × xi
+4 | 1 | 4
+6 | 3 | 18
+7 | 5 | 35
+9 | 3 | 27
+11 | 8 | 88
+12 | 5 | 60
+14 | 4 | 56
+18 | 2 | 36
+Somme des ni × xi = 4 + 18 + 35 + 27 + 88 + 60 + 56 + 36 = 324.
+Vérification : 4 + 18 = 22 ; 22 + 35 = 57 ; 57 + 27 = 84 ; 84 + 88 = 172 ; 172 + 60 = 232 ; 232 + 56 = 288 ; 288 + 36 = 324.
+Moyenne = 324 / 31 ≈ 10,45.
+La moyenne de la classe est d'environ 10,45 sur 20.
+P: 2
+Q: 1) c) Calculer la variance puis l'écart type de cette série.
+C: Formule de König-Huygens : V = (somme des ni × xi²) / N − (moyenne)².
+Produits ni × xi² :
+Note | xi² | ni × xi²
+4 | 16 | 16
+6 | 36 | 108
+7 | 49 | 245
+9 | 81 | 243
+11 | 121 | 968
+12 | 144 | 720
+14 | 196 | 784
+18 | 324 | 648
+Somme des ni × xi² = 16 + 108 + 245 + 243 + 968 + 720 + 784 + 648 = 3 732.
+Vérification : 16 + 108 = 124 ; 124 + 245 = 369 ; 369 + 243 = 612 ; 612 + 968 = 1 580 ; 1 580 + 720 = 2 300 ; 2 300 + 784 = 3 084 ; 3 084 + 648 = 3 732.
+V = 3 732 / 31 − (324 / 31)² = 120,387 − 109,236 ≈ 11,15.
+Calcul exact pour vérifier : V = (3 732 × 31 − 324²) / 31² = (115 692 − 104 976) / 961 = 10 716 / 961 ≈ 11,15.
+Écart type : σ = racine carrée de V = racine de 11,15 ≈ 3,34.
+Variance ≈ 11,15 ; écart type ≈ 3,34.
+P: 3
+Q: 2) a) Compléter le tableau pour déterminer l'effectif cumulé croissant.
+C: L'effectif cumulé croissant d'une note est la somme des effectifs de cette note et de toutes les notes plus petites.
+Note | 4 | 6 | 7 | 9 | 11 | 12 | 14 | 18
+Effectif | 1 | 3 | 5 | 3 | 8 | 5 | 4 | 2
+ECC | 1 | 4 | 9 | 12 | 20 | 25 | 29 | 31
+Calculs : 1 ; 1 + 3 = 4 ; 4 + 5 = 9 ; 9 + 3 = 12 ; 12 + 8 = 20 ; 20 + 5 = 25 ; 25 + 4 = 29 ; 29 + 2 = 31.
+Contrôle : le dernier ECC (31) est bien égal à l'effectif total.
+P: 2
+Q: 2) b) Quel est le pourcentage des élèves ayant une note inférieure ou égale à 10 ?
+N: 38.71
+C: Les notes inférieures ou égales à 10 sont 4, 6, 7 et 9. On lit l'ECC de la note 9 : 12 élèves.
+Vérification : 1 + 3 + 5 + 3 = 12.
+Pourcentage = 12 / 31 × 100 ≈ 38,71 %.
+Environ 38,71 % des élèves ont une note inférieure ou égale à 10.
+P: 2
+Q: 2) c) Quelle est la médiane de cette série statistique ?
+N: 11
+C: N = 31 est impair. La médiane est donc la valeur de rang (N + 1) / 2 = 32 / 2 = 16.
+On cherche le premier ECC supérieur ou égal à 16 : ECC de 9 = 12 (inférieur à 16) et ECC de 11 = 20 (supérieur ou égal à 16).
+La 16e valeur est donc 11.
+Me = 11.
+P: 2
+Q: 2) d) Calculer le premier et le troisième quartile de cette série statistique.
+C: Premier quartile Q1 : N / 4 = 31 / 4 = 7,75. On arrondit au rang supérieur : rang 8.
+On cherche le premier ECC supérieur ou égal à 8 : ECC de 6 = 4 (inférieur à 8) et ECC de 7 = 9 (supérieur ou égal à 8). Donc Q1 = 7.
+Troisième quartile Q3 : 3N / 4 = 93 / 4 = 23,25. On arrondit au rang supérieur : rang 24.
+On cherche le premier ECC supérieur ou égal à 24 : ECC de 11 = 20 (inférieur à 24) et ECC de 12 = 25 (supérieur ou égal à 24). Donc Q3 = 12.
+Vérification : 8e valeur, les rangs 5 à 9 correspondent à la note 7, donc Q1 = 7. 24e valeur, les rangs 21 à 25 correspondent à la note 12, donc Q3 = 12.
+Q1 = 7 et Q3 = 12.
+P: 3
+Q: 3) a) Déterminer l'écart interquartile de cette série.
+N: 5
+C: Écart interquartile = Q3 − Q1 = 12 − 7 = 5.
+Vérification : 7 + 5 = 12.
+L'écart interquartile vaut 5.
+P: 1
+Q: 3) b) Quel est l'étendue de cette série statistique ?
+N: 14
+C: Étendue = plus grande valeur − plus petite valeur = 18 − 4 = 14.
+Vérification : 4 + 14 = 18.
+L'étendue vaut 14.
+P: 1
+Q: 3) c) Représenter le diagramme en boîte de cette série.
+C: Le diagramme en boîte se construit avec 5 valeurs caractéristiques, sur un axe gradué de 0 à 20 :
+Indicateur | Valeur
+Minimum | 4
+Premier quartile Q1 | 7
+Médiane Me | 11
+Troisième quartile Q3 | 12
+Maximum | 18
+Construction :
+
+- On trace un axe horizontal gradué (notes de 0 à 20).
+- On dessine un rectangle (la boîte) de Q1 = 7 à Q3 = 12.
+- Dans la boîte, on trace un trait vertical à la médiane Me = 11.
+- On trace une moustache de 4 (minimum) à 7 (Q1), et une autre de 12 (Q3) à 18 (maximum).
+Interprétation : la boîte (largeur 5) contient environ 50 % des élèves. Comme la médiane (11) est proche de Q3 (12), les notes du milieu de la série sont plus serrées entre 11 et 12 qu'entre 7 et 11.
+P: 3`}];
 var SCHOOL_SETS=[{id:"droit-personnes",school:"droit",name:"Droit civil – Les personnes",cat:"Droit civil",txt:`Q: Qu’est-ce que la personnalité juridique ?
 A) Le droit de voter aux élections
 B) Le caractère d’une personne, tel qu’on le perçoit en société
@@ -6399,6 +6508,7 @@ function migr(){if((DB.mg||0)>=2)return;if((DB.mg||0)===1){DB.mg=2;var ox=gs("de
  var ms=mySchool();if(ms&&ms.id==="management"&&gs("demo-compta")&&!gs("demo-compta-ex")){addSets(DEMO.filter(function(d){return d.id==="demo-compta-ex"}));tmp.note="🆕 Nouveau : 5 exercices corrigés de comptabilité (chapitres 1 et 2) ont été ajoutés à tes séries."}
  save()}
 /* Mise à jour unique : annale corrigée de statistique pour l'École de Management */
+function migrAn2(){if(DB.mgAn2)return;DB.mgAn2=1;var ms=mySchool();if(ms&&ms.id==="management"&&gs("demo-compta")&&!gs("demo-stat-an2")){addSets(DEMO.filter(function(d){return d.id==="demo-stat-an2"}));if(!tmp.note)tmp.note="Nouveau : une annale corrigée de statistiques descriptives (notes d’un devoir de mathématiques, avec diagramme en boîte) a été ajoutée dans Annales."}save()}
 function migrAn(){if(DB.mgAn)return;DB.mgAn=1;var ms=mySchool();if(ms&&ms.id==="management"&&gs("demo-compta")&&!gs("demo-stat-an")){addSets(DEMO.filter(function(d){return d.id==="demo-stat-an"}));if(!tmp.note)tmp.note="Nouveau : une annale corrigée de statistique descriptive (primes de 200 employés, avec courbes cumulatives) a été ajoutée dans Annales."}save()}
 /* Quand une question est supprimée : décale favoris, révisions et erreurs */
 function reKey(sid,qi){function mv(k){var p=k.lastIndexOf(":");if(k.slice(0,p)!==sid)return k;var i=+k.slice(p+1);return i===qi?null:i>qi?sKey(sid,i-1):k}
@@ -6529,7 +6639,7 @@ function anFin(){var S=SESS;if(!S||!S.gr||S.gr.some(function(v){return v===null}
  tmp.res={S:S,s:s,sc:ok,g:g,an:{e:g20(e),t:g20(t)},rec:pb!==null&&g>pb,gm:gm};SESS=null;saveS();tmp.cf=0;view="res";R()}
 
 var V={
-home:function(){migr();migrAn();gmInit();if(!DB.nv60){DB.nv60=1;if(DB.nv50&&DB.sets.length&&!tmp.note)tmp.note="🆕 Nouveau : la flamme de ta série de jours s’anime à ta première séance du jour, avec la semaine en cours et un rappel le soir. Tu peux tout désactiver dans Réglages › Série de jours. Tout est expliqué dans le Guide.";save()}if(!DB.nv58){DB.nv58=1;if(DB.sets.length&&!ACT&&!tmp.note)tmp.note="Nouveau : l’offre Examens. Accès complet pendant 1 mois pour 2 000 F, idéal pour les partiels de décembre. L’offre à vie reste à 5 000 F, et tu peux passer de l’une à l’autre pour 3 000 F.";save()}if(!DB.nv52){DB.nv52=1;if(DB.nv50&&DB.sets.length&&!tmp.note)tmp.note="🆕 Nouveau : des outils de révision à activer dans Réglages › Outils de révision (lecture à voix haute, minuteur de sessions, « j’ai deviné », réponse d’abord, temps par question, fiche d’erreurs) et des exercices d’écritures au journal en trois niveaux. Tout est expliqué dans le Guide.";save()}if(!DB.nv50){DB.nv50=1;DB.nv46=1;if(DB.sets.length&&!tmp.note)tmp.note="🆕 Nouveau : le bouton « Suivant » reste toujours visible, tu peux masquer les détails des corrigés et glisser pour passer à la question suivante. Et pour te motiver : points XP, niveaux, badges, objectif du jour et joker de série. Tout est expliqué dans le Guide.";save()}var st=streak(),f=(tmp.f>=0&&DB.cats[tmp.f])?DB.cats[tmp.f].n:null,h="<button class='back' style='float:right;margin-right:56px' onclick='theme()'>"+(curTh()==="dark"?"Mode clair":"Mode sombre")+"</button><h1>ScoreUp</h1>"+greet()+trialBanner()+exBanner()+bkBanner();
+home:function(){migr();migrAn();migrAn2();gmInit();if(!DB.nv60){DB.nv60=1;if(DB.nv50&&DB.sets.length&&!tmp.note)tmp.note="🆕 Nouveau : la flamme de ta série de jours s’anime à ta première séance du jour, avec la semaine en cours et un rappel le soir. Tu peux tout désactiver dans Réglages › Série de jours. Tout est expliqué dans le Guide.";save()}if(!DB.nv58){DB.nv58=1;if(DB.sets.length&&!ACT&&!tmp.note)tmp.note="Nouveau : l’offre Examens. Accès complet pendant 1 mois pour 2 000 F, idéal pour les partiels de décembre. L’offre à vie reste à 5 000 F, et tu peux passer de l’une à l’autre pour 3 000 F.";save()}if(!DB.nv52){DB.nv52=1;if(DB.nv50&&DB.sets.length&&!tmp.note)tmp.note="🆕 Nouveau : des outils de révision à activer dans Réglages › Outils de révision (lecture à voix haute, minuteur de sessions, « j’ai deviné », réponse d’abord, temps par question, fiche d’erreurs) et des exercices d’écritures au journal en trois niveaux. Tout est expliqué dans le Guide.";save()}if(!DB.nv50){DB.nv50=1;DB.nv46=1;if(DB.sets.length&&!tmp.note)tmp.note="🆕 Nouveau : le bouton « Suivant » reste toujours visible, tu peux masquer les détails des corrigés et glisser pour passer à la question suivante. Et pour te motiver : points XP, niveaux, badges, objectif du jour et joker de série. Tout est expliqué dans le Guide.";save()}var st=streak(),f=(tmp.f>=0&&DB.cats[tmp.f])?DB.cats[tmp.f].n:null,h="<button class='back' style='float:right;margin-right:56px' onclick='theme()'>"+(curTh()==="dark"?"Mode clair":"Mode sombre")+"</button><h1>ScoreUp</h1>"+greet()+trialBanner()+exBanner()+bkBanner();
  if(tmp.note){h+="<div class='cd g'>"+tmp.note+"</div>";tmp.note=null}
  if(!store)h+="<div class='w'>Ce navigateur ne permet pas de sauvegarder : tes séries disparaîtront quand tu fermeras la page.</div>";else if(FULL)h+="<div class='w'>"+FULLMSG+"</div>";
  h+=progCard()+wkHome()+eclairBtn()+rvHome();
