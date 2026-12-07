@@ -1,5 +1,5 @@
 /* ScoreUp — service worker : appli disponible hors ligne, mises à jour automatiques */
-const CACHE = 'scoreup-v6.11';
+const CACHE = 'scoreup-v6.12';
 const PREFIX = 'scoreup-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png?v=tl3', './icon-512.png?v=tl3', './apple-touch-icon.png?v=tl3'];
 const EXTRA = ['./jsQR.js', './lib/pdf.js', './lib/pdf.worker.js'];
@@ -37,6 +37,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+  /* Séries par code (series/K7F2.json) : toujours en ligne, jamais gardées en cache */
+  if (path.includes('/series/')) return;
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
     if (res.ok || res.type === 'opaque') { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); }
     return res;
