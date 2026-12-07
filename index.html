@@ -7401,7 +7401,7 @@ function trialStart(){var a=+lsg("qcm_trial")||0,b=ck(),t=a&&b?Math.min(a,b):(a|
  if(!t){t=Date.now();lss("qcm_trial",String(t))}else if(t!==a)lss("qcm_trial",String(t));
  if(t!==b){try{document.cookie="su_t="+t+";max-age=31536000;path=/;SameSite=Lax"}catch(e){}}return t}
 /* Code maître : accès complet de 2 heures sur n'importe quel appareil. Seule l'empreinte (PBKDF2-SHA256) de la phrase est ici. */
-var SU_MASTER={salt:"SVAbj5UDiY_pEAClLURrqQ",it:300000,hash:"sqFGD8rd6DMBS8_19Q77EewuF2356Dl8l6mrZXLQmSg"},PASS_MS=2*3600000;
+var SU_MASTER={salt:"82rVSiWoLXO7iiAO3FmoNg",it:300000,hash:"WZUqVAzH__9SEmxhBYHl_w1SLLoKasee9skgGNnKjr8"},PASS_MS=2*3600000;
 function passLeft(){if(ACT)return 0;var u=+lsg("qcm_pass")||0,n=Date.now();return (u>n&&u<=n+PASS_MS+60000)?u-n:0}
 function okSt(st){return st==="trial"||st==="pass"}
 function suB64(s){s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
