@@ -8,7 +8,7 @@ module.exports = [
   tagline: 'Révise mieux. Progresse plus vite.',
   desc: 'L’appli de révision avec QCM, examens chronométrés, flashcards et exercices corrigés. Fonctionne hors ligne, sur ton téléphone, en français ou en anglais.',
   pills: ['Élèves', 'Étudiants', 'Préparation d’examens', 'Profs & formateurs'],
-  news: ['Essai gratuit de 5 jours', 'Flamme de série animée (désactivable)', 'Offre Examens : 2 000 F pour 1 mois', 'Outils de révision au choix'],
+  news: ['Essai gratuit de 5 jours', 'Offre Examens : 2 000 F pour 1 mois', 'Séries par lien ou par code', 'Corrigés de comptabilité'],
   features: [
     { i: 'check', t: 'QCM interactifs', d: 'Réponds, vois tout de suite si c’est juste, avec l’explication de la bonne réponse.' },
     { i: 'timer', t: 'Mode examen chronométré', d: 'Mets-toi en conditions réelles et découvre ta note à la fin.' },
@@ -16,14 +16,14 @@ module.exports = [
     { i: 'sparkle', t: 'Tes cours en questions', d: 'Prompt fourni, accès direct à Gemini, ChatGPT ou Claude, puis collage ou partage vers ScoreUp en une touche.' },
     { i: 'repeat', t: 'Révision éclair', d: '10 questions de toutes tes séries en un toucher, en commençant par tes erreurs à revoir aujourd’hui.' },
     { i: 'pencil', t: 'Corrigés sous contrôle', d: 'Signale une question douteuse, fais vérifier la série par une 2e IA, corrige la réponse en 2 secondes.' },
-    { i: 'book', t: 'Exercices et annales corrigés', d: 'Corrigé détaillé, avec courbes, histogrammes, diagrammes circulaires, diagrammes en boîte et pyramides des âges dessinés tout seuls.' },
+    { i: 'book', t: 'Exercices et annales corrigés', d: 'Corrigé détaillé, avec graphiques dessinés tout seuls, journal, comptes en T au solde calculé et bilans aux montants alignés.' },
     { i: 'cards', t: 'Motivation au quotidien', d: 'Flamme de série animée façon jeu, XP, niveaux, badges, combo, objectif du jour et joker. Chaque animation se désactive. Flashcards incluses.' },
     { i: 'target', t: 'Outils de révision au choix', n: 1, d: 'Lecture à voix haute, minuteur de sessions, « j’ai deviné », réponse d’abord, temps par question, fiche d’erreurs en PDF. Chacun s’active ou se désactive.' },
     { i: 'receipt', t: 'Écritures au journal', n: 1, d: 'Exercices de comptabilité en 3 niveaux (débutant à avancé), avec rappel de cours et correction calculée par l’appli.' }
   ],
   steps3Title: 'Réviser avec ScoreUp, en 3 étapes',
   steps3: [
-    { t: 'Choisis ton école', d: 'Importe ses séries de démarrage, ou transforme ton cours en QCM avec une IA.' },
+    { t: 'Choisis ton école', d: 'Importe ses séries de démarrage, un code de série reçu, ou transforme ton cours en QCM avec une IA.' },
     { t: 'Relis et importe', d: 'Colle ou partage le résultat dans ScoreUp. Un doute ? Signale la question ou fais vérifier la série.' },
     { t: 'Entraîne-toi', d: 'QCM pour apprendre, examen pour te tester, flashcards pour mémoriser, puis revois tes erreurs.' }
   ],
