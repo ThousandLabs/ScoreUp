@@ -91,7 +91,7 @@
       'Exporter ou partager par code': 'Export or share by code', 'Archiver': 'Archive', 'Réactiver': 'Restore', 'Modifier': 'Edit', 'Supprimer': 'Delete', 'Confirmer la suppression': 'Confirm deletion',
       'Inviter un camarade': 'Invite a classmate', 'Partager ScoreUp': 'Share ScoreUp', 'jours de suite': 'days in a row', 'XP totale': 'total XP',
       'Installer ScoreUp sur l’écran d’accueil': 'Install ScoreUp on the home screen',
-      'pour répondre': 'to answer', 'pour continuer': 'to continue', 'Entrée': 'Enter',
+      'Écritures au journal': 'Journal entries', 'Passer des écritures, trois niveaux': 'Post entries, three levels', 'pour répondre': 'to answer', 'pour continuer': 'to continue', 'Entrée': 'Enter',
       'Nouveau : une nouvelle interface, au choix. Accueil centré sur ton prochain partiel avec un bouton « Continuer », séries rangées par matière et par unité, menu « ⋯ » sur chaque série, barre d’onglets, profil et thèmes de couleur à débloquer avec ton XP. Tu choisis entre la nouvelle interface et l’interface classique dans Réglages, à tout moment.': 'New: a new look, if you want it. A home screen built around your next exam with a “Continue” button, sets organized by subject and unit, a “⋯” menu on each set, a tab bar, a profile and colour themes unlocked with your XP. Choose between the new look and the classic look in Settings, anytime.',
       'Nouveau aussi : les mises à jour au choix. Quand une nouvelle version est prête, ScoreUp te la propose : tu peux mettre à jour tout de suite, plus tard, ou rester sur ta version.': 'Also new: updates are your choice. When a new version is ready, ScoreUp offers it: update now, later, or stay on your version.',
       'Nouvelle interface et mises à jour': 'New look and updates',
@@ -316,7 +316,7 @@
         h += "</div>";
       }
       var extra = (typeof wkHome === 'function' ? wkHome() : '') + (typeof weakCard === 'function' ? weakCard() : '');
-      h += "<div class='pr-h'><b>Pour toi</b></div>" + eclairBtn()
+      h += "<div class='pr-h'><b>Pour toi</b></div>" + eclairBtn() + (typeof rvHome === 'function' ? rvHome() : '')
         + "<div class='row'><button class='btn s' onclick='go(\"ann\")'>Annales</button><button class='btn s' onclick='tmp.fq=\"\";go(\"find\")'>Rechercher</button></div>"
         + progCard() + extra;
       var nArc = DB.sets.filter(function (s) { return !setOn(s); }).length;
@@ -387,6 +387,7 @@
         ['goals', 'cal', 'Mes partiels', 'Les dates qui organisent tes révisions'], ['cats', 'tag', 'Mes matières', 'Couleurs, ordre, archives'],
         ['bk', 'save', 'Sauvegarde', 'Garder tes séries en lieu sûr'], ['reg', 'gear', 'Réglages', 'Interface, version, école, outils'],
         ['help', 'help', 'Comment faire', 'Créer des QCM avec une IA'], ['info', 'book', 'Guide', 'Tout ScoreUp expliqué']];
+      if (typeof rvOn === 'function' && rvOn('jour')) it.unshift(['jour', 'book', 'Écritures au journal', 'Passer des écritures, trois niveaux']);
       it.forEach(function (r) { h += "<button class='pr-li' onclick='go(\"" + r[0] + "\")'><span>" + ic(r[1]) + "</span><span><b>" + r[2] + "</b><small>" + r[3] + "</small></span></button>"; });
       h += "<button class='pr-li' onclick='suInvite()'><span>" + ic('user') + "</span><span><b>Inviter un camarade</b><small>Partager ScoreUp</small></span></button>";
       return h;
@@ -407,7 +408,7 @@
 
     /* ---------- Barre d'onglets, thème, nouveaux thèmes, raccourcis ---------- */
     var TABS = [['home', 'home', 'Accueil'], ['ann', 'doc', 'Annales'], ['imp', 'plus', 'Ajouter'], ['prof', 'user', 'Profil']];
-    var GROUP = { home: 'home', mat: 'home', arc: 'home', find: 'home', set: 'home', ann: 'ann', ast: 'ann', imp: 'imp', exp: 'imp', prof: 'prof', themes: 'prof', stats: 'prof', bdg: 'prof', hist: 'prof', fav: 'prof', goals: 'prof', cats: 'prof', bk: 'prof', reg: 'prof', help: 'prof', info: 'prof', ecole: 'prof' };
+    var GROUP = { jour: 'home', fiche: 'home', home: 'home', mat: 'home', arc: 'home', find: 'home', set: 'home', ann: 'ann', ast: 'ann', imp: 'imp', exp: 'imp', prof: 'prof', themes: 'prof', stats: 'prof', bdg: 'prof', hist: 'prof', fav: 'prof', goals: 'prof', cats: 'prof', bk: 'prof', reg: 'prof', help: 'prof', info: 'prof', ecole: 'prof' };
     function navHtml() {
       var a = GROUP[view];
       return "<nav class='pr-nav' aria-label='Navigation'>" + TABS.map(function (t) {

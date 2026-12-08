@@ -9,7 +9,7 @@
    • les données (séries, résultats, licence) ne sont jamais touchées : seule la version des fichiers change.
 
    À CHAQUE NOUVELLE VERSION de l'appli : augmenter le numéro de CACHE, sinon personne ne la reçoit. */
-const CACHE = 'scoreup-v6.17';
+const CACHE = 'scoreup-v6.18';
 const PREFIX = 'scoreup-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const META = 'scoreup-meta';
 const ACC = './__version-acceptee';
