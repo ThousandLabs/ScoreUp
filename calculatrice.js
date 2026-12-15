@@ -9,7 +9,9 @@
      ouvrir le clavier du téléphone ; « Copier » le met dans le presse-papiers.
    • Calcul sûr (pas d'eval) : + − × ÷, parenthèses, virgule, pourcentage (200 + 10 % = 220).
    • Historique des 10 derniers résultats ; position, taille et historique gardés sur l'appareil.
-   • Sur ordinateur : chiffres, opérateurs, Entrée, Retour arrière et Échap au clavier, quand aucune
+   • Curseur : toucher la ligne de calcul place le curseur à cet endroit (flèches pour l'ajuster) ; les
+     touches écrivent et effacent au curseur. Un opérateur seul à la fin est ignoré (3 × 3 + = 9).
+   • Sur ordinateur : chiffres, opérateurs, flèches, Entrée, Retour arrière, Suppr et Échap au clavier, quand aucune
      case n'est en cours de saisie.
    ===================================================================== */
 (function(){
@@ -17,7 +19,7 @@
   try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s&&typeof s==='object')for(var k in ST)if(s[k]!==undefined)ST[k]=s[k]}catch(e){}
   if(!Array.isArray(ST.hist))ST.hist=[];
   function sv(){try{localStorage.setItem(K,JSON.stringify(ST))}catch(e){}}
-  var EXP='',RES=null,ERR=false,JUST=false,TGT=null,W=null,FAB=null;
+  var EXP='',CUR=0,RES=null,ERR=false,JUST=false,TGT=null,W=null,FAB=null;
   function T(s){try{return (window.TLL&&TLL.lang()==='en'&&TLL.tr)?TLL.tr(s):s}catch(e){return s}}
 
   /* ---------- Icônes au trait ---------- */
@@ -28,6 +30,7 @@
     copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
     ins:'<path d="M9 10 4 15l5 5"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/>',
     back:'<path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="m18 9-6 6M12 9l6 6"/>',
+    lt:'<path d="m15 18-6-6 6-6"/>',rt:'<path d="m9 18 6-6-6-6"/>',
     grip:'<path d="M21 15 15 21M21 9 9 21"/>'};
   function ic(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>'}
 
@@ -41,7 +44,7 @@
       if('()%'.indexOf(c)>=0){t.push(c);i++;continue}
       throw 0}
     return t}
-  function calc(s){var t=toks(s),p=0;
+  function calc(s){s=String(s).replace(/[\s\u00a0\u202f]+$/,'').replace(/[+\-−*×\/÷:(]+$/,'');var t=toks(s),p=0;
     function pk(){return t[p]}
     function prim(){var x=t[p++];
       if(x==='-')return {v:-prim().v};if(x==='+')return prim();
@@ -89,8 +92,8 @@
    '.sucalc .sch b{flex:1;font-size:14px;display:flex;align-items:center;gap:6px}.sucalc .sch b svg{width:18px;height:18px}'+
    '.sucalc .sch button{background:transparent;border:0;color:#fff;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}'+
    '.sucalc .sch button:active,.sucalc .sch button.on{background:rgba(255,255,255,.2)}'+
-   '.sucalc .scd{padding:calc(6px*var(--k)) 12px calc(4px*var(--k));text-align:right;flex:none;min-width:0}'+
-   '.sucalc .sce{font-size:calc(14px*var(--k));color:var(--mu,#5d6675);min-height:1.3em;overflow-x:auto;white-space:nowrap;scrollbar-width:none}'+
+   '.sucalc .scd{padding:calc(6px*var(--k)) 12px calc(4px*var(--k));text-align:right;flex:none;min-width:0}'+'.sucalc .scl{display:flex;align-items:center;gap:4px}.sucalc .scl .sce{flex:1;min-width:0}'+'.sucalc .scar{flex:none;width:calc(30px*var(--k));height:calc(30px*var(--k));border:1px solid var(--bd,#d3d9e2);border-radius:8px;background:var(--bg,#f1f3f6);color:var(--tx,#14181f);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.sucalc .scar svg{width:calc(16px*var(--k));height:calc(16px*var(--k))}.sucalc .scar[hidden]{display:none}'+'.sucalc .sce span{display:inline-block;padding:2px 0;cursor:text}.sucalc .sce .scc{display:inline-block;width:2px;height:1.15em;margin:0 -1px;vertical-align:middle;background:var(--ac,#2447c9);animation:scblink 1s steps(1) infinite}'+'@keyframes scblink{50%{opacity:0}}'+
+   '.sucalc .sce{font-size:calc(19px*var(--k));color:var(--tx,#14181f);min-height:1.5em;overflow-x:auto;white-space:nowrap;scrollbar-width:none;touch-action:pan-x;text-align:right}.sucalc .sce.dn{color:var(--mu,#5d6675);font-size:calc(15px*var(--k))}'+
    '.sucalc .scr{font-size:calc(30px*var(--k));font-weight:700;min-height:1.25em;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-variant-numeric:tabular-nums}'+
    '.sucalc .scr.err{color:var(--ko,#b42318);font-size:calc(18px*var(--k))}'+
    '.sucalc .sca{display:flex;gap:6px;padding:0 8px 6px;flex:none}.sucalc .sca button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:calc(34px*var(--k));border-radius:10px;border:1px solid var(--bd,#d3d9e2);background:var(--bg,#f1f3f6);color:var(--tx,#14181f);font:inherit;font-size:calc(13px*var(--k));font-weight:600;cursor:pointer;padding:0 6px}'+
@@ -116,26 +119,42 @@
   function draw(){if(!W)return;W.querySelector('.scbd').innerHTML=body();W.querySelector('.schb').classList.toggle('on',HV);
     var cl=W.querySelector("[data-k='cl']");if(cl){cl.className=(EXP&&!JUST)?'fn bk':'fn'}disp()}
   function disp(){if(!W)return;var e=W.querySelector('.sce'),r=W.querySelector('.scr');
-    e.textContent=JUST?pretty(EXP)+' =':pretty(EXP);
+    if(CUR>EXP.length)CUR=EXP.length;if(CUR<0)CUR=0;var pe=pretty(EXP),hc='';
+    for(var i=0;i<=pe.length;i++){if(!JUST&&i===CUR)hc+="<i class='scc'></i>";if(i<pe.length)hc+="<span data-i='"+i+"'>"+esc(pe[i])+"</span>"}
+    e.innerHTML=JUST?esc(pe)+' =':hc;e.classList.toggle('dn',JUST);
+    W.querySelectorAll('.scar').forEach(function(b){b.hidden=JUST||!EXP});
     var v=null;if(!JUST&&EXP){try{v=calc(EXP)}catch(x){v=null}}
     if(ERR){r.textContent=T('Calcul impossible');r.className='scr err'}else{r.className='scr';r.textContent=JUST?fmt(RES):(v!==null&&/[+\-*\/%()]/.test(EXP.replace(/^-/,''))?fmt(v):(EXP?pretty(EXP):'0'))}
-    e.scrollLeft=e.scrollWidth;r.scrollLeft=r.scrollWidth;
+    var cc=e.querySelector('.scc');if(cc&&cc.scrollIntoView&&CUR<EXP.length){var er=e.getBoundingClientRect(),xr=cc.getBoundingClientRect();if(xr.left<er.left+8||xr.right>er.right-8)e.scrollLeft+=xr.left-er.left-er.width/2}else e.scrollLeft=e.scrollWidth;r.scrollLeft=r.scrollWidth;
     var cur=cv();W.querySelector('.sccp').disabled=W.querySelector('.scins').disabled=cur===null;if(cur!==null)tLbl();
     if(FAB)FAB.classList.toggle('has',!!EXP&&!ST.open)}
   /* Valeur actuelle à copier / insérer : le résultat, sinon le calcul en cours s'il est complet */
   function cv(){if(JUST&&RES!==null)return RES;if(!EXP)return null;try{return calc(EXP)}catch(x){return null}}
 
-  function press(k){ERR=false;var last=EXP.slice(-1);
-    if(k==='cl'){if(JUST||!EXP){EXP='';RES=null;JUST=false}else EXP=EXP.slice(0,-1);return draw()}
-    if(k==='ac'){EXP='';RES=null;JUST=false;return draw()}
-    if(k==='='){if(!EXP)return;try{var r=calc(EXP);RES=r;JUST=true;ST.hist.unshift({e:EXP,r:r});ST.hist=ST.hist.slice(0,10);sv()}catch(x){ERR=true}return draw()}
-    if(JUST){JUST=false;EXP=('+-*/%'.indexOf(k)>=0)?raw(RES).replace(',','.'):'';}
-    if('+-*/'.indexOf(k)>=0){if(!EXP&&k!=='-')EXP='0';else if('+-*/'.indexOf(last)>=0&&!(k==='-'&&'*/'.indexOf(last)>=0)){EXP=EXP.slice(0,-1)}EXP+=k;return draw()}
-    if(k===','){var seg=EXP.split(/[+\-*\/()%]/).pop();if(seg.indexOf('.')>=0)return;EXP+=(seg===''?'0.':'.');return draw()}
-    if(k==='%'){if(!/[\d)]$/.test(EXP))return;EXP+='%';return draw()}
-    if(k==='('){if(/[\d)%]$/.test(EXP))EXP+='*';EXP+='(';return draw()}
-    if(k===')'){var o=(EXP.match(/\(/g)||[]).length,c=(EXP.match(/\)/g)||[]).length;if(o>c&&/[\d)%]$/.test(EXP))EXP+=')';return draw()}
-    if(/\d/.test(k)){if(/[)%]$/.test(EXP))EXP+='*';if(EXP.length>60)return;EXP+=k;return draw()}}
+  /* Les touches écrivent à l'endroit du curseur (CUR) */
+  function bef(){return EXP.slice(0,CUR)}function aft(){return EXP.slice(CUR)}
+  function put(t){EXP=bef()+t+aft();CUR+=t.length}
+  function press(k){ERR=false;
+    if(k==='lt'){if(CUR>0)CUR--;return draw()}
+    if(k==='rt'){if(CUR<EXP.length)CUR++;return draw()}
+    if(k==='home'){CUR=0;return draw()}if(k==='end'){CUR=EXP.length;return draw()}
+    if(k==='cl'){if(JUST||!EXP){EXP='';CUR=0;RES=null;JUST=false}else if(CUR>0){EXP=EXP.slice(0,CUR-1)+aft();CUR--}return draw()}
+    if(k==='del'){if(!JUST&&CUR<EXP.length)EXP=bef()+EXP.slice(CUR+1);return draw()}
+    if(k==='ac'){EXP='';CUR=0;RES=null;JUST=false;return draw()}
+    if(k==='='){if(!EXP)return;try{var r=calc(EXP);RES=r;JUST=true;var ce=EXP.replace(/[+\-*\/(]+$/,'');ST.hist.unshift({e:ce,r:r});ST.hist=ST.hist.slice(0,10);sv()}catch(x){ERR=true}return draw()}
+    if(JUST){JUST=false;EXP=('+-*/%'.indexOf(k)>=0)?String(RES):'';CUR=EXP.length}
+    var b=bef(),last=b.slice(-1),nx=aft().charAt(0);
+    if(EXP.length>80&&k!=='=')return;
+    if('+-*/'.indexOf(k)>=0){
+      if(!b&&k!=='-'){if(!EXP)put('0');else return draw()}
+      else if('+-*/'.indexOf(last)>=0&&!(k==='-'&&'*/'.indexOf(last)>=0)){EXP=EXP.slice(0,CUR-1)+aft();CUR--}
+      if('+-*/'.indexOf(nx)>=0)EXP=bef()+EXP.slice(CUR+1);
+      put(k);return draw()}
+    if(k===','){var l=(b.match(/[\d.]*$/)||[''])[0],r2=(aft().match(/^[\d.]*/)||[''])[0];if((l+r2).indexOf('.')>=0)return;put(/\d$/.test(b)?'.':'0.');return draw()}
+    if(k==='%'){if(!/[\d)]$/.test(b))return;put('%');return draw()}
+    if(k==='('){put((/[\d)%]$/.test(b)?'*':'')+'(');return draw()}
+    if(k===')'){if(!/[\d)%]$/.test(b))return;put(')');return draw()}
+    if(/^\d$/.test(k)){put((/[)%]$/.test(b)?'*':'')+k);return draw()}}
 
   function insert(){var v=cv(),e=tgt();if(v===null)return;if(!e){toast(T('Touche d’abord la case à remplir, puis « Insérer ».'));return}
     var s=e.type==='number'?String(v):raw(v);
@@ -168,18 +187,19 @@
 
   function build(){css();W=document.createElement('div');W.className='sucalc';W.setAttribute('data-noic','');W.setAttribute('role','dialog');W.setAttribute('aria-label',T('Calculatrice'));
     W.innerHTML="<div class='sch'><b>"+ic('calc')+T('Calculatrice')+"</b><button type='button' class='schb' title='"+T('Historique')+"' aria-label='"+T('Historique')+"'>"+ic('hist')+"</button><button type='button' class='scmn' title='"+T('Réduire')+"' aria-label='"+T('Réduire')+"'>"+ic('min')+"</button><button type='button' class='scx' title='"+T('Fermer')+"' aria-label='"+T('Fermer')+"'>"+ic('x')+"</button></div>"+
-      "<div class='scd'><div class='sce'></div><div class='scr' aria-live='polite'>0</div></div>"+
+      "<div class='scd'><div class='scl'><button type='button' class='scar' data-k='lt' title='"+T('Curseur à gauche')+"' aria-label='"+T('Curseur à gauche')+"'>"+ic('lt')+"</button><div class='sce'></div><button type='button' class='scar' data-k='rt' title='"+T('Curseur à droite')+"' aria-label='"+T('Curseur à droite')+"'>"+ic('rt')+"</button></div><div class='scr' aria-live='polite'>0</div></div>"+
       "<div class='sca'><button type='button' class='sccp'>"+ic('copy')+T('Copier')+"</button><button type='button' class='scins'>"+ic('ins')+T('Insérer')+"</button></div><div class='sctg'></div>"+
       "<div class='scbd' style='flex:1;display:flex;flex-direction:column;min-height:0'></div><div class='scz' title='"+T('Agrandir ou réduire')+"'>"+ic('grip')+"</div>";
     document.body.appendChild(W);
     /* Toucher la calculatrice ne vole pas la case en cours et ferme le clavier du téléphone */
     W.addEventListener('pointerdown',function(e){var a=document.activeElement;if(!(e.target.closest&&e.target.closest('.sch2')))e.preventDefault();if(a&&okField(a))try{a.blur()}catch(x){}});
-    W.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;
+    W.addEventListener('click',function(e){var ex=e.target.closest&&e.target.closest('.sce');if(ex){if(!EXP)return;if(JUST){JUST=false;RES=null}var sp=e.target.closest('span[data-i]');if(sp){var rc=sp.getBoundingClientRect(),i=+sp.getAttribute('data-i');CUR=e.clientX<rc.left+rc.width/2?i:i+1}else{var ss=ex.querySelectorAll('span[data-i]'),f=ss[0];CUR=(f&&e.clientX<f.getBoundingClientRect().left)?0:EXP.length}return draw()}
+      var b=e.target.closest&&e.target.closest('button');if(!b)return;
       if(b.hasAttribute('data-k'))return press(b.getAttribute('data-k'));
-      if(b.hasAttribute('data-h')){var h=ST.hist[+b.getAttribute('data-h')];if(h){EXP=raw(h.r).replace(',','.');JUST=false;RES=null;HV=false;draw()}return}
+      if(b.hasAttribute('data-h')){var h=ST.hist[+b.getAttribute('data-h')];if(h){EXP=String(h.r);CUR=EXP.length;JUST=false;RES=null;HV=false;draw()}return}
       if(b.classList.contains('schb')){HV=!HV;return draw()}
       if(b.classList.contains('scmn'))return show(false);
-      if(b.classList.contains('scx')){EXP='';RES=null;JUST=false;HV=false;return show(false)}
+      if(b.classList.contains('scx')){EXP='';CUR=0;RES=null;JUST=false;HV=false;return show(false)}
       if(b.classList.contains('sccp'))return copy();
       if(b.classList.contains('scins'))return insert()});
     /* Appui long sur C : tout effacer */
@@ -203,13 +223,13 @@
   /* Clavier de l'ordinateur, seulement quand aucune case n'est en cours de saisie */
   document.addEventListener('keydown',function(e){if(!W||!ST.open||W.style.display==='none'||e.ctrlKey||e.metaKey||e.altKey)return;var a=document.activeElement;
     if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.isContentEditable))return;
-    var k=e.key,m={'Enter':'=','=':'=','Backspace':'cl','Delete':'ac','Escape':'esc','.':',',',':',','x':'*','X':'*','*':'*','/':'/','+':'+','-':'-','%':'%','(':'(',')':')'};
+    var k=e.key,m={'ArrowLeft':'lt','ArrowRight':'rt','Home':'home','End':'end','Enter':'=','=':'=','Backspace':'cl','Delete':'del','Escape':'esc','.':',',',':',','x':'*','X':'*','*':'*','/':'/','+':'+','-':'-','%':'%','(':'(',')':')'};
     var v=/^\d$/.test(k)?k:m[k];if(!v)return;e.preventDefault();if(v==='esc')return show(false);press(v)});
   /* Après chaque affichage de l'appli */
   try{var pv=window.rvHook;window.rvHook=function(){try{if(pv)pv.apply(this,arguments)}finally{try{sync()}catch(e){}}}}catch(e){}
   try{window.TLL_EN=window.TLL_EN||{};var en={"Calculatrice":"Calculator","Historique":"History","Réduire":"Minimise","Fermer":"Close","Copier":"Copy","Insérer":"Insert","Effacer":"Clear",
     "Agrandir ou réduire":"Resize","Case choisie":"Selected box","Touche une case, puis « Insérer »":"Tap a box, then “Insert”","Aucun calcul pour l’instant.":"No calculations yet.",
-    "Calcul impossible":"Cannot calculate","Résultat inséré":"Result inserted","Résultat copié":"Result copied","Touche d’abord la case à remplir, puis « Insérer ».":"First tap the box to fill, then “Insert”.","Montant":"Amount","Libellé":"Label"};
+    "Calcul impossible":"Cannot calculate","Curseur à gauche":"Cursor left","Curseur à droite":"Cursor right","Résultat inséré":"Result inserted","Résultat copié":"Result copied","Touche d’abord la case à remplir, puis « Insérer ».":"First tap the box to fill, then “Insert”.","Montant":"Amount","Libellé":"Label"};
     for(var k2 in en)if(!TLL_EN[k2])TLL_EN[k2]=en[k2]}catch(e){}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);else setTimeout(sync,0);
 })();
