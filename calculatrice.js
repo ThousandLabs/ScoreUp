@@ -22,7 +22,7 @@
      clavier, quand aucune case n'est en cours de saisie.
    ===================================================================== */
 (function(){
-  var K='su_calc',ST={x:null,y:null,w:280,h:460,open:false,fy:55,hist:[]};
+  var K='su_calc',ST={x:null,y:null,w:280,h:460,lx:null,ly:null,lw:null,lh:null,open:false,fy:55,hist:[]};
   try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s&&typeof s==='object')for(var k in ST)if(s[k]!==undefined)ST[k]=s[k]}catch(e){}
   if(!Array.isArray(ST.hist))ST.hist=[];
   function sv(){try{localStorage.setItem(K,JSON.stringify(ST))}catch(e){}}
@@ -164,6 +164,11 @@
    '.sucalc .sch2 small{display:block;color:var(--mu,#5d6675);font-size:calc(12px*var(--k))}.sucalc .sch2 b{font-size:calc(17px*var(--k))}.sucalc .sch2 p{color:var(--mu,#5d6675);text-align:center;font-size:13px}'+
    '.sucalc .scz{position:absolute;right:0;bottom:0;width:30px;height:30px;cursor:nwse-resize;color:var(--mu,#5d6675);display:flex;align-items:flex-end;justify-content:flex-end;padding:3px}.sucalc .scz svg{width:18px;height:18px}'+
    '.sucflash{outline:3px solid var(--ok,#17794a)!important;outline-offset:1px;transition:outline-color .6s}'+
+   /* Téléphone à l'horizontale : deux colonnes */
+   '.sucalc.land{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto 1fr auto auto;min-height:0}'+
+   '.sucalc.land .sch{grid-column:1/-1}.sucalc.land .scd{grid-column:1;grid-row:2;align-self:center}.sucalc.land .sca{grid-column:1;grid-row:3}'+
+   '.sucalc.land .sctg{grid-column:1;grid-row:4;white-space:normal}.sucalc.land .scbd{grid-column:2;grid-row:2/5;padding-top:8px}'+
+   '.sucfab{right:env(safe-area-inset-right,0px)}'+
    '@media print{.sucalc,.sucfab{display:none!important}}';
    document.head.appendChild(st)}
 
@@ -265,12 +270,19 @@
     function fb(){try{var t=document.createElement('textarea');t.value=s;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done()}catch(x){toast(s)}}}
   function toast(m){try{suToast(m)}catch(e){}}
   function vw(){return window.innerWidth||document.documentElement.clientWidth}function vh(){return window.innerHeight||document.documentElement.clientHeight}
-  function fit(){if(!W)return;var mw=Math.max(220,vw()-8),mh=Math.max(320,vh()-8);
-    ST.w=Math.min(Math.max(ST.w,220),mw);ST.h=Math.min(Math.max(ST.h,320),mh);
-    if(ST.x===null){ST.x=vw()-ST.w-48;ST.y=Math.max(8,(vh()-ST.h)/2)}
-    ST.x=Math.min(Math.max(ST.x,4),vw()-ST.w-4);ST.y=Math.min(Math.max(ST.y,4),vh()-ST.h-4);
-    W.style.left=ST.x+'px';W.style.top=ST.y+'px';W.style.width=ST.w+'px';W.style.height=ST.h+'px';
-    W.style.setProperty('--k',Math.max(.8,Math.min(2.6,Math.min(ST.w/280,ST.h/460))).toFixed(3))}
+  /* Téléphone à l'horizontale : écran plus large que haut et peu de hauteur. La calculatrice passe
+     alors sur deux colonnes (affichage à gauche, touches à droite) et garde sa propre position et sa
+     propre taille, pour retrouver celles de la verticale quand on retourne le téléphone. */
+  function land(){return vw()>vh()&&vh()<520}
+  function ks(){return land()?['lx','ly','lw','lh']:['x','y','w','h']}
+  function fit(){if(!W)return;var L=land(),k=ks(),X=k[0],Y=k[1],Wd=k[2],Hd=k[3];W.classList.toggle('land',L);
+    if(L){if(ST[Wd]===null)ST[Wd]=Math.min(480,vw()-56);if(ST[Hd]===null)ST[Hd]=Math.min(330,vh()-16)}
+    var mw=Math.max(220,vw()-8),mh=L?vh()-8:Math.max(320,vh()-8),nw=L?Math.min(360,mw):220,nh=L?Math.min(200,mh):320;
+    ST[Wd]=Math.min(Math.max(ST[Wd],nw),mw);ST[Hd]=Math.min(Math.max(ST[Hd],nh),mh);
+    if(ST[X]===null){ST[X]=vw()-ST[Wd]-48;ST[Y]=Math.max(8,(vh()-ST[Hd])/2)}
+    ST[X]=Math.min(Math.max(ST[X],4),vw()-ST[Wd]-4);ST[Y]=Math.max(4,Math.min(ST[Y],vh()-ST[Hd]-4));
+    W.style.left=ST[X]+'px';W.style.top=ST[Y]+'px';W.style.width=ST[Wd]+'px';W.style.height=ST[Hd]+'px';
+    W.style.setProperty('--k',Math.max(.8,Math.min(2.6,L?Math.min(ST[Wd]/480,ST[Hd]/300):Math.min(ST[Wd]/280,ST[Hd]/460))).toFixed(3))}
 
   /* Glisser (déplacer, redimensionner, languette) avec la souris, le doigt ou le stylet du tableau */
   function drag(el,move,end){el.addEventListener('pointerdown',function(e){if(e.button>0)return;if(e.target.closest&&e.target.closest('.sch button'))return;e.preventDefault();var x0=e.clientX,y0=e.clientY,mv=false;
@@ -309,8 +321,8 @@
     /* Appui long sur C : tout effacer */
     var lt=null;W.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest("[data-k='cl']"))lt=setTimeout(function(){lt=null;press('ac')},550)});
     ['pointerup','pointercancel','pointerleave'].forEach(function(n){W.addEventListener(n,function(){if(lt){clearTimeout(lt);lt=null}})});
-    drag(W.querySelector('.sch'),function(s,dx,dy){if(!s)return {x:ST.x,y:ST.y};ST.x=s.x+dx;ST.y=s.y+dy;fit()});
-    drag(W.querySelector('.scz'),function(s,dx,dy){if(!s)return {w:ST.w,h:ST.h};ST.w=s.w+dx;ST.h=s.h+dy;fit()});
+    drag(W.querySelector('.sch'),function(s,dx,dy){var k=ks();if(!s)return {x:ST[k[0]],y:ST[k[1]]};ST[k[0]]=s.x+dx;ST[k[1]]=s.y+dy;fit()});
+    drag(W.querySelector('.scz'),function(s,dx,dy){var k=ks();if(!s)return {w:ST[k[2]],h:ST[k[3]]};ST[k[2]]=s.w+dx;ST[k[3]]=s.h+dy;fit()});
     fit();draw()}
   function buildFab(){css();FAB=document.createElement('button');FAB.type='button';FAB.className='sucfab';FAB.setAttribute('data-noic','');FAB.setAttribute('aria-label',T('Calculatrice'));FAB.title=T('Calculatrice');FAB.innerHTML=ic('calc');
     FAB.style.top=ST.fy+'%';document.body.appendChild(FAB);

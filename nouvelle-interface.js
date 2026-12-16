@@ -237,7 +237,9 @@
       + ".pr-sh label{display:block;font-weight:700;margin:14px 0 6px}.pr-sh .row{gap:8px}"
       + ".pr-kb{font-size:13px;color:var(--mu);margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px}.pr-kb kbd{display:inline-block;min-width:20px;padding:1px 6px;margin-right:4px;border:1px solid var(--bd);border-bottom-width:2px;border-radius:6px;background:var(--cd);color:var(--tx);font:600 12px ui-monospace,Menlo,Consolas,monospace;text-align:center}"
       + "html.pr .row .btn{min-width:0;padding-left:6px;padding-right:6px;font-size:14px;letter-spacing:0}"
-      + "@media (max-width:360px){.pr-g{grid-template-columns:1fr}}";
+      + "@media (max-width:360px){.pr-g{grid-template-columns:1fr}}"
+      /* Téléphone à l'horizontale : barre d'onglets plus basse (icône et nom côte à côte) pour laisser la place au contenu */
+      + "@media (orientation:landscape) and (max-height:520px){.pr-nav{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}.pr-nav button{flex-direction:row;justify-content:center;gap:6px;font-size:12.5px}.pr-nav span{width:38px;height:28px}html.pr #app{padding-bottom:84px}}";
     var stl = document.createElement('style'); stl.id = 'pr-css'; stl.textContent = css; document.head.appendChild(stl);
 
     /* ---------- Outils ---------- */
