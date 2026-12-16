@@ -287,8 +287,8 @@
   /* Glisser (déplacer, redimensionner, languette) avec la souris, le doigt ou le stylet du tableau */
   function drag(el,move,end){el.addEventListener('pointerdown',function(e){if(e.button>0)return;if(e.target.closest&&e.target.closest('.sch button'))return;e.preventDefault();var x0=e.clientX,y0=e.clientY,mv=false;
     try{el.setPointerCapture(e.pointerId)}catch(x){}var s=move(null);
-    function m(ev){var dx=ev.clientX-x0,dy=ev.clientY-y0;if(Math.abs(dx)+Math.abs(dy)>4)mv=true;if(mv)move(s,dx,dy)}
-    function u(){el.removeEventListener('pointermove',m);el.removeEventListener('pointerup',u);el.removeEventListener('pointercancel',u);sv();if(end)end(mv)}
+    function m(ev){var dx=ev.clientX-x0,dy=ev.clientY-y0;if(Math.abs(dx)+Math.abs(dy)>14)mv=true;if(mv)move(s,dx,dy)}
+    function u(){if(mv)el._sudrag=Date.now();el.removeEventListener('pointermove',m);el.removeEventListener('pointerup',u);el.removeEventListener('pointercancel',u);sv();if(end)end(mv)}
     el.addEventListener('pointermove',m);el.addEventListener('pointerup',u);el.addEventListener('pointercancel',u)})}
 
   /* Toucher la ligne de calcul : curseur avant ou après le caractère touché, dans le carré touché, ou au bout */
@@ -326,9 +326,10 @@
     fit();draw()}
   function buildFab(){css();FAB=document.createElement('button');FAB.type='button';FAB.className='sucfab';FAB.setAttribute('data-noic','');FAB.setAttribute('aria-label',T('Calculatrice'));FAB.title=T('Calculatrice');FAB.innerHTML=ic('calc');
     FAB.style.top=ST.fy+'%';document.body.appendChild(FAB);
-    FAB.addEventListener('click',function(e){if(e.detail===0)show(!ST.open)});
+    /* Ouverture au « clic » (souris, doigt, stylet, clavier), sauf juste après un vrai glissement : marche aussi sur les tableaux interactifs dont le navigateur gère mal les événements tactiles */
+    FAB.addEventListener('click',function(){if(FAB._sudrag&&Date.now()-FAB._sudrag<600)return;show(!ST.open)});
     FAB.addEventListener('pointerdown',function(){var a=document.activeElement;if(a&&okField(a))try{a.blur()}catch(x){}});
-    drag(FAB,function(s,dx,dy){if(!s)return {y:ST.fy};ST.fy=Math.min(90,Math.max(10,s.y+dy/vh()*100));FAB.style.top=ST.fy+'%'},function(mv){if(!mv)show(!ST.open)})}
+    drag(FAB,function(s,dx,dy){if(!s)return {y:ST.fy};ST.fy=Math.min(90,Math.max(10,s.y+dy/vh()*100));FAB.style.top=ST.fy+'%'},null)}
   function show(on){ST.open=!!on;sv();if(on){if(!W)build();W.style.display='flex';fit();draw()}else if(W)W.style.display='none';if(FAB)FAB.classList.toggle('has',!!ROOT.length&&!ST.open)}
 
   /* Activée ? (option des outils de révision ; cachée sur l'écran d'activation et l'accueil de départ) */
