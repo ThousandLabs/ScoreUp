@@ -9,7 +9,7 @@
    • les données (séries, résultats, licence) ne sont jamais touchées : seule la version des fichiers change.
 
    À CHAQUE NOUVELLE VERSION de l'appli : augmenter le numéro de CACHE, sinon personne ne la reçoit. */
-const CACHE = 'scoreup-v6.38';
+const CACHE = 'scoreup-v6.39';
 const PREFIX = 'scoreup-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const META = 'scoreup-meta';
 const ACC = './__version-acceptee';
@@ -24,6 +24,16 @@ const getAcc = () => caches.open(META).then(c => c.match(ACC)).then(r => r ? r.t
 const setAcc = v => caches.open(META).then(c => c.put(ACC, new Response(v)));
 /* Le cache réellement servi : la version acceptée si elle existe encore, sinon la version actuelle */
 const served = () => getAcc().then(a => a && a !== CACHE ? caches.has(a).then(h => h ? a : CACHE) : CACHE);
+
+/* Écran d'activation d'une ancienne version : elle n'y propose jamais la mise à jour. Une personne dont l'essai est fini
+   resterait donc bloquée sur une version qui ne connaît pas les nouveaux codes. On ajoute la proposition à cet écran,
+   et seulement là ; rien ne change sans un appui sur le bouton. */
+const AIDE = `<script>(function(){setInterval(function(){var g=document.querySelector('.gt'),c=navigator.serviceWorker&&navigator.serviceWorker.controller;
+if(!g||!c||document.getElementById('majg'))return;var d=document.createElement('div');d.id='majg';d.className='cd';
+d.innerHTML="<b>Une nouvelle version de ScoreUp est prête</b><p class='mu'>Mets à jour avant d’entrer un nouveau code. Tes séries et tes résultats sont conservés.</p><button class='btn' type='button'>Mettre à jour</button>";
+d.querySelector('button').onclick=function(){var h=new MessageChannel();h.port1.onmessage=function(){location.reload()};c.postMessage({t:'accept'},[h.port2])};
+g.insertBefore(d,g.children[1]||null)},800)})()<\/script>`;
+const avecAide = m => m.text().then(h => new Response(h.includes('</body>') ? h.replace(/<\/body>(?![\s\S]*<\/body>)/, () => AIDE + '</body>') : h + AIDE, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c =>
@@ -64,7 +74,7 @@ self.addEventListener('fetch', e => {
   }
   /* La page de l'appli : celle de la version acceptée (instantané, même hors ligne) */
   if (r.mode === 'navigate' && (path.endsWith('/') || path.endsWith('/index.html'))) {
-    e.respondWith(served().then(v => caches.open(v)).then(c => c.match('./index.html').then(m => m || c.match('./')))
+    e.respondWith(served().then(v => caches.open(v).then(c => c.match('./index.html').then(m => m || c.match('./'))).then(m => m && v !== CACHE ? avecAide(m) : m))
       .then(m => m || fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
         if (res.ok && !res.redirected && res.type === 'basic') { const cp = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', cp)); }
         return res;
