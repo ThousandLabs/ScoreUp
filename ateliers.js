@@ -17,8 +17,8 @@ var AT = [];
   function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function one(L) { return L[rnd(0, L.length - 1)]; }
   function some(L, n) { return shuf(L).slice(0, n); }
-  function F(v, d) { d = d == null ? 2 : d; var p = Math.pow(10, d), r = Math.round((v + (v < 0 ? -1 : 1) * 1e-9) * p) / p; return r.toLocaleString('fr-FR', { maximumFractionDigits: d }).replace(/[\u202f\u00a0]/g, ' '); }
-  function M(v) { return F(v, 0) + ' F'; }
+  function F(v, d) { d = d == null ? 2 : d; var p = Math.pow(10, d), r = Math.round((v + (v < 0 ? -1 : 1) * 1e-9) * p) / p; return r.toLocaleString('fr-FR', { maximumFractionDigits: d }).replace(/[\u202f\u00a0]/g, '\u00a0'); }
+  function M(v) { return F(v, 0) + '\u00a0F'; }
   function r2(v) { return Math.round(v * 100) / 100; }
   function P(s) { return '<p>' + s + '</p>'; }
   function T(head, rows) { return "<div class='tw'><table>" + (head ? '<tr>' + head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>' : '') + rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>'; }
