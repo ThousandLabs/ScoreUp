@@ -8,22 +8,24 @@ module.exports = [
   tagline: 'Révise mieux. Progresse plus vite.',
   desc: 'L’appli de révision avec QCM, examens chronométrés, flashcards et exercices corrigés. Fonctionne hors ligne, sur ton téléphone, en français ou en anglais.',
   pills: ['Élèves', 'Étudiants', 'Préparation d’examens', 'Profs & formateurs'],
-  news: ['Essai gratuit de 5 jours', 'Offre Examens : 2 000 F pour 1 mois', 'Séries par lien ou par code', 'Corrigés de comptabilité'],
+  news: ['82 séries prêtes', '21 ateliers', 'Contenus selon ta filière', 'Essai gratuit de 5 jours'],
   features: [
     { i: 'check', t: 'QCM interactifs', d: 'Réponds, vois tout de suite si c’est juste, avec l’explication de la bonne réponse.' },
     { i: 'timer', t: 'Mode examen chronométré', d: 'Mets-toi en conditions réelles et découvre ta note à la fin.' },
-    { i: 'school', t: 'Les séries de ton école', d: 'Choisis ton école (Management, Droit, Ingénieurs, Digital Campus, Madiba) : 5 séries de 20 QCM niveau L1, prêtes à réviser.' },
+    { i: 'school', t: 'Le catalogue de ta filière', n: 1, d: 'Choisis ton école de l’ISM puis ta filière : 82 séries de 20 QCM au total, classées pour toi. Filière absente ? Écris son nom, ScoreUp propose les contenus les plus proches.' },
     { i: 'sparkle', t: 'Tes cours en questions', d: 'Prompt fourni, accès direct à Gemini, ChatGPT ou Claude, puis collage ou partage vers ScoreUp en une touche.' },
     { i: 'repeat', t: 'Révision éclair', d: '10 questions de toutes tes séries en un toucher, en commençant par tes erreurs à revoir aujourd’hui.' },
     { i: 'pencil', t: 'Corrigés sous contrôle', d: 'Signale une question douteuse, fais vérifier la série par une 2e IA, corrige la réponse en 2 secondes.' },
     { i: 'book', t: 'Exercices et annales corrigés', d: 'Corrigé détaillé, avec graphiques dessinés tout seuls, journal, comptes en T au solde calculé et bilans aux montants alignés.' },
     { i: 'cards', t: 'Motivation au quotidien', d: 'Flamme de série animée façon jeu, XP, niveaux, badges, combo, objectif du jour et joker. Chaque animation se désactive. Flashcards incluses.' },
-    { i: 'target', t: 'Outils de révision au choix', n: 1, d: 'Lecture à voix haute, minuteur de sessions, « j’ai deviné », réponse d’abord, temps par question, fiche d’erreurs en PDF. Chacun s’active ou se désactive.' },
-    { i: 'receipt', t: 'Écritures au journal', n: 1, d: 'Exercices de comptabilité en 3 niveaux (débutant à avancé), avec rappel de cours et correction calculée par l’appli.' }
+    { i: 'target', t: 'Outils de révision au choix', d: 'Lecture à voix haute, minuteur de sessions, « j’ai deviné », réponse d’abord, temps par question, fiche d’erreurs en PDF. Chacun s’active ou se désactive.' },
+    { i: 'receipt', t: 'Comptabilité et statistiques', d: 'Écritures au journal en 3 niveaux, cycle comptable du bilan d’ouverture au bilan de clôture, et tableaux de statistique à remplir.' },
+    { i: 'flask', t: 'Des ateliers pour chaque école', n: 1, d: 'Exercices renouvelés et corrigés : algorithmes, SQL, adresses IP, HTML et CSS, cas pratiques de droit, calculs de gestion, logistique, RH, marketing digital…' },
+    { i: 'list', t: 'Examen blanc et aide simple', n: 1, d: 'Compose un examen à partir de plusieurs séries. Réglages rangés par rubrique, aide avec recherche et explication sur chaque page.' }
   ],
   steps3Title: 'Réviser avec ScoreUp, en 3 étapes',
   steps3: [
-    { t: 'Choisis ton école', d: 'Importe ses séries de démarrage, un code de série reçu, ou transforme ton cours en QCM avec une IA.' },
+    { t: 'Choisis ton école et ta filière', d: 'Ajoute les séries du catalogue, un code de série reçu, ou transforme ton cours en QCM avec une IA.' },
     { t: 'Relis et importe', d: 'Colle ou partage le résultat dans ScoreUp. Un doute ? Signale la question ou fais vérifier la série.' },
     { t: 'Entraîne-toi', d: 'QCM pour apprendre, examen pour te tester, flashcards pour mémoriser, puis revois tes erreurs.' }
   ],
