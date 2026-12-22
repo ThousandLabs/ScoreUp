@@ -95,8 +95,8 @@
       'Nouveau : une nouvelle interface, au choix. Accueil centré sur ton prochain partiel avec un bouton « Continuer », séries rangées par matière et par unité, menu « ⋯ » sur chaque série, barre d’onglets, profil et thèmes de couleur à débloquer avec ton XP. Tu choisis entre la nouvelle interface et l’interface classique dans Réglages, à tout moment.': 'New: a new look, if you want it. A home screen built around your next exam with a “Continue” button, sets organized by subject and unit, a “⋯” menu on each set, a tab bar, a profile and colour themes unlocked with your XP. Choose between the new look and the classic look in Settings, anytime.',
       'Nouveau aussi : les mises à jour au choix. Quand une nouvelle version est prête, ScoreUp te la propose : tu peux mettre à jour tout de suite, plus tard, ou rester sur ta version.': 'Also new: updates are your choice. When a new version is ready, ScoreUp offers it: update now, later, or stay on your version.',
       'Nouvelle interface et mises à jour': 'New look and updates',
-      'Dans Réglages › Interface, choisis la nouvelle interface ou l’interface classique. Tes séries, tes résultats, ton XP et ta licence sont les mêmes dans les deux.': 'In Settings › Interface, choose the new look or the classic look. Your sets, results, XP and licence are the same in both.',
-      'Quand une nouvelle version de ScoreUp est prête, l’appli te la propose : « Mettre à jour » (instantané), « Plus tard » ou « Rester sur ma version ». Tu retrouves ce choix dans Réglages › Version de l’appli.': 'When a new version of ScoreUp is ready, the app offers it: “Update” (instant), “Later” or “Stay on my version”. You will find this choice in Settings › App version.'
+      'Dans Réglages › Affichage, choisis la nouvelle interface ou l’interface classique. Tes séries, tes résultats, ton XP et ta licence sont les mêmes dans les deux.': 'In Settings › Interface, choose the new look or the classic look. Your sets, results, XP and licence are the same in both.',
+      'Quand une nouvelle version de ScoreUp est prête, l’appli te la propose : « Mettre à jour » (instantané), « Plus tard » ou « Rester sur ma version ». Tu retrouves ce choix dans Réglages › Données et installation.': 'When a new version of ScoreUp is ready, the app offers it: “Update” (instant), “Later” or “Stay on my version”. You will find this choice in Settings › App version.'
     };
     for (var k in EN) window.TLL_EN[k] = EN[k];
   } catch (e) { }
@@ -388,8 +388,8 @@
         ['stats', 'chart', 'Statistiques', 'Réussite, semaine, calendrier'], ['bdg', 'medal', 'Mes badges', 'Ce que tu as déjà débloqué'],
         ['hist', 'hist', 'Historique', 'Tes dernières séances'], ['fav', 'star', 'Favoris', 'Les questions que tu as gardées'],
         ['goals', 'cal', 'Mes partiels', 'Les dates qui organisent tes révisions'], ['cats', 'tag', 'Mes matières', 'Couleurs, ordre, archives'],
-        ['bk', 'save', 'Sauvegarde', 'Garder tes séries en lieu sûr'], ['reg', 'gear', 'Réglages', 'Interface, version, école, outils'],
-        ['help', 'help', 'Comment faire', 'Créer des QCM avec une IA'], ['info', 'book', 'Guide', 'Tout ScoreUp expliqué']];
+        ['bk', 'save', 'Sauvegarde', 'Garder tes séries en lieu sûr'], ['reg', 'gear', 'Réglages', 'Profil, révision, affichage, licence'],
+        ['info', 'help', 'Aide et guide', 'Créer des QCM, réponses à tes questions']];
       if (typeof rvOn === 'function' && rvOn('jour')) it.unshift(['jour', 'book', 'Écritures au journal', 'Passer des écritures, trois niveaux']);
       it.forEach(function (r) { h += "<button class='pr-li' onclick='go(\"" + r[0] + "\")'><span>" + ic(r[1]) + "</span><span><b>" + r[2] + "</b><small>" + r[3] + "</small></span></button>"; });
       h += "<button class='pr-li' onclick='suInvite()'><span>" + ic('user') + "</span><span><b>Inviter un camarade</b><small>Partager ScoreUp</small></span></button>";
