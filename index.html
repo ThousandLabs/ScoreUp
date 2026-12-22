@@ -265,7 +265,7 @@ var TLL=(function(){
     patchDates();patchDialogs();
     if(document.body)apply();else document.addEventListener('DOMContentLoaded',apply);
   }
-  var TLL={lang:function(){return L},set:set,tr:tr,switcher:switcher,refresh:function(){if(L==='en')walk(document.body)},onchange:null};
+  var TLL={lang:function(){return L},set:set,tr:tr,switcher:switcher,maj:function(){ready=false;D={};P=[];SUB=null;SUBK={}},refresh:function(){if(L==='en')walk(document.body)},onchange:null};
   TLL._init=init;
   return TLL;
 })();
