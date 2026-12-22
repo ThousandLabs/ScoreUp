@@ -36,7 +36,7 @@
 
   /* Filière saisie à la main : mots reconnus → filières les plus proches. L'ordre va du plus précis au plus général. */
   var MOTS = [
-    [/iage|miage|informatique.*gestion|gestion.*informatique/, 'Informatique appliquée à la gestion (IAGE)'], [/cyber|securite.*(info|reseau|system)|hack/, 'Sécurité des systèmes d’information'], [/market\w*.*(digital|numeri|web)|(digital|web)\w* market|e-?commerce/, 'Marketing digital'], [/commun\w*.*(digital|numeri|web)|community|reseaux sociaux/, 'Communication digitale'], [/projet.*(digital|numeri|web)/, 'Gestion de projet digital'],
+    [/\biage\b|miage|informatique.*gestion|gestion.*informatique/, 'Informatique appliquée à la gestion (IAGE)'], [/cyber|securite.*(info|reseau|system)|hack/, 'Sécurité des systèmes d’information'], [/market\w*.*(digital|numeri|web)|(digital|web)\w* market|e-?commerce/, 'Marketing digital'], [/commun\w*.*(digital|numeri|web)|community|reseaux sociaux/, 'Communication digitale'], [/projet.*(digital|numeri|web)/, 'Gestion de projet digital'],
     [/\bweb\b|mobile|front|full ?stack/, 'Développement web et mobile'], [/design|\bux\b|\bui\b|graphi|infograph/, 'Webdesign et UX/UI'], [/multimedia|audiovisu|video|cinema|animation|photo/, 'Création multimédia'],
     [/data|donnees|intelligence artificielle|\bia\b|actuari|machine learning/, 'Big data et actuariat'], [/electro|telecom|robot|automat|embarqu/, 'Électronique et télécommunications'], [/mathemat|econometr|statisti/, 'Mathématiques appliquées et économétrie'], [/reseau(?!x sociaux)|systeme|cloud/, 'Réseaux et systèmes'], [/logiciel|program|developp?eu|informati|\bcode/, 'Génie logiciel'],
     [/notari|patrimoin|immobili/, 'Droit notarial et gestion du patrimoine'], [/mari(t|n)|portuair|douan/, 'Droit maritime et activités portuaires'], [/energ|\bmine|petrol|\bgaz\b/, 'Droit de l’énergie et des mines'], [/marches? publi/, 'Passation des marchés publics'], [/contentieux|recouvr/, 'Contentieux et recouvrement'], [/administration publi|secteur public|\bena\b/, 'Administration publique'], [/fiscal|droit.*affaire|juri\w* .*(affaire|entrepri)/, 'Droit des affaires et fiscalité'], [/droit|jurid|juris|penal|magistrat|avocat|barreau/, 'Droit privé fondamental'],
@@ -108,9 +108,11 @@
   window.catCharge = charge;
   function rech(x) { return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   /* f : nom d'une filière, « * » pour la filière saisie à la main, vide pour toutes */
+  /* Séries d'une école utiles aussi à une filière d'une autre école */
+  var IG = ['Informatique appliquée à la gestion (IAGE)', 'Management et technologies'], EXT = { 'demo-compta': IG, 'demo-stats': IG.concat('Big data et actuariat'), 'demo-management': IG, 'demo-marketing': IG };
   function choix(e, f) {
     var p = atProf(), P = (f === '*' ? (p ? p.p : []) : f ? [f] : []).map(function (x) { return PROCHE[x] || x; });
-    return CAT.filter(function (x) { var ec = !e || x.ec.indexOf(e) >= 0; if (!P.length) return ec; return x.fil ? (ec || f === '*') && P.some(function (y) { return x.fil.indexOf(y) >= 0; }) : ec; });
+    return CAT.filter(function (x) { var ec = !e || x.ec.indexOf(e) >= 0; if (!P.length) return ec; if ((!e || e === 'ingenieurs' || f === '*') && EXT[x.id] && EXT[x.id].some(function (y) { return P.indexOf(y) >= 0; })) return true; return x.fil ? (ec || f === '*') && P.some(function (y) { return x.fil.indexOf(y) >= 0; }) : ec; });
   }
   function lis() {
     var c = tmp.ct, w = rech(c.q || '').trim();
@@ -152,7 +154,7 @@
     return h + "<div id='ctl'>" + liste() + '</div>';
   };
   var imOld = V.imp;
-  V.imp = function () { var h = imOld(), i = h.indexOf('</h1>'); return tmp.shr ? h : h.slice(0, i + 5) + "<div class='cd'><b>📚 Catalogue</b><p class='mu'>75 séries toutes prêtes, par école et par filière.</p><button class='btn s' onclick='go(\"cata\")'>Ouvrir le catalogue</button></div>" + h.slice(i + 5); };
+  V.imp = function () { var h = imOld(), i = h.indexOf('</h1>'); return tmp.shr ? h : h.slice(0, i + 5) + "<div class='cd'><b>📚 Catalogue</b><p class='mu'>82 séries toutes prêtes, par école et par filière.</p><button class='btn s' onclick='go(\"cata\")'>Ouvrir le catalogue</button></div>" + h.slice(i + 5); };
   var ecOld = V.ecole;
   V.ecole = function () { var h = ecOld(); if (tmp.ec) h += "<p class='mu'>Après ce choix, le « Catalogue » te propose d’autres séries par filière et par matière.</p>"; return h; };
 
@@ -185,14 +187,14 @@
   /* ---------- Nouveautés de la version (une seule fois) ---------- */
   window.nouv = function () {
     if (lsg('qcm_wn') === WN) return; lss('qcm_wn', WN); if (!DB.sets.length || tmp.note) return;
-    tmp.note = 'Nouveau : le Catalogue réunit 75 séries pour toutes les écoles, les Ateliers inventent des exercices corrigés pour ta filière (indique-la dans Ateliers), et l’Examen blanc mélange tes séries en un sujet chronométré. Les Réglages et l’Aide sont plus simples : quelques rubriques et une recherche. Le « ? » près d’un titre explique la page.';
+    tmp.note = 'Nouveau : le Catalogue réunit 82 séries pour toutes les écoles, les Ateliers inventent des exercices corrigés pour ta filière (indique-la dans Ateliers), et l’Examen blanc mélange tes séries en un sujet chronométré. Les Réglages et l’Aide sont plus simples : quelques rubriques et une recherche. Le « ? » près d’un titre explique la page.';
   };
 
   /* ---------- Guide ---------- */
   var gOld = V.info;
   V.info = function () {
     var h = gOld(), g = "<div class='cd'><b>📚 Catalogue</b><p>Le Catalogue réunit toutes les séries de ScoreUp, niveau L1. Choisis une école et une filière, touche une série pour voir ses premières questions, puis « Ajouter ». Elle se range dans sa matière. Ce sont des bases générales : si ton prof enseigne une autre règle, suis ton cours.</p></div>"
-      + "<div class='cd'><b>🧮 Ateliers</b><p>Les Ateliers inventent des exercices à l’infini et les corrigent par calcul : numération, adressage IP, algorithmes, SQL, HTML et CSS, mathématiques financières, gestion, stocks, indicateurs RH et marketing, économie, scrutins, classements et cas pratiques de droit, capitales africaines, verbes anglais. Remplis les cases, puis touche « Corriger ». « Défi » enchaîne 10 exercices et te note sur 20. L’étoile place un atelier sur l’accueil.</p><p>Arrondis à deux décimales : ScoreUp accepte un petit écart. L’« Atelier de rédaction » te guide pour un cas pratique, une fiche d’arrêt, une dissertation ou un article, et garde tes brouillons sur ton téléphone.</p></div>"
+      + "<div class='cd'><b>🧮 Ateliers</b><p>Les Ateliers inventent des exercices à l’infini et les corrigent par calcul : bases de la comptabilité, numération, adressage IP, algorithmes, SQL, HTML et CSS, mathématiques financières, gestion, stocks, indicateurs RH et marketing, économie, scrutins, classements et cas pratiques de droit, capitales africaines, verbes anglais. Remplis les cases, puis touche « Corriger ». « Défi » enchaîne 10 exercices et te note sur 20. L’étoile place un atelier sur l’accueil.</p><p>Arrondis à deux décimales : ScoreUp accepte un petit écart. L’« Atelier de rédaction » te guide pour un cas pratique, une fiche d’arrêt, une dissertation ou un article, et garde tes brouillons sur ton téléphone.</p></div>"
       + "<div class='cd'><b>⏱️ Examen blanc</b><p>Choisis une ou plusieurs matières, le nombre de questions et le temps : ScoreUp compose un sujet équilibré à partir de tes séries, avec une note sur 20 et les corrections à la fin.</p></div>"
       + "<div class='cd'><b>⚙️ Trouver un réglage</b><p>Les Réglages s’ouvrent sur six rubriques : Mon profil, Révision, Affichage, Données et installation, Licence, Aide et contact. Touche une rubrique pour voir seulement ses réglages, ou écris un mot dans la recherche. Dans Affichage › « Confort de lecture », choisis la taille du texte et coupe les animations. Le bouton « ? » à côté d’un titre ou d’un outil explique à quoi il sert.</p></div>"
       + "<div class='cd'><b>🎓 Ma filière</b><p>Après l’école, ScoreUp te demande ta filière : les Ateliers et le Catalogue montrent alors ce qui te concerne. Si elle n’est pas dans la liste, touche « Ma filière n’est pas dans la liste » et écris son nom : ScoreUp te propose les contenus les plus proches. Tu peux la changer dans Réglages, « Mon école », et voir les autres ateliers avec le bouton en bas de la page Ateliers.</p></div>";

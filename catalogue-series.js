@@ -1,7 +1,7 @@
 /* ScoreUp — séries du catalogue (niveau L1), chargées seulement à l'ouverture du catalogue.
    #identifiant|écoles|matière|nom|filières
    question|bonne réponse|autre|autre|autre|explication */
-window.CATTXT=`#mgt-plan|management|Comptabilité|Comptabilité générale – Classes de comptes SYSCOHADA|Comptabilité, finance et audit;Banque et assurance;Administration des affaires
+window.CATTXT=`#mgt-plan|management,ingenieurs|Comptabilité|Comptabilité générale – Classes de comptes SYSCOHADA|Comptabilité, finance et audit;Banque et assurance;Administration des affaires;Informatique appliquée à la gestion (IAGE)
 À quoi correspond la classe 1 du plan comptable SYSCOHADA ?|Aux ressources durables|Aux stocks|Aux comptes de tiers|Aux charges|La classe 1 regroupe les capitaux propres, les emprunts et les dettes assimilées, donc les ressources durables.
 Quelle classe regroupe les immobilisations ?|La classe 2|La classe 3|La classe 5|La classe 7|La classe 2 est celle de l’actif immobilisé : terrains, bâtiments, matériel, brevets.
 Dans quelle classe se trouvent les comptes de stocks ?|La classe 3|La classe 2|La classe 4|La classe 6|Marchandises, matières premières et produits finis sont suivis en classe 3.
@@ -22,7 +22,7 @@ Quel est le sens normal du solde d’un compte de charges ?|Débiteur|Créditeur
 Quel est l’ordre logique des documents comptables ?|Journal, grand livre, balance|Balance, journal, grand livre|Grand livre, balance, journal|Balance, grand livre, journal|Les opérations sont d’abord journalisées, puis reportées dans les comptes, enfin résumées dans la balance.
 Que vérifie d’abord la balance des comptes ?|L’égalité des totaux débiteurs et créditeurs|Le niveau du chiffre d’affaires|La valeur de marché des actifs|La bonne imputation de chaque opération dans son compte|La partie double impose que les totaux au débit et au crédit soient égaux.
 Une entreprise paie son loyer par banque. Quel compte est crédité ?|Le compte Banque|Le compte Locations|Le compte Clients|Le compte Capital|La banque diminue : on la crédite, et le compte de charge de location est débité.
-#mgt-conso|management|Marketing|Marketing – Consommateur et étude de marché|Marketing, vente et relation client;Management international;Administration des affaires
+#mgt-conso|management,ingenieurs|Marketing|Marketing – Consommateur et étude de marché|Marketing, vente et relation client;Management international;Administration des affaires;Informatique appliquée à la gestion (IAGE)
 Quel est le premier stade du processus de décision d’achat ?|La reconnaissance du besoin|La comparaison des offres|L’acte d’achat|L’évaluation après achat|Le processus démarre quand le consommateur ressent un écart entre sa situation et ce qu’il souhaite.
 Dans la pyramide de Maslow, quels besoins sont à la base ?|Les besoins physiologiques|Les besoins d’estime|Les besoins d’appartenance|Les besoins d’accomplissement|Manger, boire et dormir viennent en premier dans la hiérarchie proposée par Maslow.
 Quel besoin se trouve au sommet de la pyramide de Maslow ?|L’accomplissement de soi|La sécurité|L’appartenance|La reconnaissance par les autres|Le sommet correspond à la réalisation de son potentiel.
@@ -43,7 +43,7 @@ Que désigne la demande potentielle ?|Les ventes que le marché pourrait atteind
 Qu’est-ce qu’un non-consommateur absolu ?|Une personne qui ne consommera pas le produit, par impossibilité ou par conviction|Une personne qui achète chez un concurrent|Une personne qui achète rarement|Une personne qui ne consomme pas encore, mais qui pourrait être convaincue par la publicité|Il ne fait pas partie du marché potentiel, contrairement au non-consommateur relatif.
 Part de marché en volume = …|Quantités vendues par l’entreprise / quantités vendues sur le marché|Bénéfice / chiffre d’affaires|Clients fidèles / clients totaux|Chiffre d’affaires de l’entreprise / chiffre d’affaires du marché|On multiplie par 100 pour l’exprimer en pourcentage.
 Qu’est-ce que la dissonance cognitive après achat ?|Le doute ressenti une fois l’achat effectué|Le plaisir de recevoir un cadeau|L’oubli de la marque|La peur de manquer de stock|Un bon service après-vente aide à rassurer le client.
-#mgt-mix|management|Marketing|Marketing – Le marketing-mix|Marketing, vente et relation client;Administration des affaires
+#mgt-mix|management,ingenieurs|Marketing|Marketing – Le marketing-mix|Marketing, vente et relation client;Administration des affaires;Informatique appliquée à la gestion (IAGE)
 Quelles sont les phases du cycle de vie d’un produit, dans l’ordre ?|Lancement, croissance, maturité, déclin|Croissance, lancement, déclin, maturité|Maturité, lancement, croissance, déclin|Lancement, maturité, croissance, déclin|Les ventes démarrent, progressent, se stabilisent puis reculent.
 Pendant quelle phase les ventes sont-elles généralement stables et élevées ?|La maturité|Le lancement|Le déclin|La conception|La concurrence y est forte et la croissance faible.
 Qu’est-ce que la largeur d’une gamme ?|Le nombre de lignes de produits|Le nombre de modèles dans une ligne|La taille du plus grand produit|Le nombre de points de vente|La profondeur, elle, mesure le nombre de références dans chaque ligne.
@@ -64,7 +64,7 @@ Quelle caractéristique distingue un service d’un bien ?|Il est intangible|Il 
 Que mesure la notoriété spontanée ?|Le pourcentage de personnes citant la marque sans aide|Le nombre de magasins|Le prix moyen perçu|Le pourcentage de personnes reconnaissant la marque dans une liste|La notoriété assistée se mesure, elle, à partir d’une liste de marques.
 Qu’est-ce que le merchandising ?|Les techniques de présentation des produits en point de vente|La négociation avec les banques|Le recrutement des vendeurs|Les actions de publicité menées dans les grands médias|Il vise à rendre le rayon plus attractif et plus rentable.
 Un mix cohérent signifie que…|les quatre variables vont dans le même sens|le prix est toujours le plus bas|la publicité domine les autres variables|le produit ne change jamais|Un produit haut de gamme vendu à bas prix dans un circuit de masse serait incohérent.
-#mgt-strat|management|Management|Management – Analyse stratégique|Administration des affaires;Management international;Ressources humaines
+#mgt-strat|management,ingenieurs|Management|Management – Analyse stratégique|Administration des affaires;Management international;Ressources humaines;Informatique appliquée à la gestion (IAGE)
 Que signifie SWOT ?|Forces, faiblesses, opportunités, menaces|Stratégie, travail, organisation, technique|Ventes, coûts, objectifs, temps|Services, ouvriers, outils, tâches|Strengths, Weaknesses, Opportunities, Threats.
 Dans un SWOT, les forces et faiblesses relèvent…|du diagnostic interne|du diagnostic externe|de la concurrence|de la loi|Opportunités et menaces relèvent, elles, de l’environnement.
 Une nouvelle loi favorable au secteur est…|une opportunité|une force|une faiblesse|une compétence|Elle vient de l’extérieur : c’est donc une opportunité.
@@ -568,7 +568,7 @@ Qu’est-ce qu’un test de régression ?|Vérifier qu’une modification n’a 
 Qu’est-ce qu’un commit ?|Un enregistrement d’un ensemble de modifications|Une copie complète du disque|Un bug|Une branche créée pour tester une idée nouvelle|Il porte un message qui explique le changement.
 Qu’est-ce que la maintenance corrective ?|La correction des défauts|L’ajout de fonctions|L’adaptation à un nouveau système|La formation|La maintenance évolutive ajoute des fonctions.
 Pourquoi refactoriser du code ?|Pour améliorer sa structure sans changer son comportement|Pour ajouter des fonctions|Pour changer de langage|Pour ajouter des fonctions demandées par le client|Un code plus clair se maintient mieux.
-#ing-ip|ingenieurs|Réseaux|Réseaux informatiques – Adressage IP|Réseaux et systèmes;Sécurité des systèmes d’information;Génie logiciel
+#ing-ip|ingenieurs|Réseaux|Réseaux informatiques – Adressage IP|Réseaux et systèmes;Sécurité des systèmes d’information;Génie logiciel;Informatique appliquée à la gestion (IAGE)
 Sur combien de bits est codée une adresse IPv4 ?|32|16|64|128|Elle s’écrit en quatre octets.
 Sur combien de bits est codée une adresse IPv6 ?|128|32|64|256|IPv6 répond au manque d’adresses IPv4.
 Quelle est la valeur maximale d’un octet ?|255|256|254|128|Un octet va de 0 à 255.
@@ -1050,4 +1050,151 @@ Qu’est-ce qu’un pivot ?|Un changement important de stratégie après des ret
 Que dit la démarche Lean Startup ?|Construire, mesurer, apprendre|Planifier cinq ans sans tester|Investir le maximum d’abord|Copier le leader|On teste vite avec un produit minimum.
 Combien de temps dure en général un pitch « ascenseur » ?|Environ une minute|Une heure|Un quart d’heure|Une journée|Il présente problème, solution et valeur.
 Pourquoi rédiger un pacte entre associés ?|Prévoir les règles en cas de désaccord ou de départ|Remplacer les statuts|Éviter la comptabilité|Fixer les salaires et les horaires des employés|Il complète les statuts.
-Lequel est un risque classique d’une jeune entreprise ?|Manquer de trésorerie|Avoir trop de clients fidèles|Avoir un produit utile|Connaître son marché|Beaucoup d’activités rentables échouent faute de liquidités.`;
+Lequel est un risque classique d’une jeune entreprise ?|Manquer de trésorerie|Avoir trop de clients fidèles|Avoir un produit utile|Connaître son marché|Beaucoup d’activités rentables échouent faute de liquidités.
+#cpt-intro|management,ingenieurs|Comptabilité|Comptabilité générale – Introduction et entreprise|Comptabilité, finance et audit;Banque et assurance;Administration des affaires;Informatique appliquée à la gestion (IAGE);Management et technologies
+Quel moine italien a diffusé la partie double en 1494 ?|Luca Pacioli|Marco Polo|Galilée|Léonard Fibonacci|Son ouvrage a décrit la méthode utilisée par les marchands de Venise.
+Que signifie la partie double ?|Chaque opération s’enregistre au débit et au crédit pour le même montant|Chaque opération est recopiée dans deux cahiers|Chaque opération est vérifiée par deux comptables|Chaque opération est payée en deux fois|L’emploi va au débit, la ressource au crédit.
+Quel est l’objectif de la comptabilité générale ?|Établir les états financiers de synthèse|Calculer le coût de chaque atelier|Prévoir le budget de l’an prochain|Recruter le personnel comptable|Le bilan et le compte de résultat en font partie.
+Quel est le rôle du contrôle de gestion ?|Aider au pilotage interne de l’entreprise|Certifier les comptes pour les associés|Collecter les impôts pour l’État|Enregistrer les ventes au jour le jour|Il s’appuie sur la comptabilité analytique et la gestion budgétaire.
+Pourquoi un fournisseur s’intéresse-t-il aux comptes de son client ?|Pour savoir s’il sera payé dans les délais|Pour fixer le salaire du personnel|Pour toucher une part des dividendes|Pour choisir le nom de la société|Il regarde la liquidité et la solvabilité avant d’accorder un crédit.
+Que cherche surtout un associé dans les comptes ?|Le bénéfice qui permettra des dividendes|Le nombre de factures imprimées|Les horaires d’ouverture|Le montant des loyers voisins|Une mauvaise gestion peut aussi lui faire subir des pertes.
+Pourquoi l’État s’intéresse-t-il à la comptabilité des entreprises ?|Pour le calcul et le paiement des impôts|Pour fixer leurs prix de vente|Pour choisir leurs fournisseurs|Pour nommer leurs dirigeants|Il suit aussi la pérennité des emplois.
+À partir de quand une société commerciale a-t-elle la personnalité morale ?|De son immatriculation au RCCM|De sa première vente|De l’ouverture de son local|De l’embauche d’un salarié|RCCM : registre du commerce et du crédit mobilier.
+Quels sont les trois critères de classement des entreprises étudiés en L1 ?|La taille, la forme juridique, l’activité|L’âge, le logo, le quartier|Le prix, la qualité, le délai|Le nom, le siège, la banque|On peut classer une même entreprise selon les trois à la fois.
+Comment calcule-t-on un chiffre d’affaires ?|Quantités vendues × prix de vente unitaire|Quantités achetées × prix d’achat unitaire|Total des produits − total des charges|Biens + créances − dettes|C’est le total des ventes d’une période.
+Une entreprise vend 4 000 articles à 15 000 F. Quel est son chiffre d’affaires ?|60 000 000 F|6 000 000 F|19 000 F|600 000 000 F|4 000 × 15 000 = 60 000 000 F.
+Comment s’appellent les titres d’une société anonyme ?|Des actions|Des parts sociales|Des factures|Des obligations fiscales|Dans une SARL et une SNC, on parle de parts sociales.
+Dans quelle société tous les associés ont-ils la qualité de commerçant ?|La société en nom collectif|La société anonyme|La société à responsabilité limitée|La société par actions simplifiée|Ils répondent des dettes sur leurs propres biens.
+Dans une société en commandite simple, qui est tenu indéfiniment des dettes ?|Les commandités|Les commanditaires|Les salariés|Les fournisseurs|Le commanditaire n’est tenu qu’à hauteur de son apport.
+Que signifie SUARL ?|Société unipersonnelle à responsabilité limitée|Société unie d’associés à revenus libres|Société universelle d’achat et de revente locale|Société urbaine agréée à responsabilité légale|C’est une SARL qui n’a qu’un seul associé.
+Que fait une entreprise industrielle ?|Elle transforme des matières premières en produits finis|Elle revend des marchandises en l’état|Elle prête de l’argent aux particuliers|Elle cultive la terre pour nourrir ses salariés|L’entreprise commerciale, elle, ne transforme pas.
+Un grossiste achète du riz et le revend sans le transformer. Quel est son type d’activité ?|Commerciale|Industrielle|Agricole|Artisanale|Il revend des marchandises en l’état.
+Valeur ajoutée = …|Production − consommations intermédiaires|Ventes − salaires et impôts versés|Capital + réserves + résultat|Production + consommations intermédiaires|C’est la richesse créée par l’entreprise.
+Sous quelle forme le personnel reçoit-il sa part de valeur ajoutée ?|Les salaires|Les dividendes|Les intérêts|Les réserves|L’État reçoit des impôts, les prêteurs des intérêts, les associés des dividendes.
+À quoi correspondent les réserves ?|À la part du bénéfice gardée par l’entreprise|Aux marchandises stockées pour l’hiver|À l’argent emprunté à la banque|Aux sommes dues aux organismes sociaux|Elles renforcent les capitaux propres.
+#cpt-bilan|management,ingenieurs|Comptabilité|Comptabilité générale – Le bilan et le patrimoine|Comptabilité, finance et audit;Banque et assurance;Administration des affaires;Informatique appliquée à la gestion (IAGE);Management et technologies
+Que décrit le bilan ?|Le patrimoine de l’entreprise à une date donnée|Toutes les ventes de l’année, jour par jour|Les charges et les produits d’un exercice|Le parcours des dirigeants|On le compare souvent à une photographie.
+Que regroupe l’actif ?|Les emplois : biens et créances|Les ressources : capitaux et dettes|Les produits et les charges|Les dettes à court terme seulement|Le passif indique l’origine de ces emplois.
+Quelles sont les trois grandes parties de l’actif ?|Actif immobilisé, actif circulant, trésorerie-actif|Capitaux propres, dettes, trésorerie-passif|Charges, produits, résultat|Terrains, bâtiments, matériel|Elles vont du moins liquide au plus liquide.
+Dans quel ordre sont classés les éléments de l’actif ?|Par liquidité croissante|Par exigibilité croissante|Par ordre alphabétique|Par montant décroissant|Plus un élément se transforme facilement en argent, plus il est placé en bas.
+Dans quel ordre sont classés les éléments du passif ?|Par exigibilité croissante|Par liquidité croissante|Par date de facture|Par nom de créancier|L’exigibilité dépend du délai avant le paiement de la dette.
+Qu’est-ce qu’une immobilisation ?|Un bien destiné à servir plusieurs années|Un bien acheté pour être revendu vite|Un bien qui ne peut pas être déplacé|Un bien loué pour quelques jours|Un camion de livraison est une immobilisation, même s’il roule.
+Lequel est une immobilisation incorporelle ?|Un logiciel|Un camion|Un terrain|Un stock|Brevets, licences et marques le sont aussi.
+Un droit au bail est une immobilisation…|incorporelle|corporelle|financière|circulante|C’est un droit : on ne peut pas le toucher.
+Lequel est une immobilisation financière ?|Un titre de participation|Un titre de placement|Un avoir en banque|Une créance sur un client|Le titre de placement, acheté pour être revendu, est en trésorerie-actif.
+Où classe-t-on un prêt accordé au personnel sur trois ans ?|Dans les immobilisations financières|Dans les dettes financières|Dans les stocks|Dans la trésorerie-passif|L’entreprise récupérera cet argent à long terme.
+Où classe-t-on une avance versée à un fournisseur de marchandises ?|Dans les créances de l’actif circulant|Dans le passif circulant|Dans les capitaux propres|Dans la trésorerie-actif|Le fournisseur doit encore la livraison : c’est une créance.
+Où classe-t-on une avance reçue d’un client ?|Dans le passif circulant|Dans l’actif circulant|Dans l’actif immobilisé|Dans les capitaux propres|L’entreprise doit encore livrer : c’est une dette.
+Où figure un découvert bancaire ?|En trésorerie-passif|En trésorerie-actif|En dettes financières|En capitaux propres|C’est une dette immédiate envers la banque.
+Où figure l’argent disponible sur un compte Wave de l’entreprise ?|En trésorerie-actif|En actif immobilisé|En passif circulant|En créances clients|La monnaie électronique est une disponibilité.
+Lequel fait partie des capitaux propres ?|Le report à nouveau|L’emprunt bancaire|La dette fiscale|Le crédit-bail|Capital, réserves, résultat et subventions d’investissement en font aussi partie.
+Capitaux permanents = …|Capitaux propres + dettes financières|Capitaux propres + passif circulant|Capital + trésorerie-actif|Dettes financières + découverts|On les appelle aussi ressources stables ou durables.
+Quelle est la formule soustractive du patrimoine ?|Biens + créances − dettes|Biens − créances + dettes|Capital + réserves + emprunts|Produits − charges|Le patrimoine est aussi appelé situation nette.
+Biens 45 000 000 F, créances 10 000 000 F, dettes 20 000 000 F. Que vaut le patrimoine ?|35 000 000 F|75 000 000 F|55 000 000 F|15 000 000 F|45 + 10 − 20 = 35 millions.
+Le patrimoine passe de 100 à 120 millions sans nouvel apport ni distribution. Que vaut le résultat ?|Un bénéfice de 20 millions|Une perte de 20 millions|Un bénéfice de 120 millions|Un résultat nul|La richesse a augmenté grâce à l’activité.
+À partir du bilan, résultat = …|Total actif − total passif hors résultat|Total passif − capitaux propres|Actif immobilisé − actif circulant|Trésorerie-actif + trésorerie-passif|On trouve le même montant avec produits − charges.
+#cpt-compte|management,ingenieurs|Comptabilité|Comptabilité générale – Les flux et le compte|Comptabilité, finance et audit;Banque et assurance;Administration des affaires;Informatique appliquée à la gestion (IAGE);Management et technologies
+Qu’est-ce qu’un flux réel ?|Un mouvement de biens ou de services|Un mouvement d’argent|Un mouvement de créances ou de dettes|Une prévision de vente|L’achat de marchandises est un flux réel entrant.
+Le paiement d’une facture en espèces est un flux…|monétaire sortant|monétaire entrant|réel entrant|réel sortant|L’argent quitte la caisse.
+La naissance d’une créance sur un client est un flux…|financier|réel|physique|nul|Les flux financiers concernent les créances et les dettes.
+Dans l’analyse comptable, qu’est-ce que la ressource ?|L’origine de l’opération, ce qui la rend possible|La destination de l’argent dépensé|Le bénéfice de l’année|Le stock disponible en magasin|L’emploi est le point d’arrivée.
+Achat de marchandises payé par chèque. Quelle est la ressource ?|La banque|Les achats de marchandises|Le fournisseur|La caisse|L’argent vient de la banque ; l’achat est l’emploi.
+Vente de marchandises à crédit. Quel est l’emploi ?|Le client|La vente|La banque|Le fournisseur|La vente est la ressource, et la créance sur le client l’emploi.
+L’énoncé ne précise aucun mode de règlement. Que suppose-t-on ?|L’opération est à crédit|L’opération est au comptant|L’opération est annulée|L’opération est gratuite|Si un moyen de paiement est cité, elle est au comptant.
+Achat à crédit d’un camion pour l’entreprise. Quelle est la ressource ?|Le fournisseur d’investissement|Le fournisseur d’exploitation|Le client|La caisse|Le camion est une immobilisation.
+Achat à crédit de matières premières. Quelle est la ressource ?|Le fournisseur d’exploitation|Le fournisseur d’investissement|Le banquier|Les ventes|La matière première est une charge d’exploitation.
+Coût d’achat = …|Prix d’achat + frais sur achat|Prix de vente − marge et TVA|Prix d’achat − frais sur achat|Prix d’achat + TVA récupérable|Transport, transit et droits de douane sont des frais sur achat.
+Pour une opération, que vérifie-t-on toujours ?|Total des emplois = total des ressources|Total des emplois > total des ressources|Total des dettes = total des créances|Total des achats = total des ventes|C’est la base de la partie double.
+Où enregistre-t-on un emploi dans un compte ?|Au débit, à gauche|Au crédit, à droite|Au débit, à droite|Au crédit, à gauche|La ressource va au crédit, à droite.
+Que signifie « créditer un compte » ?|Inscrire un montant à son crédit|Lui ajouter toujours de l’argent|Calculer son solde final|Le fermer en fin d’année|Pour un compte de banque, créditer diminue même l’avoir.
+Total débit 900 000 F, total crédit 650 000 F. Quel est le solde ?|Débiteur de 250 000 F|Créditeur de 250 000 F|Débiteur de 1 550 000 F|Nul|900 000 − 650 000 = 250 000, et le débit est le plus grand.
+Pour équilibrer un compte, où place-t-on un solde débiteur ?|Au crédit|Au débit|Des deux côtés|Dans un autre compte|On le place du côté le plus faible.
+Quand dit-on qu’un compte est soldé ?|Quand total débit = total crédit|Quand son solde est débiteur|Quand il n’a aucun mouvement|Quand le client est satisfait|Son solde est alors égal à zéro.
+La banque présente un découvert à l’ouverture. Son solde initial est…|créditeur|débiteur|nul|impossible à écrire|Un avoir donnerait un solde débiteur.
+Dans le numéro 521, qu’indique le premier chiffre ?|La classe du compte|Le numéro de l’agence|Le jour de l’opération|Le rang du client|5 est la classe de trésorerie, et 52 le compte principal des banques.
+Quel est le numéro du compte Matériel de transport ?|245|211|311|571|Il appartient à la classe 2, celle des immobilisations.
+Que montre un compte à colonnes mariées avec soldes ?|Le solde après chaque opération|Seulement le solde de fin d’année|Les comptes de deux entreprises|Les opérations sans leur date|Il ajoute une colonne solde débiteur et une colonne solde créditeur.
+#cpt-journal|management,ingenieurs|Comptabilité|Comptabilité générale – Le journal, achats et ventes|Comptabilité, finance et audit;Banque et assurance;Administration des affaires;Informatique appliquée à la gestion (IAGE);Management et technologies
+Dans quel ordre le journal enregistre-t-il les opérations ?|Dans l’ordre chronologique|Du plus gros au plus petit montant|Par ordre alphabétique des clients|Par numéro de compte|Sa tenue est obligatoire et il peut servir de preuve.
+Quel compte débite-t-on pour un achat de marchandises ?|Un compte de la classe 6|Un compte de la classe 7|Un compte de la classe 1|Un compte de la classe 5|C’est une charge : 601 Achats de marchandises.
+Quel compte débite-t-on pour l’achat d’un ordinateur utilisé au bureau ?|Un compte de la classe 2|Un compte de la classe 3|Un compte de la classe 6|Un compte de la classe 7|C’est une immobilisation.
+Achat de marchandises à crédit : quel compte est crédité ?|401 Fournisseurs|481 Fournisseurs d’investissements|411 Clients|701 Ventes de marchandises|Le 481 sert pour les immobilisations.
+Achat d’une machine à crédit : quel compte est crédité ?|481 Fournisseurs d’investissements|401 Fournisseurs, dettes en compte|521 Banques|601 Achats de marchandises|La dette naît de l’achat d’une immobilisation.
+Quel compte enregistre la TVA récupérable sur les achats ?|445|443|411|601|Le 443 enregistre la TVA facturée sur les ventes.
+Quel compte enregistre la TVA facturée aux clients ?|443|445|401|521|Elle est due à l’État : le compte est crédité.
+MTTC = …|Montant HT + TVA|Montant HT − TVA|TVA × 18|Montant HT / 1,18|Avec un taux de 18 %, MTTC = montant HT × 1,18.
+Marchandises 1 000 000 F HT, TVA 18 %. Quel est le montant TTC ?|1 180 000 F|1 018 000 F|820 000 F|1 800 000 F|1 000 000 × 1,18 = 1 180 000 F.
+Marchandises 800 000 F HT, transport 50 000 F HT. Quel est le coût d’achat HT ?|850 000 F|750 000 F|800 000 F|1 003 000 F|Les frais d’achat s’ajoutent au prix d’achat.
+Avec ces mêmes montants et une TVA de 18 %, quelle est la TVA récupérable ?|153 000 F|144 000 F|9 000 F|135 000 F|850 000 × 0,18 = 153 000 F.
+Achat de marchandises payé en espèces : quel compte est crédité ?|571 Caisse|521 Banques|401 Fournisseurs|601 Achats de marchandises|Au comptant, on crédite le compte de trésorerie utilisé.
+Vente de marchandises à crédit : quel compte est débité ?|411 Clients, pour le montant TTC|701 Ventes, pour le montant HT|443 TVA, pour le montant TTC|401 Fournisseurs, pour le montant HT|Le client doit la totalité de la facture, taxe comprise.
+Quel compte crédite-t-on pour une vente de produits finis ?|702|701|601|311|701 : marchandises. 706 : services. 707 : produits accessoires.
+Une entreprise commerciale facture le transport à son client. Quel compte de produit utilise-t-on ?|707 Produits accessoires|701 Ventes de marchandises|601 Achats de marchandises|245 Matériel de transport|Ce transport est une activité accessoire à la vente.
+Vente de services à crédit, 500 000 F HT, TVA 18 %. De combien débite-t-on le client ?|590 000 F|500 000 F|410 000 F|90 000 F|500 000 + 90 000 = 590 000 F.
+Vente réglée par chèque bancaire : quel compte est débité ?|521 Banques|571 Caisse|401 Fournisseurs|443 TVA facturée|L’argent entre en banque.
+On peut enregistrer une vente au comptant en deux étapes. Lesquelles ?|La vente au client, puis son règlement|Le règlement, puis l’annulation de la vente|L’achat de la marchandise, puis son stockage|La TVA seule, puis le montant hors taxes|Le compte 411 est débité, puis soldé par le règlement.
+Facture d’électricité à crédit : quel type de compte est débité ?|Un compte de charge|Un compte de stock|Un compte de produit|Un compte d’immobilisation|C’est une consommation de l’exercice, en classe 6.
+Dans une écriture, que doit-on toujours obtenir ?|Total des débits = total des crédits|Un seul compte de chaque côté|Un montant TTC au débit et au crédit|Un compte de banque ou de caisse|Une écriture peut comporter plusieurs comptes de chaque côté.
+#ing-cisco|ingenieurs|Cisco IT|Cisco IT – Matériel et maintenance des ordinateurs|Informatique appliquée à la gestion (IAGE);Réseaux et systèmes;Sécurité des systèmes d’information;Électronique et télécommunications
+Quel est le rôle du bloc d’alimentation ?|Convertir le courant alternatif en courant continu|Stocker les fichiers de l’utilisateur|Refroidir le processeur|Relier l’ordinateur au réseau|Il fournit notamment du 12 V, du 5 V et du 3,3 V.
+Quel composant relie tous les autres ?|La carte mère|La carte graphique|Le disque dur|Le boîtier|Processeur, mémoire et cartes s’y connectent.
+Que perd-on dans la mémoire RAM quand on éteint l’ordinateur ?|Son contenu|Rien du tout|Le système installé|La moitié des fichiers|La RAM est une mémoire volatile.
+Quel est l’avantage d’un SSD sur un disque dur classique ?|Il est plus rapide et sans pièce mobile|Il est toujours moins cher|Il contient toujours plus de données|Il fonctionne sans électricité pour lire|Il résiste aussi mieux aux chocs.
+À quoi sert la pâte thermique ?|À mieux transférer la chaleur vers le dissipateur|À coller la carte mère au boîtier|À isoler les câbles électriques|À nettoyer les contacts de la mémoire|On l’applique entre le processeur et le dissipateur.
+Comment éviter d’abîmer un composant par une décharge électrostatique ?|Porter un bracelet antistatique relié à la masse|Travailler sur un tapis en laine|Tenir le composant par ses broches|Garder l’ordinateur sous tension|Une décharge invisible peut suffire à détruire une puce.
+Que faut-il faire avant d’ouvrir une unité centrale ?|L’éteindre et débrancher l’alimentation|Lancer une sauvegarde automatique|Retirer l’écran de veille|Augmenter la vitesse du ventilateur|Il ne faut jamais ouvrir le bloc d’alimentation lui-même.
+Que lance l’ordinateur en premier au démarrage ?|Le micrologiciel BIOS ou UEFI|Le navigateur Internet|Le logiciel antivirus|La suite bureautique|Il teste le matériel, puis démarre le système.
+Qu’est-ce que le POST ?|Le test du matériel au démarrage|L’envoi d’un courriel|Un port de la carte graphique|Un type de mémoire|Power-On Self-Test : des bips peuvent signaler une panne.
+Quel port transporte à la fois l’image et le son vers un écran ?|HDMI|VGA|RJ-45|PS/2|VGA ne transporte que l’image, en analogique.
+Quel connecteur utilise un câble réseau Ethernet en cuivre ?|RJ-45|RJ-11|HDMI|SATA|Le RJ-11 sert pour le téléphone.
+Quel type d’imprimante utilise un toner ?|L’imprimante laser|L’imprimante à jet d’encre|L’imprimante thermique|L’imprimante matricielle|Le toner est une poudre fixée par la chaleur.
+Quelle est la première étape du dépannage dans la méthode Cisco ?|Identifier le problème|Remplacer la pièce la plus chère|Rédiger le compte rendu|Réinstaller le système|On questionne d’abord l’utilisateur avec des questions ouvertes.
+Que fait-on juste après avoir établi une théorie de la cause probable ?|On la teste|On clôt le dossier|On facture le client|On documente la solution|Si elle est fausse, on en établit une autre.
+Quelle est la dernière étape du dépannage ?|Documenter la panne et la solution|Vérifier que tout fonctionne|Tester la théorie|Interroger l’utilisateur|Cela fera gagner du temps la prochaine fois.
+Qu’est-ce que la maintenance préventive ?|Un entretien régulier pour éviter les pannes|Une réparation faite après la panne|Un remplacement de tout le parc chaque mois|Une surveillance des utilisateurs|Nettoyage, mises à jour et sauvegardes en font partie.
+L’ordinateur s’éteint seul après quelques minutes. Que suspecte-t-on d’abord ?|Une surchauffe|Un clavier sale|Un écran trop lumineux|Un nom d’utilisateur trop long|On vérifie le ventilateur et la poussière.
+Quel équipement relie plusieurs machines d’un même réseau local ?|Le commutateur (switch)|Le routeur seul|Le modem|L’onduleur|Le routeur, lui, relie des réseaux différents.
+À quoi sert un onduleur ?|À garder l’alimentation quelques minutes en cas de coupure|À augmenter la vitesse de la connexion|À partager une imprimante sur le réseau|À convertir une image numérique en analogique|Il laisse le temps d’enregistrer et d’éteindre proprement.
+Que faire d’un vieil ordinateur hors d’usage ?|Effacer ses données et le confier au recyclage|Le jeter avec les ordures ménagères|Le brûler dans un lieu ouvert|Le laisser en dépôt avec ses fichiers|Certains composants contiennent des métaux toxiques.
+#ing-bureau|management,droit,ingenieurs,digital,madiba|Informatique appliquée|Informatique appliquée – Word, Excel et PowerPoint|toutes
+Par quel signe commence une formule Excel ?|=|#|&|@|Sans ce signe, Excel affiche le texte tel quel.
+Comment désigne-t-on la cellule de la colonne C, ligne 5 ?|C5|5C|C-5|L5C|La lettre de la colonne vient avant le numéro de ligne.
+Quelle formule additionne les cellules A1 à A10 ?|=SOMME(A1:A10)|=SOMME(A1;A10)|=ADDITION(A1:A10)|=TOTAL(A1-A10)|Avec un point-virgule, seules A1 et A10 seraient additionnées.
+Quelle fonction calcule une moyenne dans Excel en français ?|MOYENNE|MEDIANE|SOMME|NB|MEDIANE donne la valeur centrale.
+Que fait =NB(A1:A10) ?|Elle compte les cellules contenant un nombre|Elle additionne les nombres|Elle compte toutes les cellules, même vides|Elle affiche le plus grand nombre|NBVAL compte les cellules non vides, texte compris.
+Que renvoie =SI(B2>=10;"Admis";"Ajourné") si B2 vaut 9 ?|Ajourné|Admis|9|FAUX|La condition est fausse : Excel prend la troisième partie.
+Que signifie $A$1 dans une formule ?|Une référence absolue, qui ne change pas à la recopie|Un montant en dollars placé en A1|Une cellule protégée par un mot de passe|Une référence qui avance d’une ligne à la recopie|Les signes $ bloquent la colonne et la ligne.
+On recopie =A1*2 d’une ligne vers le bas. Que devient la formule ?|=A2*2|=A1*2|=B1*2|=A1*3|La référence relative suit le déplacement.
+Quelle fonction cherche une valeur dans la première colonne d’un tableau ?|RECHERCHEV|SOMME.SI|CONCATENER|ARRONDI|Elle renvoie une valeur située sur la même ligne.
+Que signifie l’erreur #DIV/0! ?|Une division par zéro|Une colonne trop étroite|Un nom de fonction inconnu|Une cellule supprimée|Une colonne trop étroite affiche #####.
+Quel graphique montre le mieux des parts d’un total ?|Le graphique en secteurs|La courbe|Le nuage de points|L’histogramme horizontal groupé|La courbe convient à une évolution dans le temps.
+À quoi sert un tableau croisé dynamique ?|À résumer et croiser de grandes listes de données|À dessiner un tableau dans une présentation|À corriger l’orthographe d’un document|À protéger un classeur par mot de passe|On fait glisser les champs en lignes, colonnes et valeurs.
+Quel raccourci enregistre un document sous Windows ?|Ctrl + S|Ctrl + C|Ctrl + Z|Ctrl + P|Ctrl + Z annule, Ctrl + P imprime.
+Quel raccourci annule la dernière action ?|Ctrl + Z|Ctrl + X|Ctrl + V|Ctrl + A|Ctrl + Y la rétablit.
+Pourquoi utiliser les styles Titre 1 et Titre 2 dans Word ?|Pour créer un sommaire automatique|Pour réduire la taille du fichier|Pour empêcher l’impression|Pour traduire le document|Le sommaire se met ensuite à jour en un clic.
+À quoi sert le publipostage ?|À créer des lettres personnalisées à partir d’une liste|À publier un document sur un site Internet|À envoyer un fichier vers une imprimante|À partager un dossier avec un groupe|Word remplace les champs par les données de chaque personne.
+Où place-t-on le numéro de page dans Word ?|Dans l’en-tête ou le pied de page|Dans le sommaire uniquement|Dans un commentaire|Dans la marge, à la main|Il s’affiche alors sur toutes les pages.
+Quel format garde la mise en page sur tous les appareils ?|PDF|DOCX|TXT|CSV|Il est idéal pour envoyer un document final.
+Que contient une bonne diapositive ?|Une idée et peu de texte|Tout le texte du discours|Le plus d’animations possible|Trois sujets différents|Le public doit écouter, pas lire.
+Que sépare en général un fichier CSV ?|Des valeurs, par une virgule ou un point-virgule|Des images, par une ligne blanche|Des pages, par un numéro|Des feuilles de calcul, par un onglet|C’est un format simple d’échange de données.
+#mgt-theo|management,ingenieurs|Management|Management – Théories et pratiques des organisations|Administration des affaires;Ressources humaines;Management international;Informatique appliquée à la gestion (IAGE);Management et technologies
+Quel ingénieur a fondé l’organisation scientifique du travail ?|Frederick Taylor|Henri Fayol|Max Weber|Elton Mayo|Il chronomètre et décompose les tâches pour trouver la meilleure méthode.
+Que propose la division verticale du travail chez Taylor ?|Séparer la conception et l’exécution|Séparer les hommes et les machines|Confier toutes les décisions aux ouvriers|Supprimer les contremaîtres|Les ingénieurs conçoivent, les ouvriers exécutent.
+Qu’ajoute Henry Ford au taylorisme ?|La chaîne de montage et la standardisation|L’élection des dirigeants par les ouvriers|Le travail à domicile|La suppression des salaires fixes|Il augmente aussi les salaires pour fidéliser les ouvriers.
+Quelles sont les cinq fonctions de l’administration selon Fayol ?|Prévoir, organiser, commander, coordonner, contrôler|Acheter, produire, vendre, livrer, encaisser|Observer, tester, mesurer, corriger, publier|Recruter, former, payer, évaluer, licencier|On les résume parfois par le sigle POCCC.
+Que signifie l’unité de commandement chez Fayol ?|Un salarié ne reçoit d’ordres que d’un seul chef|Tous les chefs décident ensemble|Un seul produit par usine|Chaque équipe élit son chef|Elle évite les ordres contradictoires.
+Quel auteur décrit la bureaucratie comme une organisation rationnelle ?|Max Weber|Peter Drucker|Abraham Maslow|Henry Mintzberg|Elle repose sur des règles écrites et des compétences reconnues.
+Quelle école met l’accent sur les relations entre les personnes ?|L’école des relations humaines|L’école classique|L’école mathématique|L’école bureaucratique|Elton Mayo en est la grande figure.
+Qui a proposé la direction par objectifs ?|Peter Drucker|Henri Fayol|Henry Ford|Kurt Lewin|Le responsable et le collaborateur fixent ensemble des objectifs mesurables.
+Quels styles de leadership Kurt Lewin distingue-t-il ?|Autoritaire, démocratique, laisser-faire|Stratégique, tactique, opérationnel|Rouge, orange, vert|Local, national, mondial|Ses expériences montrent leurs effets sur le climat du groupe.
+Dans la théorie de Likert, quel style associe le plus les salariés aux décisions ?|Participatif|Autoritaire exploiteur|Paternaliste|Consultatif|Le style consultatif demande l’avis, mais le chef décide seul.
+Que soutient la théorie de la contingence ?|La bonne organisation dépend du contexte|Il existe une seule meilleure organisation|L’organisation est sans effet sur les résultats|Seule la taille du siège compte|Technologie, taille et environnement influencent la structure.
+Quel auteur a décrit les configurations des organisations et les rôles du manager ?|Henry Mintzberg|Frederick Taylor|Rensis Likert|Alfred Sloan|Il distingue des rôles interpersonnels, informationnels et décisionnels.
+Que regroupe une structure fonctionnelle ?|Des services par spécialité : finance, marketing, production|Des équipes par pays ou par région|Des filiales sans lien entre elles|Des projets avec deux chefs par salarié|Elle convient à une entreprise peu diversifiée.
+Que caractérise une structure divisionnelle ?|Un découpage par produit, client ou zone|Un découpage par métier uniquement|L’absence de hiérarchie|Un chef unique pour chaque tâche|Chaque division dispose d’une certaine autonomie.
+Qu’est-ce qu’une structure matricielle ?|Une organisation croisant métiers et projets|Une organisation sans organigramme|Une organisation d’un seul niveau|Une organisation réservée aux banques|Le salarié dépend alors de deux responsables.
+Que montre un organigramme ?|Les services et les liens hiérarchiques|Les salaires de chaque personne|Les étapes de fabrication d’un produit|Les ventes par région|C’est une représentation graphique de la structure.
+Qu’est-ce que la délégation ?|Confier une mission avec l’autorité nécessaire|Abandonner toute responsabilité|Faire le travail d’un collègue absent|Renvoyer une décision à plus tard|Le délégant reste responsable du résultat.
+À quel niveau se situe une décision prise chaque jour par un chef d’équipe ?|Opérationnel|Stratégique|Tactique|Politique|La décision tactique met en œuvre la stratégie à moyen terme.
+Qu’est-ce que la culture d’entreprise ?|Des valeurs et habitudes partagées par ses membres|La liste des diplômes du personnel|Les sorties organisées en fin d’année|Le règlement imposé par la loi|Elle se voit dans les symboles, le langage et les rites.
+Quelles sont les étapes de la roue de Deming ?|Planifier, réaliser, vérifier, agir|Acheter, stocker, vendre, livrer|Écouter, répondre, conclure, saluer|Concevoir, tester, copier, vendre|PDCA : Plan, Do, Check, Act.`;
