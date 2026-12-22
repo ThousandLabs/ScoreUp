@@ -9,7 +9,7 @@
    • les données (séries, résultats, licence) ne sont jamais touchées : seule la version des fichiers change.
 
    À CHAQUE NOUVELLE VERSION de l'appli : augmenter le numéro de CACHE, sinon personne ne la reçoit. */
-const CACHE = 'scoreup-v7.0';
+const CACHE = 'scoreup-v7.1';
 const PREFIX = 'scoreup-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const META = 'scoreup-meta';
 const ACC = './__version-acceptee';
@@ -66,6 +66,8 @@ self.addEventListener('fetch', e => {
   if (path.includes('/proto/')) return;
   /* Séries par code (series/K7F2.json) : toujours en ligne, jamais gardées en cache */
   if (path.includes('/series/')) return;
+  /* Vidéo de démonstration : toujours en ligne, jamais gardée en cache (lecture par morceaux) */
+  if (path.endsWith('.mp4')) return;
   /* Brochures PDF (et autres documents) : toujours la version en ligne, la copie enregistrée seulement hors ligne */
   if (/\.pdf$/i.test(path)) {
     e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(path, cp)); } return res; })

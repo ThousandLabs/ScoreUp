@@ -27,6 +27,7 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 | Calculatrice flottante | `calculatrice.js` |
 | Hors ligne et versions | `sw.js` › `CACHE`, `AIDE` |
 | Séries par code de 4 caractères | `series/` |
+| Vidéo de démonstration | `video/demo.mp4` (hors cache) ; `aide.js` › `demo`, `demoLi` (la taille affichée est aussi dans le dictionnaire de `catalogue.js`) ; à refilmer si l’interface change beaucoup |
 | Brochure | `brochures/data.js`, `brochures/build.js` |
 
 ## À chaque changement visible

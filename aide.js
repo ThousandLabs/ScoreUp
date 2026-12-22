@@ -65,7 +65,7 @@
 
   /* ---------- Aide ---------- */
   var SUJ = [
-    ['deb', 'Bien démarrer', '📘', /^(à quoi|pour démarrer|catalogue|ma filière|mon école|séries d.exemple)/i],
+    ['deb', 'Bien démarrer', '📘', /^(vidéo de démo|à quoi|pour démarrer|catalogue|ma filière|mon école|séries d.exemple)/i],
     ['rev', 'Réviser', '🎯', /^(les modes|pendant les qcm|examen blanc|exercices et réponses|reprendre|révision|note sur 20|annales|rechercher|outils de révision|sur ordinateur)/i],
     ['atl', 'Ateliers et calculs', '🧮', /^(ateliers?|calculatrice|cycle|écritures|comptabilité)/i],
     ['ser', 'Mes séries', '📚', /^(mes matières|import|partager une série|mode édition|questions douteuses|vérifier|fiabilité)/i],
@@ -74,7 +74,7 @@
     ['nov', 'Nouveautés', '🎁', /^nouveautés/i]
   ];
   /* Bouton d'action à la fin de certains articles */
-  var ACT0 = [[/^catalogue/i, 'Ouvrir le catalogue', 'go("cata")'], [/^ateliers/i, 'Ouvrir les ateliers', 'go("ateliers")'], [/^examen blanc/i, 'Lancer un examen blanc', 'tmp.eb=null;go("blanc")'], [/^ma filière/i, 'Indiquer ma filière', 'filGo()'], [/^(pour démarrer|à quoi)/i, 'Créer des QCM avec une IA', 'go("help")'], [/^mes matières/i, 'Ouvrir mes matières', 'go("cats")'], [/^import/i, 'Importer des questions', 'go("imp")'], [/^atelier stat/i, 'Ouvrir l’atelier', 'go("stat")'], [/^cycle/i, 'Ouvrir le cycle comptable', 'go("cyc")'], [/^annales/i, 'Ouvrir les annales', 'go("ann")'], [/^(outils|objectif|série de jours|mode édition)/i, 'Régler', 'regGo("rev")'], [/^(nouvelle interface)/i, 'Régler', 'regGo("aff")'], [/^trouver un réglage/i, 'Ouvrir les réglages', 'go("reg")'], [/^activation/i, 'Voir ma licence', 'regGo("lic")'], [/^tes séries peuvent/i, 'Sauvegarder', 'go("bk")'], [/^mes examens/i, 'Ajouter une date', 'go("goals")'], [/^(points faibles|maîtrise|bilan)/i, 'Voir mes statistiques', 'go("stats")'], [/^(partager un badge|xp)/i, 'Voir mes badges', 'go("bdg")'], [/^rechercher/i, 'Rechercher', 'go("find")'], [/^mon école/i, 'Régler', 'regGo("pro")']];
+  var ACT0 = [[/^vidéo de démo/i, 'Voir la démo', 'demo()'], [/^catalogue/i, 'Ouvrir le catalogue', 'go("cata")'], [/^ateliers/i, 'Ouvrir les ateliers', 'go("ateliers")'], [/^examen blanc/i, 'Lancer un examen blanc', 'tmp.eb=null;go("blanc")'], [/^ma filière/i, 'Indiquer ma filière', 'filGo()'], [/^(pour démarrer|à quoi)/i, 'Créer des QCM avec une IA', 'go("help")'], [/^mes matières/i, 'Ouvrir mes matières', 'go("cats")'], [/^import/i, 'Importer des questions', 'go("imp")'], [/^atelier stat/i, 'Ouvrir l’atelier', 'go("stat")'], [/^cycle/i, 'Ouvrir le cycle comptable', 'go("cyc")'], [/^annales/i, 'Ouvrir les annales', 'go("ann")'], [/^(outils|objectif|série de jours|mode édition)/i, 'Régler', 'regGo("rev")'], [/^(nouvelle interface)/i, 'Régler', 'regGo("aff")'], [/^trouver un réglage/i, 'Ouvrir les réglages', 'go("reg")'], [/^activation/i, 'Voir ma licence', 'regGo("lic")'], [/^tes séries peuvent/i, 'Sauvegarder', 'go("bk")'], [/^mes examens/i, 'Ajouter une date', 'go("goals")'], [/^(points faibles|maîtrise|bilan)/i, 'Voir mes statistiques', 'go("stats")'], [/^(partager un badge|xp)/i, 'Voir mes badges', 'go("bdg")'], [/^rechercher/i, 'Rechercher', 'go("find")'], [/^mon école/i, 'Régler', 'regGo("pro")']];
   var infoOld = V.info, helpOld = V.help;
   function articles() {
     var L = cartes(tpl(infoOld())).map(function (c) {
@@ -98,9 +98,21 @@
     var s = SUJ.filter(function (x) { return x[0] === tmp.gt; })[0], L = articles();
     if (s) { var A = L.filter(function (a) { return a.s === s[0]; }); return "<button class='back' onclick='gdT(\"\")'>← Aide</button><h1>" + s[1] + "</h1><p class='mu'>Touche un titre pour l’ouvrir.</p>" + A.map(function (a) { return pli(a, A.length === 1); }).join(''); }
     if (tmp.gq) setTimeout(function () { gdQ(tmp.gq || ''); }, 0);
-    return "<button class='back' onclick='go(\"home\")'>← Retour</button><h1>Aide</h1><input type='text' aria-label='Rechercher dans l’aide' placeholder='Rechercher dans l’aide' value='" + esc(tmp.gq || '') + "' oninput='gdQ(this.value)'><div id='gdl'></div><div id='gdm'><h3>Je veux…</h3>"
+    return "<button class='back' onclick='go(\"home\")'>← Retour</button><h1>Aide</h1><input type='text' aria-label='Rechercher dans l’aide' placeholder='Rechercher dans l’aide' value='" + esc(tmp.gq || '') + "' oninput='gdQ(this.value)'><div id='gdl'></div><div id='gdm'>" + demoLi() + "<h3>Je veux…</h3>"
       + li('go("cata")', '📚', 'Réviser tout de suite', 'Ajouter des séries prêtes pour ma filière') + li('go("help")', '🤖', 'Créer des QCM avec mon cours', 'La méthode avec une IA, étape par étape') + li('go("ateliers")', '🧮', 'M’entraîner au calcul et à la méthode', 'Exercices corrigés à l’infini') + li('tmp.eb=null;go("blanc")', '⏱️', 'Préparer un partiel', 'Un sujet chronométré, noté sur 20') + li('hlpGo("Changer de téléphone")', '📱', 'Changer de téléphone', 'Garder mes séries et ma licence')
       + '<h3>Tous les sujets</h3>' + SUJ.map(function (x) { var A = L.filter(function (a) { return a.s === x[0]; }); return li('gdT("' + x[0] + '")', x[2], x[1], esc(x[0] === 'nov' ? 'Ce qui a changé dernièrement' : A.slice(0, 3).map(function (a) { return a.t; }).join(', ') + (A.length > 3 ? '…' : ''))); }).join('') + '</div>';
+  };
+
+  /* Vidéo de démonstration : chargée seulement si on touche « Lire la vidéo » (video/demo.mp4, jamais mise en cache) */
+  var PLAY = "<svg class='ic' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='10'/><path d='M10 8l6 4-6 4z'/></svg>";
+  function demoLi() { return li('demo()', PLAY, 'Voir la démo en vidéo', 'ScoreUp en 2 minutes, sans le son · 4 Mo'); }
+  window.demo = function () {
+    suOpen("<h3 style='margin-top:0'>ScoreUp en 2 minutes</h3><div id='dmz'><p>Du premier lancement à l’examen blanc. Tout est expliqué par écrit, sans le son.</p><p class='mu'>La vidéo utilise Internet : environ 4 Mo.</p><button class='btn' onclick='demoGo()'>Lire la vidéo</button></div>");
+  };
+  window.demoGo = function () {
+    var z = document.getElementById('dmz'); if (!z) return;
+    z.innerHTML = "<video controls autoplay muted playsinline preload='auto' style='display:block;width:100%;max-height:68vh;border-radius:14px;background:#0F1B45' src='video/demo.mp4'></video>";
+    z.firstChild.onerror = function () { z.innerHTML = "<p>La vidéo ne se charge pas. Vérifie ta connexion, puis réessaie. Le guide écrit reste disponible sans Internet.</p><button class='btn' onclick='demoGo()'>Réessayer</button>"; };
   };
 
   /* « Comment faire » : chaque étape se replie */
@@ -119,7 +131,7 @@
   window.hlpGo = function (x) { tmp.ho = typeof x === 'number' ? x : parties().filter(function (p) { return p.t === x; }).map(function (p) { return p.i; })[0]; go('help'); setTimeout(function () { var e = document.getElementById('hp' + tmp.ho); if (e && tmp.ho) e.scrollIntoView({ block: 'start' }); }, 60); };
   V.help = function () {
     var o = tmp.ho || 0;
-    return "<button class='back' onclick='go(\"info\")'>← Aide</button><h1>Comment faire</h1><p class='mu'>Touche une étape pour l’ouvrir.</p>" + parties().map(function (p) { return "<details class='aac' id='hp" + p.i + "'" + (p.i === o ? ' open' : '') + " ontoggle='if(this.open)tmp.ho=" + p.i + "'><summary>" + esc(p.t) + '</summary><div>' + p.h + '</div></details>'; }).join('');
+    return "<button class='back' onclick='go(\"info\")'>← Aide</button><h1>Comment faire</h1><p class='mu'>Touche une étape pour l’ouvrir.</p>" + demoLi() + parties().map(function (p) { return "<details class='aac' id='hp" + p.i + "'" + (p.i === o ? ' open' : '') + " ontoggle='if(this.open)tmp.ho=" + p.i + "'><summary>" + esc(p.t) + '</summary><div>' + p.h + '</div></details>'; }).join('');
   };
 
   /* ---------- « ? » : l'aide de la page, sans la quitter ---------- */
