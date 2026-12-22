@@ -219,7 +219,7 @@
       + ".pr-ty{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:2px 7px;border-radius:6px;background:var(--pso);color:var(--ac)}"
       + ".pr-sn{display:block;font-weight:700;font-size:14.5px;margin-top:4px;line-height:1.3}.pr-sm{display:block;font-size:12.5px;color:var(--mu);margin-top:2px}"
       + ".pr-dot{flex:none;width:40px;height:40px;border-radius:10px;border:0;background:none;display:grid;place-items:center;color:var(--mu);cursor:pointer}"
-      + ".pr-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:640px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--cd);border-top:2px solid var(--bd);padding:8px 6px calc(12px + env(safe-area-inset-bottom,0px));z-index:15}"
+      + ".pr-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:640px;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--cd);border-top:2px solid var(--bd);padding:8px 6px calc(12px + env(safe-area-inset-bottom,0px));z-index:15}"
       + "html.big .pr-nav{max-width:900px}"
       + ".pr-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--mu);font:700 11.5px system-ui,sans-serif;cursor:pointer;padding:0}"
       + ".pr-nav span{width:46px;height:30px;border-radius:10px;display:grid;place-items:center;border:2px solid transparent}"
@@ -287,6 +287,7 @@
         + "<button onclick='go(\"stats\")' aria-label='Série de jours' style='color:#E08A00'>" + ic('flame', 19) + st.n + "</button>"
         + "<button onclick='go(\"prof\")' aria-label='XP' style='color:var(--ac)'>" + ic('boltf', 17) + fmt(G.xp) + "</button></div></div>";
       h += greet() + (typeof trialBanner === 'function' ? trialBanner() : '') + (typeof exBanner === 'function' ? exBanner() : '') + (typeof bkBanner === 'function' ? bkBanner() : '');
+      if (typeof nouv === 'function') nouv();
       if (tmp.note) { h += "<div class='cd g'>" + tmp.note + "</div>"; tmp.note = null; }
       if (!store) h += "<div class='w'>Ce navigateur ne permet pas de sauvegarder : tes séries disparaîtront quand tu fermeras la page.</div>"; else if (FULL) h += "<div class='w'>" + FULLMSG + "</div>";
 
@@ -409,8 +410,8 @@
     };
 
     /* ---------- Barre d'onglets, thème, nouveaux thèmes, raccourcis ---------- */
-    var TABS = [['home', 'home', 'Accueil'], ['ann', 'doc', 'Annales'], ['imp', 'plus', 'Ajouter'], ['prof', 'user', 'Profil']];
-    var GROUP = { jour: 'home', fiche: 'home', home: 'home', mat: 'home', arc: 'home', find: 'home', set: 'home', ann: 'ann', ast: 'ann', imp: 'imp', exp: 'imp', prof: 'prof', themes: 'prof', stats: 'prof', bdg: 'prof', hist: 'prof', fav: 'prof', goals: 'prof', cats: 'prof', bk: 'prof', reg: 'prof', help: 'prof', info: 'prof', ecole: 'prof' };
+    var TABS = [['home', 'home', 'Accueil'], ['ann', 'doc', 'Annales'], ['ateliers', 'bolt', 'Ateliers'], ['imp', 'plus', 'Ajouter'], ['prof', 'user', 'Profil']];
+    var GROUP = { ateliers: 'ateliers', atl: 'ateliers', lab: 'ateliers', redac: 'ateliers', stat: 'ateliers', cyc: 'ateliers', cata: 'imp', blanc: 'home', jour: 'ateliers', fiche: 'home', home: 'home', mat: 'home', arc: 'home', find: 'home', set: 'home', ann: 'ann', ast: 'ann', imp: 'imp', exp: 'imp', prof: 'prof', themes: 'prof', stats: 'prof', bdg: 'prof', hist: 'prof', fav: 'prof', goals: 'prof', cats: 'prof', bk: 'prof', reg: 'prof', help: 'prof', info: 'prof', ecole: 'prof' };
     function navHtml() {
       var a = GROUP[view];
       return "<nav class='pr-nav' aria-label='Navigation'>" + TABS.map(function (t) {

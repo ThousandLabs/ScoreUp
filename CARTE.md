@@ -17,6 +17,10 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 | Licence dans les réglages | `index.html` › `Licence</b>` |
 | Statistiques envoyées | dernier script d'`index.html` › `function statut`, `function check` |
 | Nouvelle interface, mises à jour au choix | `nouvelle-interface.js` › `updCheck` |
+| Ateliers (moteur, générateurs, laboratoire HTML, rédaction) | `ateliers.js` › `AT.push`, `V.atl`, `V.lab`, `V.redac` |
+| Catalogue, examen blanc, réglages par rubrique, annonce de version | `catalogue.js` › `V.cata`, `V.blanc`, `RB`, `WN` |
+| Textes des 50 séries du catalogue | `catalogue-series.js` (une ligne par question : `question|bonne|autre|autre|autre|explication`) |
+| Écoles et filières | `index.html` › `SCHOOLS`, complétées par `PLUS` dans `catalogue.js` |
 | Calculatrice flottante | `calculatrice.js` |
 | Hors ligne et versions | `sw.js` › `CACHE`, `AIDE` |
 | Séries par code de 4 caractères | `series/` |
@@ -25,7 +29,7 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 ## À chaque changement visible
 
 1. `CACHE` dans `sw.js` : sans nouveau numéro, personne ne reçoit la mise à jour.
-2. Une annonce `DB.nvNN` dans `home:function`, le Guide et le dictionnaire anglais.
+2. Une annonce : nouveau numéro `WN` et texte de `nouv` dans `catalogue.js` (les deux interfaces), le Guide (`V.info` dans `catalogue.js` ou `index.html`) et le dictionnaire anglais.
 3. La brochure si une formule, un prix ou une grande fonction change.
 
 ## Codes (créés par Thousand Admin)
@@ -36,6 +40,10 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 
 ## Pièges connus
 
+- Ordre de chargement : `ateliers.js`, `nouvelle-interface.js`, `catalogue.js`. Tout nouveau fichier doit entrer dans `ASSETS` (`sw.js`).
+- `load()` garde tous les champs de `DB` : ne pas revenir à une liste fermée, sinon la progression des ateliers s’efface au redémarrage.
+- Une bonne réponse nettement plus longue que les autres se devine : équilibrer les choix.
+- Droit du travail sénégalais : Code de septembre 2026 (loi n° 2026-18). À revérifier avant toute modification.
 - Ne jamais renommer les clés `qcm_*` : données et licences des utilisateurs.
 - Une ancienne version reste servie tant que l'utilisateur n'a pas accepté la mise à jour. Sur l'écran d'activation, c'est `AIDE` (`sw.js`) qui la propose.
 - Plusieurs applis Thousand Labs partagent le même domaine : ne toucher qu'aux caches `scoreup-v*`.
