@@ -20,6 +20,8 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 | Ateliers (moteur, générateurs, laboratoire HTML, rédaction) | `ateliers.js` › `AT.push`, `V.atl`, `V.lab`, `V.redac` |
 | Catalogue, examen blanc, réglages par rubrique, annonce de version | `catalogue.js` › `V.cata`, `V.blanc`, `RB`, `WN` |
 | Textes des 50 séries du catalogue | `catalogue-series.js` (une ligne par question : `question|bonne|autre|autre|autre|explication`) |
+| Ateliers visibles par filière | `ateliers.js` › `FA`, `atProf` |
+| Question « Quelle est ta filière ? », filière saisie à la main | `catalogue.js` › `V.filiere`, `MOTS`, `filProche` |
 | Écoles et filières | `index.html` › `SCHOOLS`, complétées par `PLUS` dans `catalogue.js` |
 | Calculatrice flottante | `calculatrice.js` |
 | Hors ligne et versions | `sw.js` › `CACHE`, `AIDE` |

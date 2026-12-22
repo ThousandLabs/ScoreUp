@@ -30,9 +30,57 @@
   SCHOOLS.forEach(function (x) { (PLUS[x.id] || []).forEach(function (f) { if (x.fil.indexOf(f) < 0) x.fil.push(f); }); });
   /* Ces filières n'ont pas toutes leurs propres séries : on les relie aux plus proches */
   var PROCHE = { 'Agrobusiness': 'Administration des affaires', 'Contentieux et recouvrement': 'Droit des affaires et fiscalité', 'Administration publique': 'Droit privé fondamental', 'Technologie, transport et logistique': 'Logistique et supply chain', 'Mathématiques appliquées et économétrie': 'Big data et actuariat', 'Électronique et télécommunications': 'Réseaux et systèmes', 'Gestion de projet digital': 'Développement web et mobile', 'Événements culturels': 'Communication' };
-  function fil() { var s = mySchool(), f = lsg('qcm_fil'); return s && f && s.fil.indexOf(f) >= 0 ? f : ''; }
-  window.filSet = function (v) { lss('qcm_fil', v); if (tmp.ct) tmp.ct.f = v; R(true); };
-  function filCard() { var s = mySchool(); return s ? "<label for='fils'>Ma filière</label><select id='fils' onchange='filSet(this.value)'><option value=''>Toutes les filières</option>" + s.fil.map(function (f) { return '<option' + (f === fil() ? ' selected' : '') + '>' + esc(f) + '</option>'; }).join('') + '</select>' : ''; }
+  function fil() { var p = atProf(); return !p ? '' : p.x ? '*' : p.n; }
+  function filCard() { var p = atProf(); return mySchool() ? "<p style='margin:10px 0 4px'><b>Ma filière</b><br>" + (p ? esc(p.n) : "<span class='mu'>Pas encore indiquée</span>") + "</p><button class='btn s' onclick='filGo()'>" + (p ? 'Changer de filière' : 'Indiquer ma filière') + '</button>' : ''; }
+  function garde(n, P, x) { if (x) { lss('qcm_filx', JSON.stringify({ n: n, p: P })); lss('qcm_fil', ''); } else { lss('qcm_fil', n); lss('qcm_filx', ''); } tmp.ct = null; tmp.ato = false; }
+
+  /* Filière saisie à la main : mots reconnus → filières les plus proches. L'ordre va du plus précis au plus général. */
+  var MOTS = [
+    [/iage|miage|informatique.*gestion|gestion.*informatique/, 'Informatique appliquée à la gestion (IAGE)'], [/cyber|securite.*(info|reseau|system)|hack/, 'Sécurité des systèmes d’information'], [/market\w*.*(digital|numeri|web)|(digital|web)\w* market|e-?commerce/, 'Marketing digital'], [/commun\w*.*(digital|numeri|web)|community|reseaux sociaux/, 'Communication digitale'], [/projet.*(digital|numeri|web)/, 'Gestion de projet digital'],
+    [/\bweb\b|mobile|front|full ?stack/, 'Développement web et mobile'], [/design|\bux\b|\bui\b|graphi|infograph/, 'Webdesign et UX/UI'], [/multimedia|audiovisu|video|cinema|animation|photo/, 'Création multimédia'],
+    [/data|donnees|intelligence artificielle|\bia\b|actuari|machine learning/, 'Big data et actuariat'], [/electro|telecom|robot|automat|embarqu/, 'Électronique et télécommunications'], [/mathemat|econometr|statisti/, 'Mathématiques appliquées et économétrie'], [/reseau(?!x sociaux)|systeme|cloud/, 'Réseaux et systèmes'], [/logiciel|program|developp?eu|informati|\bcode/, 'Génie logiciel'],
+    [/notari|patrimoin|immobili/, 'Droit notarial et gestion du patrimoine'], [/mari(t|n)|portuair|douan/, 'Droit maritime et activités portuaires'], [/energ|\bmine|petrol|\bgaz\b/, 'Droit de l’énergie et des mines'], [/marches? publi/, 'Passation des marchés publics'], [/contentieux|recouvr/, 'Contentieux et recouvrement'], [/administration publi|secteur public|\bena\b/, 'Administration publique'], [/fiscal|droit.*affaire|juri\w* .*(affaire|entrepri)/, 'Droit des affaires et fiscalité'], [/droit|jurid|juris|penal|magistrat|avocat|barreau/, 'Droit privé fondamental'],
+    [/relations? inter|diploma|geopoliti|cooperation|humanitair/, 'Relations internationales'], [/politi/, 'Science politique'], [/territori|gouvernance|decentral|collectivit|amenagement/, 'Gouvernance territoriale'], [/journal|media\b|medias|presse|redaction/, 'Journalisme et métiers de l’information'], [/evenement|culturel/, 'Événements culturels'], [/communic|relations? publi|publicit/, 'Communication'],
+    [/agro|agri|elevage/, 'Agrobusiness'], [/transport|transit/, 'Technologie, transport et logistique'], [/logist|supply|achat|approvision/, 'Logistique et supply chain'], [/banqu|assuran|bourse|microfinan/, 'Banque et assurance'], [/compta|financ|audit|controle de gestion|expert/, 'Comptabilité, finance et audit'], [/ressources? humain|\bg?rh\b|personnel/, 'Ressources humaines'], [/market|vente|commerc|relation client/, 'Marketing, vente et relation client'], [/(management|commerce|affaires|business) inter|import|export/, 'Management international'], [/gestion|manage|affaires|entrepre|hotel|touris|sante|projet|econom|\bbba\b|\bqualite/, 'Administration des affaires']
+  ];
+  window.filProche = function (t) {
+    var w = rech(t), s = mySchool(), R0 = []; MOTS.forEach(function (m) { if (m[0].test(w) && R0.indexOf(m[1]) < 0) R0.push(m[1]); });
+    var ex = Object.keys(ATFA).filter(function (f) { return rech(f) === w.trim(); })[0]; if (ex) return [ex];
+    /* « gestion » ou « droit » seuls sont vagues : on les ignore si un mot plus précis est reconnu, sauf quand c'est le seul lien avec l'école choisie */
+    var V0 = ['Administration des affaires', 'Droit privé fondamental', 'Génie logiciel', 'Marketing, vente et relation client'], ici = function (f) { return s.fil.indexOf(f) >= 0; };
+    if (R0.indexOf('Communication digitale') >= 0) V0.push('Communication');
+    var P0 = R0.filter(function (f) { return V0.indexOf(f) < 0; }); if (P0.length) R0 = P0.some(ici) ? P0 : P0.concat(R0.filter(function (f) { return V0.indexOf(f) >= 0 && ici(f); }));
+    return R0.sort(function (a, b) { return (s.fil.indexOf(b) >= 0) - (s.fil.indexOf(a) >= 0); }).slice(0, 3);
+  };
+  window.filGo = function (deb) { tmp.fl = { deb: deb ? 1 : 0, ret: view === 'reg' || view === 'ateliers' || view === 'cata' ? view : 'home', e: 0 }; go('filiere'); };
+  window.filPick = function (b) { var n = b.dataset.f; garde(n, [n]); tmp.fl.e = 3; R(); };
+  window.filMan = function () { tmp.fl.e = 1; R(); setTimeout(function () { var i = document.getElementById('flx'); if (i) i.focus(); }, 60); };
+  window.filNext = function () { var i = document.getElementById('flx'), v = i ? i.value.replace(/\s+/g, ' ').trim().slice(0, 80) : ''; if (v.length < 2) { suToast('Écris le nom de ta filière.'); return; } tmp.fl.n = v; tmp.fl.p = filProche(v); tmp.fl.tr = tmp.fl.p.slice(); tmp.fl.e = 2; R(); };
+  window.filTog = function (b) { var p = tmp.fl.p, i = p.indexOf(b.dataset.f); if (i >= 0) p.splice(i, 1); else p.push(b.dataset.f); R(true); };
+  window.filOk = function () { garde(tmp.fl.n, tmp.fl.p, 1); tmp.fl.e = 3; R(); };
+  window.filEnd = function (add) { var n = 0; if (add) { n = addSets(mesSeries().filter(function (x) { return !gs(x.id); })); save(); } var r = tmp.fl.deb ? 'home' : tmp.fl.ret; tmp.fl = null; if (r === 'home' && n) tmp.note = n + (n > 1 ? ' séries ajoutées' : ' série ajoutée') + ' pour ta filière. Bonne révision !'; else if (n) suToast(n + (n > 1 ? ' séries ajoutées.' : ' série ajoutée.')); go(r); };
+  function mesSeries() { return CAT ? choix(lsg('qcm_school'), fil()) : []; }
+  V.filiere = function () {
+    var s = mySchool(), z = tmp.fl || (tmp.fl = { ret: 'home', e: 0 }); if (!s) return V.ecole();
+    var h = "<button class='back' onclick='" + (z.e === 1 || z.e === 2 ? 'tmp.fl.e--;R()' : 'filEnd()') + "'>" + (z.deb && !z.e ? 'Passer cette étape' : '← Retour') + '</button>';
+    if (z.e === 1) return h + "<h1>Le nom de ta filière</h1><p class='mu'>Écris-le comme sur ton inscription. ScoreUp cherche les filières les plus proches pour te proposer des séries et des ateliers adaptés.</p><label for='flx'>Ma filière</label><input type='text' id='flx' maxlength='80' value='" + esc(z.n || '') + "' placeholder='Ex. Fiscalité, Cybersécurité, Tourisme…' onkeydown='if(event.key===\"Enter\")filNext()'><button class='btn' onclick='filNext()'>Continuer</button>";
+    if (z.e === 2) {
+      var L = z.tr.concat(s.fil.filter(function (f) { return z.tr.indexOf(f) < 0; }));
+      return h + '<h1>' + esc(z.n) + '</h1><p>' + (z.tr.length ? 'Voici ce qui s’en rapproche le plus. Tu peux ajuster.' : 'ScoreUp ne reconnaît pas cette filière. Coche celles dont les cours ressemblent aux tiens, ou continue avec les contenus généraux de ton école.') + "</p><div class='cd'>" + L.map(function (f) { return "<label class='ebc'><input type='checkbox' data-f=\"" + esc(f) + "\"" + (z.p.indexOf(f) >= 0 ? ' checked' : '') + " onchange='filTog(this)'><span>" + esc(f) + '</span></label>'; }).join('') + "</div><button class='btn' onclick='filOk()'>Continuer</button>";
+    }
+    if (z.e === 3) {
+      var p = atProf(), A = AT.filter(function (a) { return (!a.on || a.on()) && (p.p.length ? atDe(p.p).indexOf(a) >= 0 : a.ec.indexOf(s.id) >= 0); });
+      h += '<h1>' + esc(p.n) + '</h1>' + (p.x && p.p.length ? "<p class='mu'>Contenus proches : " + esc(p.p.join(', ')) + '.</p>' : '') + (atOn() ? "<div class='cd'><b>🧮 " + A.length + ' ateliers pour toi</b><p>' + A.map(function (a) { return esc(a.nom); }).join(', ') + '.</p></div>' : '');
+      if (!CAT) { if (!z.ko) charge().then(function () { if (view === 'filiere') R(true); }, function () { z.ko = 1; if (view === 'filiere') R(true); }); return h + (z.ko ? "<p class='mu'>Les séries n’ont pas pu se charger. Tu les retrouveras dans le Catalogue.</p>" : "<p class='mu' role='status'>Chargement…</p>") + "<button class='btn' onclick='filEnd()'>Continuer</button>"; }
+      var S0 = mesSeries(), m = S0.filter(function (x) { return !gs(x.id); }), K = []; m.forEach(function (x) { if (K.indexOf(x.cat) < 0) K.push(x.cat); });
+      h += "<div class='cd'><b>📚 " + S0.length + ' séries pour toi</b><p>' + (m.length ? m.length + ' à ajouter : ' + esc(K.join(', ')) + '.' : 'Tu les as déjà toutes.') + "</p><p class='mu'>Tu peux aussi les choisir une par une plus tard, dans le Catalogue.</p></div>";
+      return h + (m.length ? "<button class='btn' onclick='filEnd(1)'>Ajouter ces " + m.length + " séries</button><button class='btn s' onclick='filEnd()'>Continuer sans ajouter</button>" : "<button class='btn' onclick='filEnd()'>Continuer</button>");
+    }
+    return h + "<h1>Quelle est ta filière ?</h1><p class='mu'>" + esc(s.nom) + '. ScoreUp affichera seulement les ateliers et les séries qui te concernent.</p>' + s.fil.map(function (f) { var a = atProf(); return "<button class='btn s' data-f=\"" + esc(f) + "\" onclick='filPick(this)'>" + esc(f) + (a && !a.x && a.n === f ? ' (actuelle)' : '') + '</button>'; }).join('') + "<button class='btn' onclick='filMan()'>Ma filière n’est pas dans la liste</button>";
+  };
+  /* Après le choix de l'école, on demande la filière */
+  var pickOld = window.ecPick;
+  window.ecPick = function (imp) { var av = lsg('qcm_school'), g = window.go; window.go = function () { }; try { pickOld(imp); } finally { window.go = g; } /* un seul changement d'écran, sinon le bouton Retour du téléphone quitte l'appli */ if (av !== lsg('qcm_school')) { lss('qcm_fil', ''); lss('qcm_filx', ''); tmp.ct = null; } if (mySchool() && !atProf()) filGo(1); else go('home'); };
 
   /* ---------- Catalogue ---------- */
   var CAT = null, LOAD = null;
@@ -59,13 +107,18 @@
   }
   window.catCharge = charge;
   function rech(x) { return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  /* f : nom d'une filière, « * » pour la filière saisie à la main, vide pour toutes */
+  function choix(e, f) {
+    var p = atProf(), P = (f === '*' ? (p ? p.p : []) : f ? [f] : []).map(function (x) { return PROCHE[x] || x; });
+    return CAT.filter(function (x) { var ec = !e || x.ec.indexOf(e) >= 0; if (!P.length) return ec; return x.fil ? (ec || f === '*') && P.some(function (y) { return x.fil.indexOf(y) >= 0; }) : ec; });
+  }
   function lis() {
-    var c = tmp.ct, f = PROCHE[c.f] || c.f, w = rech(c.q || '').trim();
-    return CAT.filter(function (x) { return (!c.e || x.ec.indexOf(c.e) >= 0) && (!f || !x.fil || x.fil.indexOf(f) >= 0) && (!w || rech(x.name + ' ' + x.cat).indexOf(w) >= 0) && (!c.n || !gs(x.id)); });
+    var c = tmp.ct, w = rech(c.q || '').trim();
+    return choix(c.e, c.f).filter(function (x) { return (!w || rech(x.name + ' ' + x.cat).indexOf(w) >= 0) && (!c.n || !gs(x.id)); });
   }
   function nq(x) { return (x.txt.match(/^Q:/gm) || []).length; }
   window.ctE = function (e) { tmp.ct.e = e; tmp.ct.f = e === lsg('qcm_school') ? fil() : ''; R(true); };
-  window.ctF = function (v) { tmp.ct.f = v; if (tmp.ct.e === lsg('qcm_school')) lss('qcm_fil', v); R(true); };
+  window.ctF = function (v) { tmp.ct.f = v; R(true); };
   window.ctQ = function (v) { tmp.ct.q = v; var z = document.getElementById('ctl'); if (z) z.innerHTML = liste(); };
   window.ctN = function () { tmp.ct.n = !tmp.ct.n; R(true); };
   window.ctAdd = function (id) { var x = CAT.filter(function (y) { return y.id === id; })[0]; if (!x) return; var n = addSets([x]); save(); try { suClose(); } catch (e) { } suToast(n ? 'Série ajoutée dans « ' + x.cat + ' ».' : 'Cette série est déjà là.'); R(true); };
@@ -92,7 +145,7 @@
     var L = lis(), m = L.filter(function (x) { return !gs(x.id); }).length, s = school(c.e);
     h += "<p class='mu'>" + CAT.length + ' séries de cours, niveau L1. Ce sont des bases générales : ton cours reste la référence. Tes séries de cours se créent toujours dans « Importer ».</p>'
       + "<div class='chips' role='group' aria-label='École'><button class='chip" + (c.e ? '' : ' on') + "' onclick='ctE(\"\")'>Toutes</button>" + SCHOOLS.map(function (x) { return "<button class='chip" + (c.e === x.id ? ' on' : '') + "' onclick='ctE(\"" + x.id + "\")'>" + esc(x.nom.replace(/^École d(e |’)/, '').replace(' Leadership Institute', '')) + '</button>'; }).join('') + '</div>'
-      + (s ? "<label for='ctf'>Filière</label><select id='ctf' onchange='ctF(this.value)'><option value=''>Toutes les filières</option>" + s.fil.map(function (f) { return '<option' + (f === c.f ? ' selected' : '') + '>' + esc(f) + '</option>'; }).join('') + '</select>' : '')
+      + (s ? "<label for='ctf'>Filière</label><select id='ctf' onchange='ctF(this.value)'><option value=''>Toutes les filières</option>" + (c.e === lsg('qcm_school') && atProf() && atProf().x ? "<option value='*'" + (c.f === '*' ? ' selected' : '') + '>' + esc(atProf().n) + '</option>' : '') + s.fil.map(function (f) { return '<option' + (f === c.f ? ' selected' : '') + '>' + esc(f) + '</option>'; }).join('') + '</select>' : '')
       + "<input type='text' aria-label='Rechercher dans le catalogue' placeholder='Rechercher : contrat, SQL, marketing…' value='" + esc(c.q || '') + "' oninput='ctQ(this.value)'>"
       + "<label class='c'><input type='checkbox'" + (c.n ? ' checked' : '') + " onchange='ctN()'> Masquer les séries déjà ajoutées</label>";
     if (m > 1 && !c.q) h += "<button class='btn s' onclick='ctAll()'>" + (c.c ? 'Confirmer : ajouter ' + m + ' séries' : 'Ajouter les ' + m + ' séries affichées') + '</button>';
@@ -127,12 +180,12 @@
   };
 
   /* ---------- Accueil : entrées communes aux deux interfaces ---------- */
-  window.ctHome = function () { return "<div class='row'><button class='btn s' onclick='go(\"cata\")'>📚 Catalogue</button><button class='btn s' onclick='tmp.eb=null;go(\"blanc\")'>⏱️ Examen blanc</button></div>"; };
+  window.ctHome = function () { return (mySchool() && !atProf() ? "<button class='btn s' onclick='filGo()'>🎓 Indiquer ma filière</button>" : '') + "<div class='row'><button class='btn s' onclick='go(\"cata\")'>📚 Catalogue</button><button class='btn s' onclick='tmp.eb=null;go(\"blanc\")'>⏱️ Examen blanc</button></div>"; };
 
   /* ---------- Nouveautés de la version (une seule fois) ---------- */
   window.nouv = function () {
     if (lsg('qcm_wn') === WN) return; lss('qcm_wn', WN); if (!DB.sets.length || tmp.note) return;
-    tmp.note = 'Nouveau : le Catalogue réunit 75 séries pour toutes les écoles, les Ateliers inventent des exercices corrigés par filière, et l’Examen blanc mélange tes séries en un sujet chronométré. Les réglages sont rangés par rubrique, avec la taille du texte. Tout est expliqué dans le Guide.';
+    tmp.note = 'Nouveau : le Catalogue réunit 75 séries pour toutes les écoles, les Ateliers inventent des exercices corrigés pour ta filière (indique-la dans Ateliers), et l’Examen blanc mélange tes séries en un sujet chronométré. Les réglages sont rangés par rubrique, avec la taille du texte. Tout est expliqué dans le Guide.';
   };
 
   /* ---------- Réglages par rubrique ---------- */
@@ -162,7 +215,8 @@
     var h = gOld(), g = "<div class='cd'><b>📚 Catalogue</b><p>Le Catalogue réunit toutes les séries de ScoreUp, niveau L1. Choisis une école et une filière, touche une série pour voir ses premières questions, puis « Ajouter ». Elle se range dans sa matière. Ce sont des bases générales : si ton prof enseigne une autre règle, suis ton cours.</p></div>"
       + "<div class='cd'><b>🧮 Ateliers</b><p>Les Ateliers inventent des exercices à l’infini et les corrigent par calcul : numération, adressage IP, algorithmes, SQL, HTML et CSS, mathématiques financières, gestion, stocks, indicateurs RH et marketing, économie, scrutins, classements et cas pratiques de droit, capitales africaines, verbes anglais. Remplis les cases, puis touche « Corriger ». « Défi » enchaîne 10 exercices et te note sur 20. L’étoile place un atelier sur l’accueil.</p><p>Arrondis à deux décimales : ScoreUp accepte un petit écart. L’« Atelier de rédaction » te guide pour un cas pratique, une fiche d’arrêt, une dissertation ou un article, et garde tes brouillons sur ton téléphone.</p></div>"
       + "<div class='cd'><b>⏱️ Examen blanc</b><p>Choisis une ou plusieurs matières, le nombre de questions et le temps : ScoreUp compose un sujet équilibré à partir de tes séries, avec une note sur 20 et les corrections à la fin.</p></div>"
-      + "<div class='cd'><b>⚙️ Réglages par rubrique</b><p>Les réglages sont rangés dans Profil, Révision, Affichage, Données et Aide, avec une recherche. Dans « Confort de lecture », choisis la taille du texte et coupe les animations. Dans « Mon école », indique ta filière : le Catalogue s’ouvre directement sur elle.</p></div>";
+      + "<div class='cd'><b>⚙️ Réglages par rubrique</b><p>Les réglages sont rangés dans Profil, Révision, Affichage, Données et Aide, avec une recherche. Dans « Confort de lecture », choisis la taille du texte et coupe les animations. </p></div>"
+      + "<div class='cd'><b>🎓 Ma filière</b><p>Après l’école, ScoreUp te demande ta filière : les Ateliers et le Catalogue montrent alors ce qui te concerne. Si elle n’est pas dans la liste, touche « Ma filière n’est pas dans la liste » et écris son nom : ScoreUp te propose les contenus les plus proches. Tu peux la changer dans Réglages, « Mon école », et voir les autres ateliers avec le bouton en bas de la page Ateliers.</p></div>";
     var i = h.indexOf("<div class='cd'>"); return i >= 0 ? h.slice(0, i) + g + h.slice(i) : h + g;
   };
   var heOld = V.help;
@@ -174,7 +228,7 @@
 
   /* ---------- Traduction de l'interface (les exercices restent en français) ---------- */
   try {
-    var EN = { 'Catalogue': 'Catalogue', 'Calculs de gestion': 'Business calculations', 'Ateliers': 'Workshops', 'Examen blanc': 'Mock exam', '← Ateliers': '← Workshops', 'Ajouter': 'Add', 'Ajoutée': 'Added', 'Toutes les filières': 'All programmes', 'Filière': 'Programme', 'Ma filière': 'My programme', 'Masquer les séries déjà ajoutées': 'Hide sets already added', 'Rechercher un réglage': 'Search settings', 'Tout': 'All', 'Profil': 'Profile', 'Révision': 'Study', 'Affichage': 'Display', 'Données': 'Data', 'Aide': 'Help', 'Confort de lecture': 'Reading comfort', 'Taille du texte dans toute l’appli.': 'Text size across the app.', 'Petite': 'Small', 'Normale': 'Normal', 'Grande': 'Large', 'Très grande': 'Very large', 'Animations de l’interface': 'Interface animations', 'Corriger': 'Check', 'Voir le corrigé': 'See the solution', 'Corrigé détaillé': 'Detailed solution', 'Nouvel exercice →': 'New exercise →', 'Exercice suivant →': 'Next exercise →', 'Voir ma note': 'See my grade', '🎯 Défi : 10 exercices notés sur 20': '🎯 Challenge: 10 exercises graded out of 20', 'Quitter le défi': 'Leave the challenge', 'Défi terminé': 'Challenge complete', 'Refaire un défi': 'New challenge', 'Entraînement libre': 'Free practice', '✅ Tout est juste !': '✅ All correct!', 'Des exercices inventés à l’infini, avec un corrigé détaillé. L’étoile affiche un atelier sur ton accueil.': 'Endless generated exercises with detailed solutions. The star shows a workshop on your home screen.', 'Pour les autres écoles': 'For the other schools', 'Tous les ateliers': 'All workshops', 'Matières': 'Subjects', 'Nombre de questions': 'Number of questions', 'Temps par question': 'Time per question', 'Points négatifs : −0,25 par mauvaise réponse': 'Negative marking: −0.25 per wrong answer', '📚 Catalogue': '📚 Catalogue', '⏱️ Examen blanc': '⏱️ Mock exam', 'ScoreUp compose un sujet avec les questions de plusieurs séries, chronométré et noté sur 20. Les corrections s’affichent à la fin.': 'ScoreUp builds a timed paper from several sets, graded out of 20. Solutions appear at the end.', 'Ajouter à mes séries': 'Add to my sets', 'Ouvrir la série': 'Open the set', 'Vérifier': 'Check', 'Voir une solution': 'See a solution', 'Masquer la solution': 'Hide the solution', 'Défi suivant →': 'Next challenge →', 'Choisir': 'Choose', 'Résultat': 'Result', 'Réponse': 'Answer', 'Chargement…': 'Loading…' };
+    var EN = { 'Catalogue': 'Catalogue', 'Calculs de gestion': 'Business calculations', 'Ateliers': 'Workshops', 'Examen blanc': 'Mock exam', '← Ateliers': '← Workshops', 'Ajouter': 'Add', 'Ajoutée': 'Added', 'Toutes les filières': 'All programmes', 'Filière': 'Programme', 'Quelle est ta filière ?': 'What is your programme?', 'Ma filière n’est pas dans la liste': 'My programme is not listed', 'Passer cette étape': 'Skip this step', 'Changer de filière': 'Change programme', 'Indiquer ma filière': 'Set my programme', '🎓 Indiquer ma filière': '🎓 Set my programme', 'Le nom de ta filière': 'Name of your programme', 'Continuer sans ajouter': 'Continue without adding', 'Masquer les ateliers des autres filières': 'Hide other workshops', 'Ma filière': 'My programme', 'Masquer les séries déjà ajoutées': 'Hide sets already added', 'Rechercher un réglage': 'Search settings', 'Tout': 'All', 'Profil': 'Profile', 'Révision': 'Study', 'Affichage': 'Display', 'Données': 'Data', 'Aide': 'Help', 'Confort de lecture': 'Reading comfort', 'Taille du texte dans toute l’appli.': 'Text size across the app.', 'Petite': 'Small', 'Normale': 'Normal', 'Grande': 'Large', 'Très grande': 'Very large', 'Animations de l’interface': 'Interface animations', 'Corriger': 'Check', 'Voir le corrigé': 'See the solution', 'Corrigé détaillé': 'Detailed solution', 'Nouvel exercice →': 'New exercise →', 'Exercice suivant →': 'Next exercise →', 'Voir ma note': 'See my grade', '🎯 Défi : 10 exercices notés sur 20': '🎯 Challenge: 10 exercises graded out of 20', 'Quitter le défi': 'Leave the challenge', 'Défi terminé': 'Challenge complete', 'Refaire un défi': 'New challenge', 'Entraînement libre': 'Free practice', '✅ Tout est juste !': '✅ All correct!', 'Des exercices inventés à l’infini, avec un corrigé détaillé. L’étoile affiche un atelier sur ton accueil.': 'Endless generated exercises with detailed solutions. The star shows a workshop on your home screen.', 'Pour les autres écoles': 'For the other schools', 'Tous les ateliers': 'All workshops', 'Matières': 'Subjects', 'Nombre de questions': 'Number of questions', 'Temps par question': 'Time per question', 'Points négatifs : −0,25 par mauvaise réponse': 'Negative marking: −0.25 per wrong answer', '📚 Catalogue': '📚 Catalogue', '⏱️ Examen blanc': '⏱️ Mock exam', 'ScoreUp compose un sujet avec les questions de plusieurs séries, chronométré et noté sur 20. Les corrections s’affichent à la fin.': 'ScoreUp builds a timed paper from several sets, graded out of 20. Solutions appear at the end.', 'Ajouter à mes séries': 'Add to my sets', 'Ouvrir la série': 'Open the set', 'Vérifier': 'Check', 'Voir une solution': 'See a solution', 'Masquer la solution': 'Hide the solution', 'Défi suivant →': 'Next challenge →', 'Choisir': 'Choose', 'Résultat': 'Result', 'Réponse': 'Answer', 'Chargement…': 'Loading…' };
     for (var k in EN) if (!window.TLL_EN[k]) window.TLL_EN[k] = EN[k];
     if (TLL.maj) TLL.maj(); /* le dictionnaire a pu être lu avant ces ajouts et ceux de nouvelle-interface.js */
   } catch (e) { }

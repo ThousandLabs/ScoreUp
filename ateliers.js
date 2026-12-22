@@ -102,18 +102,36 @@ var AT = [];
   };
 
   /* ---------- Liste des ateliers ---------- */
-  function mine(a) { var k = lsg('qcm_school'); return a.ec.indexOf(k) >= 0; }
+  /* Ateliers utiles à chaque filière (« vb » et « red » conviennent à toutes). Une filière absente d'ici suit son école. */
+  var FA = {
+    'Comptabilité, finance et audit': 'cyc jour stat fin gest eco', 'Banque et assurance': 'fin stat gest cyc jour eco', 'Marketing, vente et relation client': 'mkd gest stat eco', 'Ressources humaines': 'rh gest stat eco', 'Logistique et supply chain': 'log gest stat eco', 'Administration des affaires': 'gest cyc jour fin rh log mkd stat eco', 'Management international': 'eco gest log fin stat', 'Agrobusiness': 'gest log cyc jour fin stat eco',
+    'Droit privé fondamental': 'cla cas scr eco', 'Droit des affaires et fiscalité': 'cla cas gest scr eco', 'Droit notarial et gestion du patrimoine': 'cla cas gest scr eco', 'Droit maritime et activités portuaires': 'cla cas scr eco', 'Droit de l’énergie et des mines': 'cla cas scr eco', 'Passation des marchés publics': 'cla cas gest scr eco', 'Contentieux et recouvrement': 'cla cas gest scr eco', 'Administration publique': 'cla cas gest scr eco',
+    'Informatique appliquée à la gestion (IAGE)': 'algo sql num html gest cyc jour stat eco', 'Génie logiciel': 'algo sql num html ip stat', 'Réseaux et systèmes': 'ip num algo sql stat', 'Sécurité des systèmes d’information': 'ip num algo sql stat', 'Big data et actuariat': 'stat algo sql fin num eco', 'Management et technologies': 'gest algo sql num log stat eco', 'Technologie, transport et logistique': 'log gest stat eco', 'Mathématiques appliquées et économétrie': 'stat eco fin algo', 'Électronique et télécommunications': 'num ip algo stat',
+    'Développement web et mobile': 'html sql algo', 'Webdesign et UX/UI': 'html', 'Marketing digital': 'mkd html', 'Communication digitale': 'mkd html', 'Création multimédia': 'html', 'Gestion de projet digital': 'html mkd gest',
+    'Science politique': 'scr cla geo eco', 'Relations internationales': 'geo eco cla scr', 'Gouvernance territoriale': 'scr cla geo gest eco', 'Communication': 'mkd geo', 'Journalisme et métiers de l’information': 'geo scr', 'Événements culturels': 'mkd gest geo'
+  };
+  window.ATFA = FA;
+  /* Filière de l'étudiant : {n: nom affiché, p: filières connues qui servent de modèle, x: 1 si saisie à la main} */
+  window.atProf = function () {
+    var s = mySchool(); if (!s) return null;
+    try { var x = JSON.parse(lsg('qcm_filx') || 'null'); if (x && typeof x.n === 'string' && Array.isArray(x.p)) return { n: x.n, p: x.p.filter(function (f) { return FA.hasOwnProperty(f); }), x: 1 }; } catch (e) { }
+    var f = lsg('qcm_fil'); return f && s.fil.indexOf(f) >= 0 ? { n: f, p: [f] } : null;
+  };
+  window.atDe = function (P) { return AT.filter(function (a) { return a.id === 'vb' || a.id === 'red' || P.some(function (f) { return FA[f] && FA[f].split(' ').indexOf(a.id) >= 0; }); }); };
+  function mine(a) { var p = atProf(); return p && p.p.length ? atDe(p.p).indexOf(a) >= 0 : a.ec.indexOf(lsg('qcm_school')) >= 0; }
   function carte(a) {
     var z = a.st ? a.st() : S(a.id), pin = (OPT().pin || []).indexOf(a.id) >= 0;
     return "<div class='cd atk'><button class='atb' onclick='atOpen(\"" + a.id + "\")'><span class='eci'>" + a.ic + "</span><span><b>" + esc(a.nom) + "</b><span class='mu'>" + esc(a.ds) + '</span>' + (z && z.n ? "<span class='mu atp'>" + z.ok + ' réussi' + (z.ok > 1 ? 's' : '') + ' sur ' + z.n + (z.best != null ? ' · record ' + F(z.best, 1) + '/20' : '') + '</span>' : '') + "</span></button><button class='star' aria-pressed='" + pin + "' aria-label='" + (pin ? 'Retirer de l’accueil' : 'Afficher sur l’accueil') + "' onclick='atPin(\"" + a.id + "\")'>" + (pin ? '★' : '☆') + '</button></div>';
   }
   window.atPin = function (id) { var o = OPT(), L = Array.isArray(o.pin) ? o.pin : [], i = L.indexOf(id); if (i >= 0) L.splice(i, 1); else L.push(id); o.pin = L; save(); R(true); suToast(i >= 0 ? 'Retiré de l’accueil.' : 'Ajouté à l’accueil.'); };
   V.ateliers = function () {
-    var L = AT.filter(function (a) { return !a.on || a.on(); }), A = L.filter(mine), B = L.filter(function (a) { return !mine(a); }), ms = mySchool();
+    var L = AT.filter(function (a) { return !a.on || a.on(); }), ms = mySchool(), pf = atProf(), pin = OPT().pin || [];
+    var A = L.filter(function (a) { return !ms || mine(a) || pin.indexOf(a.id) >= 0; }), B = L.filter(function (a) { return A.indexOf(a) < 0; });
     var h = "<button class='back' onclick='go(\"home\")'>← Retour</button><h1>Ateliers</h1><p class='mu'>Des exercices inventés à l’infini, avec un corrigé détaillé. L’étoile affiche un atelier sur ton accueil.</p>";
-    if (!ms) h += "<div class='cd'><p>Choisis ton école pour voir d’abord les ateliers qui te concernent.</p><button class='btn s' onclick='tmp.ec=null;go(\"ecole\")'>🎓 Choisir mon école</button></div>";
-    if (A.length) h += '<h3>' + esc(ms.nom) + '</h3>' + A.map(carte).join('');
-    if (B.length) h += '<h3>' + (A.length ? 'Pour les autres écoles' : 'Tous les ateliers') + '</h3>' + B.map(carte).join('');
+    if (!ms) h += "<div class='cd'><p>Choisis ton école pour voir seulement les ateliers qui te concernent.</p><button class='btn s' onclick='tmp.ec=null;go(\"ecole\")'>🎓 Choisir mon école</button></div>";
+    else h += "<div class='cth'><h3>" + esc(pf ? pf.n : ms.nom) + "</h3><button class='back' onclick='filGo()'>" + (pf ? 'Changer de filière' : 'Indiquer ma filière') + '</button></div>';
+    h += A.map(carte).join('');
+    if (B.length) h += "<button class='btn s' aria-expanded='" + !!tmp.ato + "' onclick='tmp.ato=!tmp.ato;R(true)'>" + (tmp.ato ? 'Masquer les ateliers des autres filières' : 'Voir les ateliers des autres filières (' + B.length + ')') + '</button>' + (tmp.ato ? B.map(carte).join('') : '');
     return h;
   };
   /* Les ateliers d'origine restent sur l'accueil des écoles concernées ; ailleurs, ils y sont seulement si on les épingle */
@@ -122,7 +140,7 @@ var AT = [];
   window.atHome = function () {
     if (!atOn()) return [];
     var pin = (OPT().pin || []).map(atGet).filter(function (a) { return a && !a.old; });
-    return pin.map(function (a) { return "<button class='btn s' onclick='atOpen(\"" + a.id + "\")'>" + a.ic + ' ' + esc(a.nom) + '</button>'; }).concat("<button class='btn s' onclick='go(\"ateliers\")'>🧮 Tous les ateliers (" + AT.filter(function (a) { return !a.on || a.on(); }).length + ')</button>');
+    return pin.map(function (a) { return "<button class='btn s' onclick='atOpen(\"" + a.id + "\")'>" + a.ic + ' ' + esc(a.nom) + '</button>'; }).concat("<button class='btn s' onclick='go(\"ateliers\")'>🧮 " + (mySchool() ? 'Mes ateliers' : 'Tous les ateliers') + ' (' + AT.filter(function (a) { return (!a.on || a.on()) && (!mySchool() || mine(a)); }).length + ')</button>');
   };
   var css = '.atk{display:flex;align-items:center;gap:6px;padding:10px 8px 10px 12px}.atb{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;color:var(--tx);font:inherit;cursor:pointer;padding:0}.atb>span:last-child{min-width:0}.atb .mu{display:block;font-size:13px;line-height:1.35;margin-top:2px}.atb .atp{color:var(--ac);font-weight:600}'
     + '.atrep{margin:-2px 0 10px;font-size:14px;text-align:right;color:var(--ok)}.atc{font-size:14px;line-height:1.5;overflow-x:auto;white-space:pre}.stf select.sti{text-align:left;background:var(--cd)}.stf.atl{flex-wrap:wrap}.stf.atl .sti{flex:1 1 100%}.stf .sti:disabled{opacity:1;color:var(--tx)}'
