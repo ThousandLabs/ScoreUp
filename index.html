@@ -8581,7 +8581,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator
 Promise.race([SNAP.heal(),new Promise(function(r){setTimeout(function(){r(false)},2000)})]).then(function(h){load();seed();boot();if(h)setTimeout(function(){suToast("Données récupérées automatiquement depuis la copie de secours ✓")},600)});
 (function(){var pv=TLL.onchange;TLL.onchange=function(l){if(pv)try{pv(l)}catch(e){}if((view==="reg"&&document.getElementById("rgn"))||(l==="fr"&&document.querySelector("[data-tlic]")))R(true)}})();
 </script>
-<script src="ateliers.js"></script><script src="nouvelle-interface.js"></script><script src="catalogue.js"></script><script src="aide.js"></script><script src="calculatrice.js"></script><script>/* Thousand Labs — statistiques : un identifiant d'appareil tiré au hasard, l'appli, l'événement
+<script src="ateliers.js"></script><script src="excel-calcul.js"></script><script src="atelier-excel.js"></script><script src="nouvelle-interface.js"></script><script src="catalogue.js"></script><script src="aide.js"></script><script src="calculatrice.js"></script><script>/* Thousand Labs — statistiques : un identifiant d'appareil tiré au hasard, l'appli, l'événement
    (visite du jour, essai, activation), le modèle du téléphone, le statut de l'appli (essai, offre Examens, à vie…)
    et l'identifiant d'activation (pour relier l'appareil au client dans Thousand Admin). Aucun nom, numéro ni contenu
    des séries n'est envoyé. Sans adresse de collecte, rien ne part. */

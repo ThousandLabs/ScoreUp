@@ -7,6 +7,8 @@
       {e: énoncé (HTML), f: [cases], c: corrigé (HTML)}.
       Case : {l: libellé, a: réponse, t: "n" nombre | "s" texte | "c" choix,
       o: choix proposés, x: 1 si la valeur doit être exacte}.
+      Case « x » : formule Excel, corrigée par atelier-excel.js.
+      Facultatif : nv(type) = choix des thèmes, fiche(type), plus() = bouton.
    3. Laboratoire HTML / CSS et atelier de rédaction (écrans à part).
    Les données restent dans DB.at (progression) et DB.red (brouillons).
    ===================================================================== */
@@ -36,7 +38,7 @@ var AT = [];
     var t = a.ty.filter(function (x) { return x[0] === k; })[0] || a.ty[0], sk = a.id + t[0], L = SEEN[sk] = SEEN[sk] || [], ex, i = 0, key;
     do { ex = t[2](); key = ex.k || ex.e; i++; } while (L.indexOf(key) >= 0 && i < 40);
     L.push(key); if (L.length > 150) L.shift();
-    ex.v = ex.f.map(function () { return ''; }); ex.id = a.id; ex.ty = t[0]; ex.nom = t[1]; return ex;
+    ex.v = ex.f.map(function (f) { return f.d || ''; }); ex.id = a.id; ex.ty = t[0]; ex.nom = t[1]; return ex;
   }
   window.atOpen = function (id, k) { var a = atGet(id); if (!a) return; if (a.go) { go(a.go); return; } var z = S(id); CUR = make(a, k || z.k || a.ty[0][0]); z.k = CUR.ty; tmp.df = null; go('atl', id); };
   window.atType = function (k) { var a = atGet(cur); S(a.id).k = k; tmp.df = null; CUR = make(a, k); R(true); };
@@ -47,9 +49,11 @@ var AT = [];
     R(); };
   window.atDefi = function () { var a = atGet(cur); tmp.df = { i: 1, pt: 0 }; CUR = make(a, one(a.ty)[0]); R(); };
   window.atStop = function () { tmp.df = null; CUR = make(atGet(cur), S(cur).k); R(); };
+  window.atCur = function () { return CUR; };
   window.atIn = function (i, v) { if (CUR) CUR.v[i] = v; };
   function norm(x) { return String(x).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’`]/g, "'").replace(/\s+/g, ' ').replace(/\.$/, ''); }
   function okF(f, v) {
+    if (f.t === 'x') return xlOk(f, v);
     if (f.t === 'c') return v !== '' && String(f.o[+v]) === String(f.a);
     if (f.t === 's') { var L = [].concat(f.a).map(norm), w = norm(v); return L.indexOf(w) >= 0 || (f.b && L.indexOf(w.replace(/ /g, '').replace(/^0+(?=.)/, '')) >= 0); }
     return pnAll(String(v).replace(/−/g, '-').replace(/\s*(f|fcfa|cfa|%|unités?|jours?)$/i, '')).some(function (y) { return Math.abs(y - f.a) <= (f.x ? 1e-6 : Math.max(0.011, Math.abs(f.a) * 0.005)); });
@@ -69,7 +73,7 @@ var AT = [];
   window.atShow = function () { if (!CUR || CUR.st) return; if (tmp.df) S(CUR.id).n++; CUR.st = 2; save(); R(true); bas(); };
   function bas() { setTimeout(function () { var x = document.getElementById('atr'); if (x && x.scrollIntoView) x.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 40); }
   function dfEnd(a, d) { d.g = Math.round(d.pt / 10 * 20 * 10) / 10; var z = S(a.id); d.rec = d.g > (z.best || 0); if (d.rec) z.best = d.g; try { GM().xp += Math.round(d.g); } catch (e) { } save(); }
-  function rep(f) { return f.t === 'n' ? F(f.a, f.x && Math.abs(f.a) % 1 === 0 ? 0 : 4) : esc([].concat(f.a)[0]); }
+  function rep(f) { if (f.t === 'x') return "<code data-noic='1'>" + esc(f.a) + '</code>'; return f.t === 'n' ? F(f.a, f.x && Math.abs(f.a) % 1 === 0 ? 0 : 4) : esc([].concat(f.a)[0]); }
 
   /* ---------- Écran d'un atelier ---------- */
   V.atl = function () {
@@ -83,12 +87,13 @@ var AT = [];
     if (d) h += "<div class='top'><span>Défi : exercice " + d.i + " / 10</span><button class='back' style='padding:0' onclick='atStop()'>Quitter le défi</button></div><div class='bar'><i style='width:" + d.i * 10 + "%'></i></div>";
     else {
       h += "<p class='mu'>" + esc(a.ds) + "</p>";
-      if (a.ty.length > 1) h += "<div class='chips' role='group' aria-label='Type d’exercice'>" + a.ty.map(function (t) { return "<button class='chip" + (t[0] === e.ty ? ' on' : '') + "' aria-pressed='" + (t[0] === e.ty) + "' onclick='atType(\"" + t[0] + "\")'>" + esc(t[1]) + '</button>'; }).join('') + '</div>';
-      if (a.rap) h += "<details class='cd'><summary><b>📖 Rappel de cours</b></summary>" + a.rap + '</details>';
+      if (a.nv) h += a.nv(e.ty); else if (a.ty.length > 1) h += "<div class='chips' role='group' aria-label='Type d’exercice'>" + a.ty.map(function (t) { return "<button class='chip" + (t[0] === e.ty ? ' on' : '') + "' aria-pressed='" + (t[0] === e.ty) + "' onclick='atType(\"" + t[0] + "\")'>" + esc(t[1]) + '</button>'; }).join('') + '</div>';
+      if (a.fiche) h += a.fiche(e.ty); else if (a.rap) h += "<details class='cd'><summary><b>📖 Rappel de cours</b></summary>" + a.rap + '</details>';
     }
     h += "<div class='cd'><p class='mu' style='margin:0 0 4px'>" + esc(e.nom) + '</p>' + e.e;
     e.f.forEach(function (f, i) {
       var k = e.r ? ['sem', 'sko', 'sok'][e.r[i]] : '', dis = e.st ? ' disabled' : '', inp;
+      if (f.t === 'x') { h += xlCase(f, i, e, k); return; }
       if (f.t === 'c') inp = "<select class='sti' id='at" + i + "' aria-label='" + esc(f.l) + "'" + dis + " onchange='atIn(" + i + ",this.value)'><option value=''>Choisir</option>" + f.o.map(function (o, j) { return "<option value='" + j + "'" + (String(e.v[i]) === String(j) ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
       else inp = "<input class='sti' type='text' id='at" + i + "' aria-label='" + esc(f.l) + "' value='" + esc(e.v[i]) + "'" + (f.t === 'n' ? " inputmode='decimal'" : " autocapitalize='off' autocorrect='off' spellcheck='false'") + " autocomplete='off' placeholder='" + (f.t === 'n' ? 'Résultat' : 'Réponse') + "'" + dis + " oninput='atIn(" + i + ",this.value)' onkeydown='if(event.key===\"Enter\")atCheck()'>";
       h += "<div class='stf" + (k ? ' ' + k : '') + (f.t === 'c' && f.o.some(function (o) { return String(o).length > 26; }) ? ' atl' : '') + "'><span>" + esc(f.l) + '</span>' + inp + '</div>';
@@ -97,6 +102,7 @@ var AT = [];
     h += '</div>';
     if (!e.st) h += "<div class='row'><button class='btn' onclick='atCheck()'>Corriger</button><button class='btn s' onclick='atShow()'>Voir le corrigé</button></div>";
     else h += "<div id='atr' class='cd " + (e.st === 2 ? '' : e.okn === e.f.length ? 'g' : 'b') + "'>" + (e.st === 2 ? '' : '<b>' + (e.okn === e.f.length ? '✅ Tout est juste !' : '❌ ' + e.okn + ' / ' + e.f.length + ' juste' + (e.okn > 1 ? 's' : '')) + '</b>') + "<p class='mu' style='margin:6px 0 2px'>Corrigé détaillé</p>" + e.c + "</div><button class='btn' onclick='atNext()'>" + (d ? (d.i >= 10 ? 'Voir ma note' : 'Exercice suivant →') : 'Nouvel exercice →') + '</button>';
+    if (!d && a.plus) h += a.plus();
     if (!d) h += "<button class='btn s' onclick='atDefi()'>🎯 Défi : 10 exercices notés sur 20</button><p class='mu' style='font-size:13px'>Exercices réussis en entier : " + z.ok + ' / ' + z.n + (z.best != null ? ' · record au défi : ' + F(z.best, 1) + ' / 20' : '') + '. Chaque exercice est nouveau.</p>';
     return h;
   };
@@ -104,10 +110,10 @@ var AT = [];
   /* ---------- Liste des ateliers ---------- */
   /* Ateliers utiles à chaque filière (« vb » et « red » conviennent à toutes). Une filière absente d'ici suit son école. */
   var FA = {
-    'Comptabilité, finance et audit': 'cpb cyc jour stat fin gest eco', 'Banque et assurance': 'cpb fin stat gest cyc jour eco', 'Marketing, vente et relation client': 'mkd gest stat eco', 'Ressources humaines': 'rh gest stat eco', 'Logistique et supply chain': 'log gest stat eco', 'Administration des affaires': 'cpb gest cyc jour fin rh log mkd stat eco', 'Management international': 'eco gest log fin stat', 'Agrobusiness': 'cpb gest log cyc jour fin stat eco',
+    'Comptabilité, finance et audit': 'xls cpb cyc jour stat fin gest eco', 'Banque et assurance': 'xls cpb fin stat gest cyc jour eco', 'Marketing, vente et relation client': 'mkd xls gest stat eco', 'Ressources humaines': 'rh xls gest stat eco', 'Logistique et supply chain': 'log xls gest stat eco', 'Administration des affaires': 'xls cpb gest cyc jour fin rh log mkd stat eco', 'Management international': 'xls eco gest log fin stat', 'Agrobusiness': 'xls cpb gest log cyc jour fin stat eco',
     'Droit privé fondamental': 'cla cas scr eco', 'Droit des affaires et fiscalité': 'cla cas gest scr eco', 'Droit notarial et gestion du patrimoine': 'cla cas gest scr eco', 'Droit maritime et activités portuaires': 'cla cas scr eco', 'Droit de l’énergie et des mines': 'cla cas scr eco', 'Passation des marchés publics': 'cla cas gest scr eco', 'Contentieux et recouvrement': 'cla cas gest scr eco', 'Administration publique': 'cla cas gest scr eco',
-    'Informatique appliquée à la gestion (IAGE)': 'stat cpb algo num ip sql html gest cyc jour eco', 'Génie logiciel': 'algo sql num html ip stat', 'Réseaux et systèmes': 'ip num algo sql stat', 'Sécurité des systèmes d’information': 'ip num algo sql stat', 'Big data et actuariat': 'stat algo sql fin num eco', 'Management et technologies': 'cpb gest algo sql num log stat eco', 'Technologie, transport et logistique': 'log gest stat eco', 'Mathématiques appliquées et économétrie': 'stat eco fin algo', 'Électronique et télécommunications': 'num ip algo stat',
-    'Développement web et mobile': 'html sql algo', 'Webdesign et UX/UI': 'html', 'Marketing digital': 'mkd html', 'Communication digitale': 'mkd html', 'Création multimédia': 'html', 'Gestion de projet digital': 'html mkd gest',
+    'Informatique appliquée à la gestion (IAGE)': 'xls stat cpb algo num ip sql html gest cyc jour eco', 'Génie logiciel': 'algo sql num html ip stat', 'Réseaux et systèmes': 'ip num algo sql stat', 'Sécurité des systèmes d’information': 'ip num algo sql stat', 'Big data et actuariat': 'stat xls algo sql fin num eco', 'Management et technologies': 'xls cpb gest algo sql num log stat eco', 'Technologie, transport et logistique': 'log xls gest stat eco', 'Mathématiques appliquées et économétrie': 'stat xls eco fin algo', 'Électronique et télécommunications': 'num ip algo stat',
+    'Développement web et mobile': 'html sql algo', 'Webdesign et UX/UI': 'html', 'Marketing digital': 'mkd xls html', 'Communication digitale': 'mkd html', 'Création multimédia': 'html', 'Gestion de projet digital': 'xls html mkd gest',
     'Science politique': 'scr cla geo eco', 'Relations internationales': 'geo eco cla scr', 'Gouvernance territoriale': 'scr cla geo gest eco', 'Communication': 'mkd geo', 'Journalisme et métiers de l’information': 'geo scr', 'Événements culturels': 'mkd gest geo'
   };
   window.ATFA = FA;

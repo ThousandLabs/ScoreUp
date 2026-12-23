@@ -8,7 +8,7 @@ module.exports = [
   tagline: 'Révise mieux. Progresse plus vite.',
   desc: 'L’appli de révision avec QCM, examens chronométrés, flashcards et exercices corrigés. Fonctionne hors ligne, sur ton téléphone, en français ou en anglais.',
   pills: ['Élèves', 'Étudiants', 'Préparation d’examens', 'Profs & formateurs'],
-  news: ['82 séries prêtes', '21 ateliers', 'Contenus selon ta filière', 'Essai gratuit de 5 jours'],
+  news: ['Atelier Excel', '82 séries prêtes', '22 ateliers', 'Contenus selon ta filière', 'Essai gratuit de 5 jours'],
   features: [
     { i: 'check', t: 'QCM interactifs', d: 'Réponds, vois tout de suite si c’est juste, avec l’explication de la bonne réponse.' },
     { i: 'timer', t: 'Mode examen chronométré', d: 'Mets-toi en conditions réelles et découvre ta note à la fin.' },
@@ -20,7 +20,7 @@ module.exports = [
     { i: 'cards', t: 'Motivation au quotidien', d: 'Flamme de série animée façon jeu, XP, niveaux, badges, combo, objectif du jour et joker. Chaque animation se désactive. Flashcards incluses.' },
     { i: 'target', t: 'Outils de révision au choix', d: 'Lecture à voix haute, minuteur de sessions, « j’ai deviné », réponse d’abord, temps par question, fiche d’erreurs en PDF. Chacun s’active ou se désactive.' },
     { i: 'receipt', t: 'Comptabilité et statistiques', d: 'Écritures au journal en 3 niveaux, cycle comptable du bilan d’ouverture au bilan de clôture, et tableaux de statistique à remplir.' },
-    { i: 'flask', t: 'Des ateliers pour chaque école', n: 1, d: 'Exercices renouvelés et corrigés : algorithmes, SQL, adresses IP, HTML et CSS, cas pratiques de droit, calculs de gestion, logistique, RH, marketing digital…' },
+    { i: 'flask', t: 'Des ateliers pour chaque école', n: 1, d: 'Exercices renouvelés et corrigés : formules Excel avec fiches méthode et examen guidé, algorithmes, SQL, adresses IP, HTML et CSS, cas pratiques de droit, calculs de gestion, logistique, RH, marketing digital…' },
     { i: 'list', t: 'Examen blanc et aide simple', n: 1, d: 'Compose un examen à partir de plusieurs séries. Réglages rangés par rubrique, aide avec recherche et explication sur chaque page.' }
   ],
   steps3Title: 'Réviser avec ScoreUp, en 3 étapes',
