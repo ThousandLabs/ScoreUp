@@ -88,7 +88,7 @@ var AT = [];
     else {
       h += "<p class='mu'>" + esc(a.ds) + "</p>";
       if (a.nv) h += a.nv(e.ty); else if (a.ty.length > 1) h += "<div class='chips' role='group' aria-label='Type d’exercice'>" + a.ty.map(function (t) { return "<button class='chip" + (t[0] === e.ty ? ' on' : '') + "' aria-pressed='" + (t[0] === e.ty) + "' onclick='atType(\"" + t[0] + "\")'>" + esc(t[1]) + '</button>'; }).join('') + '</div>';
-      if (a.fiche) h += a.fiche(e.ty); else if (a.rap) h += "<details class='cd'><summary><b>📖 Rappel de cours</b></summary>" + a.rap + '</details>';
+      if (a.large) h += "<div class='xlg'><div class='xlfi'>" + a.fiche(e.ty) + "</div><div class='xlma'>"; else if (a.fiche) h += a.fiche(e.ty); else if (a.rap) h += "<details class='cd'><summary><b>📖 Rappel de cours</b></summary>" + a.rap + '</details>';
     }
     h += "<div class='cd'><p class='mu' style='margin:0 0 4px'>" + esc(e.nom) + '</p>' + e.e;
     e.f.forEach(function (f, i) {
@@ -104,6 +104,7 @@ var AT = [];
     else h += "<div id='atr' class='cd " + (e.st === 2 ? '' : e.okn === e.f.length ? 'g' : 'b') + "'>" + (e.st === 2 ? '' : '<b>' + (e.okn === e.f.length ? '✅ Tout est juste !' : '❌ ' + e.okn + ' / ' + e.f.length + ' juste' + (e.okn > 1 ? 's' : '')) + '</b>') + "<p class='mu' style='margin:6px 0 2px'>Corrigé détaillé</p>" + e.c + "</div><button class='btn' onclick='atNext()'>" + (d ? (d.i >= 10 ? 'Voir ma note' : 'Exercice suivant →') : 'Nouvel exercice →') + '</button>';
     if (!d && a.plus) h += a.plus();
     if (!d) h += "<button class='btn s' onclick='atDefi()'>🎯 Défi : 10 exercices notés sur 20</button><p class='mu' style='font-size:13px'>Exercices réussis en entier : " + z.ok + ' / ' + z.n + (z.best != null ? ' · record au défi : ' + F(z.best, 1) + ' / 20' : '') + '. Chaque exercice est nouveau.</p>';
+    if (!d && a.large) h += '</div></div>';
     return h;
   };
 

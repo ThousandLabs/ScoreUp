@@ -243,7 +243,7 @@ var XLC = (function () {
   function lance(ast, f, dl, dc) {
     try {
       var v = ev(ast, { f: f, dl: dl || 0, dc: dc || 0 });
-      if (v && v.T) { if (v.T.length === 1 && v.T[0].length === 1) v = v.T[0][0]; else return { er: '#VALEUR!', m: 'Ta formule renvoie plusieurs cellules à la fois. Il faut un seul résultat.' }; }
+      if (v && v.T) { if (v.T.length === 1 && v.T[0].length === 1) v = v.T[0][0]; else return { er: '#VALEUR!', t: lig(v), m: 'Ta formule renvoie plusieurs cellules à la fois. Il faut un seul résultat.' }; }
       if (v && v.er) throw v.er;
       if (typeof v === 'number' && !isFinite(v)) err('#NOMBRE!', 'Le calcul donne un nombre impossible.');
       return { v: v === null ? 0 : v };

@@ -13,7 +13,7 @@ const CACHE = 'scoreup-v7.3';
 const PREFIX = 'scoreup-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const META = 'scoreup-meta';
 const ACC = './__version-acceptee';
-const ASSETS = ['./', './index.html', './nouvelle-interface.js', './calculatrice.js', './ateliers.js', './excel-calcul.js', './atelier-excel.js', './catalogue.js', './aide.js', './catalogue-series.js', './manifest.webmanifest', './icon-192.png?v=tl3', './icon-512.png?v=tl3', './apple-touch-icon.png?v=tl3'];
+const ASSETS = ['./', './index.html', './nouvelle-interface.js', './calculatrice.js', './ateliers.js', './excel-calcul.js', './atelier-excel.js', './excel-saisie.js', './catalogue.js', './aide.js', './catalogue-series.js', './manifest.webmanifest', './icon-192.png?v=tl3', './icon-512.png?v=tl3', './apple-touch-icon.png?v=tl3'];
 const EXTRA = ['./jsQR.js', './lib/pdf.js', './lib/pdf.worker.js'];
 const OFFLINE = () => new Response(
         '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif;padding:24px;text-align:center"><h2>Hors ligne</h2><p>Ouvrez l\'appli une fois avec une connexion pour l\'activer hors ligne, puis réessayez.</p></body>',

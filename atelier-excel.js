@@ -78,19 +78,30 @@
   function pose(x, v, p) { x.value = v; x.focus({ preventScroll: true }); try { x.setSelectionRange(p, p); } catch (e) { } x.oninput(); }
   function ins(t) { var x = champ(); if (!x) return; var a = x.selectionStart, b = x.selectionEnd; if (a == null) a = b = x.value.length; pose(x, x.value.slice(0, a) + t + x.value.slice(b), a + t.length); }
   window.xlF = function (x) { FOC = x.id; };
+  /* la cellule montre la formule pendant la frappe, puis les résultats après « Essayer » */
+  function montre(f, F) { cells(f).forEach(function (c, k) { var t = document.querySelector('.xls td[data-c="' + c[0] + '"]'); if (t) t.innerHTML = F(c, k); }); }
+  window.xlLive = function (i, v) { var e = xlQui(), f = e && e.f[i]; if (!f) return; montre(f, function (c, k) { return k ? '' : v ? "<span class='xlv'>" + esc(v) + '</span>' : '?'; }); };
   /* toucher une cellule écrit son nom à l'endroit du curseur */
-  window.xlC = function (td) { var x = champ(); if (!x) return; ins((x.value ? '' : '=') + td.dataset.c); };
+  window.xlC = function (td) { var i = (xlQui() || { f: [] }).f.findIndex(function (f) { return f.at === td.dataset.c; }), y = i >= 0 && document.getElementById('at' + i); if (y && !y.disabled) { y.focus({ preventScroll: true }); return; } cellule(td.dataset.c); };
+  /* une cellule ou une plage remplace celle qui vient d'être écrite juste avant le curseur, comme dans Excel */
+  function cellule(t) {
+    var x = champ(); if (!x) return; if (!x.value && !x.classList.contains('xag')) { ins('=' + t); return; }
+    var a = x.selectionStart, b = x.selectionEnd; if (a == null) a = b = x.value.length; var g = a === b && x.value.slice(0, a).match(/(^|[^A-Za-z0-9.$:])(\$?[A-Za-z]{1,2}\$?\d+(:\$?[A-Za-z]{1,2}\$?\d+)?)$/); if (g) a -= g[2].length;
+    pose(x, x.value.slice(0, a) + t + x.value.slice(b), a + t.length);
+  }
   /* touche $ : comme F4 dans Excel, elle fait tourner B2 → $B$2 → B$2 → $B2 */
   window.xlT = function (b) {
     var t = b.dataset.t, x = champ(); if (!x) return; if (t !== '$') { ins(t); return; }
-    var p = x.selectionStart == null ? x.value.length : x.selectionStart, L = x.value.slice(0, p), R = x.value.slice(p), g = L.match(/(\$?)([A-Za-z]{1,2})(\$?)(\d+)$/), av = g && L.slice(0, -g[0].length);
-    if (!g || /[A-Za-z]$/.test(av)) { ins('$'); return; }
-    var c = g[2].toUpperCase(), n = !g[1] && !g[3] ? '$' + c + '$' + g[4] : g[1] && g[3] ? c + '$' + g[4] : g[3] ? '$' + c + g[4] : c + g[4]; pose(x, av + n + R, (av + n).length);
+    var p = x.selectionStart == null ? x.value.length : x.selectionStart, L = x.value.slice(0, p), R = x.value.slice(p), g = L.match(/(^|[^A-Za-z0-9.$:])((\$?)[A-Za-z]{1,2}(\$?)\d+(:\$?[A-Za-z]{1,2}\$?\d+)?)$/);
+    if (!g) { ins('$'); return; }
+    var e = !g[3] && !g[4] ? [1, 1] : g[3] && g[4] ? [0, 1] : g[4] ? [1, 0] : [0, 0], n = g[2].replace(/\$/g, '').replace(/([A-Za-z]+)(\d+)/g, function (_, c, l) { return (e[0] ? '$' : '') + c.toUpperCase() + (e[1] ? '$' : '') + l; }), av = L.slice(0, L.length - g[2].length);
+    pose(x, av + n + R, (av + n).length);
   };
   window.xlEs = function (i) {
     var ex = window.xlQui ? xlQui() : null, f = ex && ex.f[i], o = document.getElementById('xo' + i), x = document.getElementById('at' + i); if (!f || !o) return;
     var s = x.value, p = XLC.lis(s); if (p.er) { o.innerHTML = "<b class='xer'>" + esc(p.er) + '</b> ' + esc(p.m); return; }
     var L = cells(f).map(function (c) { var r = XLC.lance(p.a, f.sh, c[1], c[2]); return [c[0], r]; }), k = L.filter(function (z) { return z[1].er; })[0];
+    montre(f, function (c, k) { var r = L[k][1]; return r.er ? "<span class='xer'>" + esc(r.er) + '</span>' : aff(r.v, fmt(f.sh, c[0])); });
     o.innerHTML = L.slice(0, 6).map(function (z) { return '<span>' + z[0] + ' : <b' + (z[1].er ? " class='xer'" : '') + '>' + (z[1].er ? esc(z[1].er) : aff(z[1].v, fmt(f.sh, z[0])) || '(vide)') + '</b></span>'; }).join('') + (k ? '<br>' + esc(k[1].m) : "<br><i>Ce que donnerait ta formule. Compare avec le tableau avant de corriger.</i>");
   };
   window.xlQui = function () { return route0() === 'xlex' ? EXF : atCur(); };
@@ -98,10 +109,11 @@
   var TO = ['=', '(', ')', ';', ':', '"', '$', '<', '>', '&'];
   window.xlCase = function (f, i, e, k) {
     var ds = e.st ? ' disabled' : '';
-    return "<div class='xlk" + (k ? ' ' + k : '') + "'><label for='at" + i + "'>" + esc(f.l) + "</label><input class='sti xli' type='text' id='at" + i + "' value='" + esc(e.v[i]) + "' placeholder='=' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'" + ds + " onfocus='xlF(this)' oninput='" + (e.exa ? 'xlexIn' : 'atIn') + "(" + i + ",this.value)' onkeydown='if(event.key===\"Enter\"){event.preventDefault();xlEs(" + i + ")}'>"
-      + (e.st ? '' : "<div class='xt' role='group' aria-label='Signes utiles'>" + TO.map(function (t) { return "<button type='button' data-noic='1' data-t='" + esc(t) + "' aria-label='" + (t === '$' ? 'Bloquer avec des dollars' : esc(t)) + "' onpointerdown='event.preventDefault()' onclick='FOCX(" + i + ");xlT(this)'>" + esc(t) + '</button>'; }).join('') + "</div><button type='button' class='btn s xe' onclick='xlEs(" + i + ")'>Essayer la formule</button><div class='xo' id='xo" + i + "' aria-live='polite'></div>")
+    return "<div class='xlk" + (k ? ' ' + k : '') + "'><label for='at" + i + "'>" + esc(f.l) + "</label><input class='sti xli' type='text' id='at" + i + "' value='" + esc(e.v[i]) + "' placeholder='=' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false'" + ds + " onfocus='xlF(this)' oninput='" + (e.exa ? 'xlexIn' : 'atIn') + "(" + i + ",this.value);xlLive(" + i + ",this.value)' onkeydown='if(event.key===\"Enter\"){event.preventDefault();xlEs(" + i + ")}'>"
+      + (e.st ? '' : "<div class='xh' id='xh" + i + "'></div><div class='xt' role='group' aria-label='Signes utiles'>" + TO.map(function (t) { return "<button type='button' data-noic='1' data-t='" + esc(t) + "' aria-label='" + (t === '$' ? 'Bloquer avec des dollars' : esc(t)) + "' onpointerdown='event.preventDefault()' onclick='FOCX(" + i + ");xlT(this)'>" + esc(t) + '</button>'; }).join('') + "</div><div class='row'><button type='button' class='btn s xe' data-noic='1' onclick='xfOuvre(" + i + ")'><i>fx</i>&nbsp; Insérer une fonction</button><button type='button' class='btn s xe' onclick='xlEs(" + i + ")'>Essayer la formule</button></div><div id='xf" + i + "'></div><div class='xo' id='xo" + i + "' aria-live='polite'></div>")
       + (e.r && e.r[i] === 1 && f.msg ? "<p class='xm'>" + esc(f.msg) + '</p>' : '') + '</div>';
   };
+  window.XLS = { pose: pose, cellule: cellule, aff: aff, fmt: fmt, A: A, dollar: function () { xlT({ dataset: { t: '$' } }); } };
   window.FOCX = function (i) { var x = document.getElementById('at' + i); if (x && !x.disabled) FOC = x.id; };
 
   /* ---------- Fabrique d'exercice ---------- */
@@ -112,7 +124,7 @@
     n1.forEach(function (q) { var a = lu(q.a); cells(q).forEach(function (c) { var r = XLC.lance(a.a, s, c[1], c[2]); res[c[0]] = r.er || r.v; }); });
     s.n = Math.max.apply(null, [s.n].concat(T.map(function (a) { return A(a)[1]; }))); s.m = Math.max.apply(null, [s.m].concat(T.map(function (a) { return A(a)[0]; })));
     T.d = n1.map(function (q) { return q.at; });
-    return { e: o.e + dess(s, T) + (n1.some(function (q) { return q.dn || q.rt; }) ? "<p class='mu xp'>Écris la formule de la case « ? » : elle est ensuite recopiée dans les cases grisées. Touche une cellule pour l’ajouter à ta formule.</p>" : "<p class='mu xp'>Touche une cellule pour l’ajouter à ta formule.</p>"), f: f, c: n1.map(function (q) { return K(q.a); }).join('') + (o.x || []).map(P).join('') + dess(s, T, null, res), k: o.e + JSON.stringify(s.c), xs: s };
+    return { e: o.e + dess(s, T) + (n1.some(function (q) { return q.dn || q.rt; }) ? "<p class='mu xp'>Écris la formule de la case « ? » : elle est ensuite recopiée dans les cases grisées. Clique sur une cellule pour l’ajouter à ta formule. À la souris, glisse pour prendre une plage.</p>" : "<p class='mu xp'>Clique sur une cellule pour l’ajouter à ta formule. À la souris, glisse pour prendre une plage.</p>"), f: f, c: n1.map(function (q) { return K(q.a); }).join('') + (o.x || []).map(P).join('') + dess(s, T, null, res), k: o.e + JSON.stringify(s.c), xs: s };
   }
   function fx(l, at, a, o) { var f = { t: 'x', l: l, at: at, a: a }; for (var k in o || {}) f[k] = o[k]; return f; }
   function ch(l, a, L) { return { t: 'c', l: l, a: a, o: shuf(L) }; }
@@ -225,7 +237,7 @@
 
   /* ---------- Fiches méthode : [à quoi ça sert, exemple, lecture, erreurs] ---------- */
   var FI = {
-    ref: ['Une formule recopiée se décale toute seule. Le <b>$</b> empêche ce décalage.', '=B2*$F$1', ['<b>B2</b> devient B3, B4… en descendant.', '<b>$F$1</b> ne bouge jamais.', '<b>$A2</b> bloque la colonne, <b>B$1</b> bloque la ligne.'], ['Oublier le $ sur un taux ou un total placé dans une seule case.', 'Écrire 18 % à la main au lieu d’utiliser la cellule.'], 'Dans Excel, la touche F4 ajoute les $. Ici, touche le $ sous la case.'],
+    ref: ['Une formule recopiée se décale toute seule. Le <b>$</b> empêche ce décalage.', '=B2*$F$1', ['<b>B2</b> devient B3, B4… en descendant.', '<b>$F$1</b> ne bouge jamais.', '<b>$A2</b> bloque la colonne, <b>B$1</b> bloque la ligne.'], ['Oublier le $ sur un taux ou un total placé dans une seule case.', 'Écrire 18 % à la main au lieu d’utiliser la cellule.'], 'Sur ordinateur, la touche F4 ajoute les $, ici comme dans Excel. Sur téléphone, touche le $ sous la case.'],
     agr: ['Résumer une colonne en un seul nombre.', '=SOMME(B2:B7)', ['<b>B2:B7</b> veut dire « de B2 jusqu’à B7 ».', 'MOYENNE, MAX et MIN s’écrivent pareil.', 'NB compte les nombres, NBVAL compte les cases remplies.', 'ARRONDI(calcul;2) garde 2 décimales.'], ['Prendre l’en-tête ou le total dans la plage.', 'Mettre ; à la place de : dans une plage. B2;B7 = deux cases seulement.']],
     si: ['Afficher un résultat différent selon une condition.', '=SI(B2>=10;"Admis";"Ajourné")', ['Dis la phrase en français d’abord : <b>si</b> la note est au moins 10, <b>alors</b> Admis, <b>sinon</b> Ajourné.', 'Remplace chaque virgule de la phrase par un point-virgule.', 'Signes : = égal, &lt;&gt; différent, &lt; inférieur, &gt; supérieur, &lt;= et &gt;= avec égalité.'], ['Oublier les guillemets autour d’un texte.', 'Confondre « plus de 10 » (>10) et « au moins 10 » (>=10).', 'Mettre des guillemets autour d’un nombre.']],
     siet: ['Gérer plus de deux cas, ou plusieurs conditions à la fois.', '=SI(ET(B2>=10;C2="Oui");"Validé";"Refusé")', ['<b>ET</b> : toutes les conditions doivent être vraies.', '<b>OU</b> : une seule suffit.', 'Trois cas ou plus : mets un nouveau SI à la place du « sinon ».'], ['Écrire 10&lt;B2&lt;15 : Excel comprend autre chose. Il faut ET(B2&gt;10;B2&lt;15).', 'Commencer par le plus petit seuil quand on teste avec >=.', 'Ne pas fermer toutes les parenthèses.']],
@@ -237,12 +249,12 @@
     err: ['Lire le message d’Excel pour trouver l’erreur plus vite.', '=SIERREUR(B2/C2;0)', ['<b>#NOM?</b> : fonction mal écrite, ou guillemets oubliés.', '<b>#N/A</b> : valeur introuvable.', '<b>#VALEUR!</b> : calcul avec du texte.', '<b>#REF!</b> : cellule ou colonne qui n’existe pas.', '<b>#DIV/0!</b> : division par zéro.', 'Formule refusée : virgule au lieu de point-virgule, ou parenthèse en trop.'], ['Cacher une erreur avec SIERREUR sans chercher d’où elle vient.', 'Croire qu’une formule sans message est juste : le résultat peut être faux.']],
     tcd: ['Résumer des centaines de lignes en quelques clics, sans formule.', null, ['<b>Lignes</b> : ce qu’on compare (par ville, par vendeur, par mois).', '<b>Valeurs</b> : ce qu’on calcule (somme, nombre, moyenne).', 'Histogramme pour comparer, courbe pour une évolution, secteurs pour des parts.', 'Dans Excel : Insertion › Tableau croisé dynamique, puis Graphique croisé dynamique.'], ['Oublier d’actualiser après avoir changé les données (clic droit › Actualiser).', 'Laisser « Nombre » quand on veut une somme.', 'Un graphique sans titre.']]
   };
-  function fiche(k, ouv) { var f = FI[k]; if (!f) return ''; return "<details class='cd'" + (ouv ? ' open' : '') + "><summary><b>📖 Fiche méthode</b></summary><p>" + f[0] + '</p>' + (f[1] ? K(f[1]) : '') + '<ul>' + f[2].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p><b>Erreurs fréquentes</b></p><ul>' + f[3].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + (f[4] ? P(f[4]) : '') + '</details>'; }
+  function fiche(k, ouv) { var f = FI[k]; if (!f) return ''; if (window.matchMedia && matchMedia('(min-width:900px)').matches) ouv = 1; return "<details class='cd'" + (ouv ? ' open' : '') + "><summary><b>📖 Fiche méthode</b></summary><p>" + f[0] + '</p>' + (f[1] ? K(f[1]) : '') + '<ul>' + f[2].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p><b>Erreurs fréquentes</b></p><ul>' + f[3].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + (f[4] ? P(f[4]) : '') + '</details>'; }
   var NV = [['Bases', ['ref', 'agr']], ['Conditions', ['si', 'siet', 'nbsi']], ['Dates et recherches', ['dat', 'rv', 'ie', 'rx']], ['Analyser', ['err', 'tcd']]];
   var TY = [['ref', 'Formules et $', gen(REF)], ['agr', 'SOMME, MOYENNE, MAX', gen(AGR)], ['si', 'SI', gen(SI1)], ['siet', 'SI imbriqués, ET, OU', gen(SI2)], ['nbsi', 'NB.SI et SOMME.SI', gen(NBS)], ['dat', 'Dates', gen(DAT)], ['rv', 'RECHERCHEV', gen(RV)], ['ie', 'INDEX et EQUIV', gen(IE)], ['rx', 'RECHERCHEX', gen(RX)], ['err', 'Réparer une formule', casse], ['tcd', 'Tableaux croisés', tcd]];
   window.XLT = { ref: REF, agr: AGR, si: SI1, siet: SI2, nbsi: NBS, dat: DAT, rv: RV, ie: IE, rx: RX };
   function vus() { var z = DB.at && DB.at.xls || {}; return Array.isArray(z.vu) ? z.vu : []; }
-  AT.unshift({ id: 'xls', nom: 'Excel', ic: '📊', ec: ['management', 'ingenieurs'], ds: 'Une fiche courte, puis des formules à écrire sur une vraie petite feuille : SI, SOMME.SI, RECHERCHEV, INDEX et EQUIV, dates, tableaux croisés.', ty: TY,
+  AT.unshift({ id: 'xls', large: 1, nom: 'Excel', ic: '📊', ec: ['management', 'ingenieurs'], ds: 'Une fiche courte, puis des formules à écrire sur une vraie petite feuille : SI, SOMME.SI, RECHERCHEV, INDEX et EQUIV, dates, tableaux croisés.', ty: TY,
     nv: function (k) {
       var n = NV.filter(function (x) { return x[1].indexOf(k) >= 0; })[0] || NV[0];
       return "<div class='chips' role='group' aria-label='Niveau'>" + NV.map(function (x, i) { return "<button class='chip" + (x === n ? ' on' : '') + "' aria-pressed='" + (x === n) + "' onclick='atType(\"" + x[1][0] + "\")'>" + (i + 1) + '. ' + x[0] + '</button>'; }).join('') + "</div><div class='chips xth' role='group' aria-label='Thème'>" + n[1].map(function (t) { var y = TY.filter(function (z) { return z[0] === t; })[0]; return "<button class='chip" + (t === k ? ' on' : '') + "' aria-pressed='" + (t === k) + "' data-noic='1' onclick='atType(\"" + t + "\")'>" + esc(y[1]) + '</button>'; }).join('') + '</div>';
@@ -321,8 +333,8 @@
     }
     var e = etape(), t = ET[z.i], T = e.f[0].t === 'x' ? cells(e.f[0]).map(function (c) { return c[0]; }) : null, res = null, sy = z.i > 4 && z.i < 9, zo = [1, Math.min(13, 8 + Math.min(z.i, 5) + (z.i < 5 ? 1 : 0)), N + 1];
     if (T && e.st) { res = {}; var a = lu(t[3]).a; cells(e.f[0]).forEach(function (c) { res[c[0]] = XLC.lance(a, e.sh, c[1], c[2]).v; }); }
-    h += "<div class='top'><span>Étape " + (z.i + 1) + ' / ' + ET.length + '</span><span>' + z.p.slice(0, z.i).reduce(function (a, b) { return a + b; }, 0) + " points</span></div><div class='bar'><i style='width:" + (z.i + 1) * 10 + "%'></i></div>" + fiche(t[4], 0)
-      + "<div class='cd'><b>" + (z.i + 1) + '. ' + esc(t[0]) + '</b><p>' + t[1] + '</p>' + (sy ? dess(e.sh, T, [15, 19, 5], res) + "<details open><summary class='mu'>Les ventes (colonnes A à M)</summary>" + dess(e.sh, null, zo) + '</details>' : dess(e.sh, T, zo, res)) + (T ? "<p class='mu xp'>" + (T.length > 1 ? 'Écris la formule de la case « ? » : elle est ensuite recopiée dans les cases grisées. ' : '') + 'Touche une cellule pour l’ajouter à ta formule. Le tableau se fait glisser sur le côté.</p>' : '');
+    h += "<div class='top'><span>Étape " + (z.i + 1) + ' / ' + ET.length + '</span><span>' + z.p.slice(0, z.i).reduce(function (a, b) { return a + b; }, 0) + " points</span></div><div class='bar'><i style='width:" + (z.i + 1) * 10 + "%'></i></div><div class='xlg'><div class='xlfi'>" + fiche(t[4], 0)
+      + "</div><div class='xlma'><div class='cd'><b>" + (z.i + 1) + '. ' + esc(t[0]) + '</b><p>' + t[1] + '</p>' + (sy ? dess(e.sh, T, [15, 19, 5], res) + "<details open><summary class='mu'>Les ventes (colonnes A à M)</summary>" + dess(e.sh, null, zo) + '</details>' : dess(e.sh, T, zo, res)) + (T ? "<p class='mu xp'>" + (T.length > 1 ? 'Écris la formule de la case « ? » : elle est ensuite recopiée dans les cases grisées. ' : '') + 'Touche une cellule pour l’ajouter à ta formule. Le tableau se fait glisser sur le côté.</p>' : '');
     e.f.forEach(function (f, i) {
       var k = e.r ? ['', 'sko', 'sok'][e.r[i]] : ''; if (f.t === 'x') { h += xlCase(f, i, e, k); if (e.st === 2) h += "<p class='atrep'>Réponse : " + K(f.a) + '</p>'; return; }
       h += "<div class='stf " + k + "'><span>" + esc(f.l) + "</span><select class='sti' id='at" + i + "' aria-label='" + esc(f.l) + "'" + (e.st ? ' disabled' : '') + " onchange='xlexIn(" + i + ",this.value)'><option value=''>Choisir</option>" + f.o.map(function (o, j) { return "<option value='" + j + "'" + (String(e.v[i]) === String(j) ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></div>'; if (e.st === 2) h += "<p class='atrep'>Réponse : <b>" + esc(f.a) + '</b></p>';
@@ -330,13 +342,14 @@
     h += '</div>';
     if (e.st) h += "<div id='xlr' class='cd " + (e.st === 1 ? 'g' : '') + "'><b>" + (e.st === 1 ? '✅ Étape réussie : ' + z.p[z.i] + ' point' + (z.p[z.i] > 1 ? 's' : '') : 'Réponse affichée : 0 point') + '</b>' + (T ? "<p class='mu'>Une formule possible :</p>" + K(t[3]) : '') + "</div><button class='btn' onclick='xlexSuite()'>" + (z.i === ET.length - 1 ? 'Voir mon tableau de bord' : 'Étape suivante →') + '</button>';
     else h += (e.r ? "<div id='xlr' class='cd b'><b>❌ Pas encore. Corrige et réessaie.</b></div>" : '') + "<div class='row'><button class='btn' onclick='xlexOk()'>Vérifier</button><button class='btn s' onclick='xlexVoir()'>Voir la réponse</button></div>";
-    return h + '</div>';
+    return h + '</div></div></div>';
   };
 
   var st = document.createElement('style');
   st.textContent = '.xls table{min-width:0;font-size:13px}.xls th,.xls td{padding:5px 8px;white-space:nowrap}.xls th{color:var(--mu);font-weight:500;font-size:12px}.xls tr>th:first-child{position:sticky;left:0;z-index:1}.xls td{cursor:pointer;text-align:left}.xls td.n{text-align:right}.xls td.xh{font-weight:600}.xls td.xq{outline:2px solid var(--ac);outline-offset:-2px;font-weight:700;text-align:center}.xls td.xq2{background:var(--bg)}'
     + '.xf{display:block;overflow-x:auto;white-space:pre;font:600 14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:8px 10px;margin:6px 0;border-radius:8px;background:var(--bg);border:1px solid var(--bd)}.atrep code{font-weight:700;word-break:break-word;text-align:left}'
     + '.xlk{margin:12px 0;text-align:left}.xlk label{display:block;font-weight:600;margin-bottom:4px}.xlk .xli{width:100%;box-sizing:border-box;text-align:left;font:16px ui-monospace,Menlo,Consolas,monospace}.xlk.sok .xli{border-color:var(--ok)}.xlk.sko .xli{border-color:var(--ko)}.xt{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0}.xt button{min-height:40px;padding:0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:600 17px ui-monospace,Menlo,Consolas,monospace}.xe{margin:2px 0}.xo{font-size:14px;line-height:1.7}.xo span{margin-right:12px;white-space:nowrap}.xo i{color:var(--mu)}.xer{color:var(--ko)}.xm{margin:6px 0 0;font-size:14px;line-height:1.5}.xp{font-size:13px}.xb{border-left:3px solid var(--ko);padding-left:10px;margin:8px 0}'
+    + '.xlv{display:inline-block;max-width:190px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;font:600 12px ui-monospace,Menlo,Consolas,monospace}.xe i{font-family:Georgia,serif}@media(min-width:900px){#app:has(.xlg){max-width:1240px}body:has(.xlg) .mnb{right:max(12px,calc(50vw - 608px))}body:has(.xlg) .pr-nav{max-width:1240px}.xlg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 18px;align-items:start}.xlfi{grid-column:2;grid-row:1;position:sticky;top:12px;max-height:calc(100vh - 110px);overflow-y:auto}.xlma{grid-column:1;grid-row:1;min-width:0}.xlg .xls table{font-size:15px}.xlg .xls th,.xlg .xls td{padding:6px 14px}.xlv{max-width:420px}}@media(hover:hover) and (pointer:fine){.xt{display:none}}'
     + '.xkp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.xkp div{border:1px solid var(--bd);border-radius:10px;padding:8px 10px}.xkp span{display:block;font-size:13px;color:var(--mu)}.xbr{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;margin-bottom:12px}.xbr i{height:14px;border-radius:4px;background:var(--ac);display:block}';
   document.head.appendChild(st);
 })();

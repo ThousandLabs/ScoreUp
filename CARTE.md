@@ -20,6 +20,7 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 | Nouvelle interface, mises à jour au choix | `nouvelle-interface.js` › `updCheck` |
 | Ateliers (moteur, générateurs, laboratoire HTML, rédaction) | `ateliers.js` › `AT.push`, `V.atl`, `V.lab`, `V.redac` |
 | Atelier Excel : exercices, fiches, examen guidé | `atelier-excel.js` › `REF`…`RX` (exercices), `FI` (fiches), `NV` (niveaux), `juge` (correction), `V.xlex` (examen) |
+| Excel : « Insérer une fonction », aide à la frappe, souris et clavier | `excel-saisie.js` › `D` (fonctions et arguments), `xfOuvre`, `aide` |
 | Calcul des formules Excel en français | `excel-calcul.js` › `FN` (fonctions connues), `lex`, `lireF` |
 | Catalogue, examen blanc, annonce de version | `catalogue.js` › `V.cata`, `V.blanc`, `RB`, `WN` |
 | Textes des 57 séries du catalogue | `catalogue-series.js` (une ligne par question : `question|bonne|autre|autre|autre|explication`) |
@@ -47,7 +48,7 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 
 ## Pièges connus
 
-- Ordre de chargement : `ateliers.js`, `excel-calcul.js`, `atelier-excel.js`, `nouvelle-interface.js`, `catalogue.js`, `aide.js`. Tout nouveau fichier doit entrer dans `ASSETS` (`sw.js`).
+- Ordre de chargement : `ateliers.js`, `excel-calcul.js`, `atelier-excel.js`, `excel-saisie.js`, `nouvelle-interface.js`, `catalogue.js`, `aide.js`. Tout nouveau fichier doit entrer dans `ASSETS` (`sw.js`).
 - `load()` garde tous les champs de `DB` : ne pas revenir à une liste fermée, sinon la progression des ateliers s’efface au redémarrage.
 - Atelier Excel : une formule est jugée sur 9 feuilles tirées au hasard. Toute feuille fabriquée (`mk`) doit garder la même forme et contenir le cas limite (égalité avec le seuil).
 - Une bonne réponse nettement plus longue que les autres se devine : équilibrer les choix.
