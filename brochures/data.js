@@ -20,7 +20,7 @@ module.exports = [
     { i: 'cards', t: 'Motivation au quotidien', d: 'Flamme de série animée façon jeu, XP, niveaux, badges, combo, objectif du jour et joker. Chaque animation se désactive. Flashcards incluses.' },
     { i: 'target', t: 'Outils de révision au choix', d: 'Lecture à voix haute, minuteur de sessions, « j’ai deviné », réponse d’abord, temps par question, fiche d’erreurs en PDF. Chacun s’active ou se désactive.' },
     { i: 'receipt', t: 'Comptabilité et statistiques', d: 'Écritures au journal en 3 niveaux, cycle comptable du bilan d’ouverture au bilan de clôture, et tableaux de statistique à remplir.' },
-    { i: 'flask', t: 'Des ateliers pour chaque école', n: 1, d: 'Exercices renouvelés et corrigés : formules Excel avec fiches méthode et examen guidé, algorithmes, SQL, adresses IP, HTML et CSS, cas pratiques de droit, calculs de gestion, logistique, RH, marketing digital…' },
+    { i: 'flask', t: 'Des ateliers pour chaque école', n: 1, d: 'Exercices renouvelés et corrigés : Excel (fiches, examen guidé, feuille libre), algorithmes, SQL, adresses IP, HTML et CSS, cas pratiques de droit, calculs de gestion, logistique, RH, marketing digital…' },
     { i: 'list', t: 'Examen blanc et aide simple', n: 1, d: 'Compose un examen à partir de plusieurs séries. Réglages rangés par rubrique, aide avec recherche et explication sur chaque page.' }
   ],
   steps3Title: 'Réviser avec ScoreUp, en 3 étapes',

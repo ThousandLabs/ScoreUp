@@ -67,7 +67,7 @@
   var SUJ = [
     ['deb', 'Bien démarrer', '📘', /^(vidéo de démo|à quoi|pour démarrer|catalogue|ma filière|mon école|séries d.exemple)/i],
     ['rev', 'Réviser', '🎯', /^(les modes|pendant les qcm|examen blanc|exercices et réponses|reprendre|révision|note sur 20|annales|rechercher|outils de révision|sur ordinateur)/i],
-    ['atl', 'Ateliers et calculs', '🧮', /^(ateliers?|calculatrice|cycle|écritures|comptabilité)/i],
+    ['atl', 'Ateliers et calculs', '🧮', /^(ateliers?|feuille libre|calculatrice|cycle|écritures|comptabilité)/i],
     ['ser', 'Mes séries', '📚', /^(mes matières|import|partager une série|mode édition|questions douteuses|vérifier|fiabilité)/i],
     ['mot', 'Progrès et motivation', '🏆', /^(xp|série de jours|objectif|résultat|bilan|partager un badge|maîtrise|mes examens|points faibles|défier)/i],
     ['app', 'Téléphone, licence et sauvegarde', '📱', /^(?!nouveautés)/i],
@@ -135,7 +135,7 @@
   };
 
   /* ---------- « ? » : l'aide de la page, sans la quitter ---------- */
-  var AP = { ateliers: /^ateliers$/i, atl: /^ateliers$/i, xlex: /^atelier excel$/i, lab: /^ateliers$/i, redac: /^ateliers$/i, cata: /^catalogue$/i, filiere: /^ma filière$/i, blanc: /^examen blanc$/i, stat: /^atelier statistique$/i, cyc: /^cycle comptable$/i, cybo: /^cycle comptable$/i, cybc: /^cycle comptable$/i, cycr: /^cycle comptable$/i, cybl: /^cycle comptable$/i, cygl: /^cycle comptable$/i, jour: /^écritures au journal$/i, imp: /^import$/i, ann: /^annales$/i, stats: /^maîtrise et calendrier$/i, bdg: /^xp, niveaux et badges$/i, goals: /^mes examens$/i, cats: /^mes matières$/i, find: /^rechercher$/i, bk: /^tes séries peuvent/i, set: /^les modes$/i, themes: /^nouvelle interface/i };
+  var AP = { ateliers: /^ateliers$/i, atl: /^ateliers$/i, xlex: /^atelier excel$/i, xlsf: /^feuille libre$/i, lab: /^ateliers$/i, redac: /^ateliers$/i, cata: /^catalogue$/i, filiere: /^ma filière$/i, blanc: /^examen blanc$/i, stat: /^atelier statistique$/i, cyc: /^cycle comptable$/i, cybo: /^cycle comptable$/i, cybc: /^cycle comptable$/i, cycr: /^cycle comptable$/i, cybl: /^cycle comptable$/i, cygl: /^cycle comptable$/i, jour: /^écritures au journal$/i, imp: /^import$/i, ann: /^annales$/i, stats: /^maîtrise et calendrier$/i, bdg: /^xp, niveaux et badges$/i, goals: /^mes examens$/i, cats: /^mes matières$/i, find: /^rechercher$/i, bk: /^tes séries peuvent/i, set: /^les modes$/i, themes: /^nouvelle interface/i };
   window.aideP = function () { var r = AP[view], a = r && articles().filter(function (x) { return r.test(x.t); })[0]; if (!a) { go('info'); return; } suOpen("<h3 style='margin-top:0'>" + esc(a.t) + '</h3>' + a.h + "<button class='btn s' onclick='suClose();go(\"info\")'>Toute l’aide</button>"); };
   var R1 = window.R;
   window.R = function (k) { R1(k); try { var h = AP[view] && document.querySelector('#app h1'); if (h && !h.querySelector('.aqb')) h.insertAdjacentHTML('beforeend', "<button type='button' class='aqb' aria-label='Aide sur cette page' onclick='aideP()'>?</button>"); } catch (e) { } };

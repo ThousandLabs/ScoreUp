@@ -411,7 +411,7 @@
 
     /* ---------- Barre d'onglets, thème, nouveaux thèmes, raccourcis ---------- */
     var TABS = [['home', 'home', 'Accueil'], ['ann', 'doc', 'Annales'], ['ateliers', 'bolt', 'Ateliers'], ['imp', 'plus', 'Ajouter'], ['prof', 'user', 'Profil']];
-    var GROUP = { ateliers: 'ateliers', filiere: 'prof', atl: 'ateliers', xlex: 'ateliers', lab: 'ateliers', redac: 'ateliers', stat: 'ateliers', cyc: 'ateliers', cata: 'imp', blanc: 'home', jour: 'ateliers', fiche: 'home', home: 'home', mat: 'home', arc: 'home', find: 'home', set: 'home', ann: 'ann', ast: 'ann', imp: 'imp', exp: 'imp', prof: 'prof', themes: 'prof', stats: 'prof', bdg: 'prof', hist: 'prof', fav: 'prof', goals: 'prof', cats: 'prof', bk: 'prof', reg: 'prof', help: 'prof', info: 'prof', ecole: 'prof' };
+    var GROUP = { ateliers: 'ateliers', filiere: 'prof', atl: 'ateliers', xlex: 'ateliers', xlsf: 'ateliers', lab: 'ateliers', redac: 'ateliers', stat: 'ateliers', cyc: 'ateliers', cata: 'imp', blanc: 'home', jour: 'ateliers', fiche: 'home', home: 'home', mat: 'home', arc: 'home', find: 'home', set: 'home', ann: 'ann', ast: 'ann', imp: 'imp', exp: 'imp', prof: 'prof', themes: 'prof', stats: 'prof', bdg: 'prof', hist: 'prof', fav: 'prof', goals: 'prof', cats: 'prof', bk: 'prof', reg: 'prof', help: 'prof', info: 'prof', ecole: 'prof' };
     function navHtml() {
       var a = GROUP[view];
       return "<nav class='pr-nav' aria-label='Navigation'>" + TABS.map(function (t) {

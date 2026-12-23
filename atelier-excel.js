@@ -260,7 +260,7 @@
       return "<div class='chips' role='group' aria-label='Niveau'>" + NV.map(function (x, i) { return "<button class='chip" + (x === n ? ' on' : '') + "' aria-pressed='" + (x === n) + "' onclick='atType(\"" + x[1][0] + "\")'>" + (i + 1) + '. ' + x[0] + '</button>'; }).join('') + "</div><div class='chips xth' role='group' aria-label='Thème'>" + n[1].map(function (t) { var y = TY.filter(function (z) { return z[0] === t; })[0]; return "<button class='chip" + (t === k ? ' on' : '') + "' aria-pressed='" + (t === k) + "' data-noic='1' onclick='atType(\"" + t + "\")'>" + esc(y[1]) + '</button>'; }).join('') + '</div>';
     },
     fiche: function (k) { return fiche(k, vus().indexOf(k) < 0); },
-    plus: function () { return "<button class='btn s' onclick='go(\"xlex\")'>📝 Examen guidé : un sujet complet, étape par étape</button>"; }
+    plus: function () { return "<button class='btn s' onclick='go(\"xlsf\")'>📊 Feuille libre : un vrai petit tableur pour s’entraîner</button><button class='btn s' onclick='go(\"xlex\")'>📝 Examen guidé : un sujet complet, étape par étape</button>"; }
   });
   /* la fiche s'ouvre d'elle-même tant que l'élève n'a pas corrigé un premier exercice du thème */
   var ck = window.atCheck, sw = window.atShow;

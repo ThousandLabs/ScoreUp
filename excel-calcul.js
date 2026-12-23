@@ -39,6 +39,7 @@ var XLC = (function () {
       r = s.slice(i);
       if ((g = r.match(/^\s+/))) { i += g[0].length; continue; }
       if (r[0] === '"') { g = r.match(/^"((?:[^"]|"")*)"/); if (!g) syn('Il manque un guillemet : un texte s’écrit entre deux guillemets, "comme ceci".'); T.push({ t: 's', v: g[1].replace(/""/g, '"') }); i += g[0].length; continue; }
+      if ((g = r.match(/^(?:'([^'!]+)'|([A-Za-zÀ-ÿ_][A-Za-zÀ-ÿ0-9_.]*))!/))) { T.push({ t: 'h', v: g[1] || g[2] }); i += g[0].length; continue; }
       if ((g = r.match(/^(\$?)([A-Za-z]{1,2})(\$?)(\d{1,5})(?![A-Za-z0-9_.(])/))) { if (g[4] === '0') syn('La ligne 0 n’existe pas : la première ligne est la 1.'); T.push({ t: 'r', c: nl(g[2].toUpperCase()), l: +g[4], ac: !!g[1], al: !!g[3] }); i += g[0].length; continue; }
       if ((g = r.match(/^(\$?)([A-Za-z]{1,2})\s*:\s*(\$?)([A-Za-z]{1,2})(?![A-Za-z0-9_.($])/))) { T.push({ t: 'k', a: nl(g[2].toUpperCase()), b: nl(g[4].toUpperCase()), aa: !!g[1], ab: !!g[3] }); i += g[0].length; continue; }
       if ((g = r.match(/^\d+(,\d+)?/))) {
@@ -73,6 +74,7 @@ var XLC = (function () {
       if (x.t === 'n' || x.t === 's' || x.t === 'b') return { k: 'v', v: x.v };
       if (x.t === 'r') { if (op(':')) { i++; var y = T[i++]; if (!y || y.t !== 'r') syn('Une plage s’écrit avec deux cellules : B2:B7.'); return { k: 'g', a: x, b: y }; } return { k: 'r', r: x }; }
       if (x.t === 'k') return { k: 'c', r: x };
+      if (x.t === 'h') { var z = at(); if ('rgc'.indexOf(z.k) < 0) syn('Après le nom d’une feuille et le !, il faut une cellule.'); return { k: 'h', n: x.v, a: z }; }
       if (x.t === 'f') {
         i++; var A = [], d = FN[x.v];
         if (op(')')) i++; else for (; ;) {
@@ -125,6 +127,7 @@ var XLC = (function () {
       case 'r': var p = pos(x.r, E); return val(E.f, p[0], p[1]);
       case 'g': var a = pos(x.a, E), b = pos(x.b, E); return zone(E.f, Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1]));
       case 'c': var c1 = x.r.a + (x.r.aa ? 0 : E.dc), c2 = x.r.b + (x.r.ab ? 0 : E.dc); if (c1 < 1 || c2 < 1) err('#REF!', 'La formule sort de la feuille.'); return zone(E.f, 1, Math.min(c1, c2), E.f.n || 60, Math.max(c1, c2));
+      case 'h': var fe = E.f.feuille && E.f.feuille(x.n); if (!fe) err('#REF!', 'La feuille « ' + x.n + ' » n’existe pas.'); return ev(x.a, { f: fe, dl: E.dl, dc: E.dc });
       case 'm': return map2(ev(x.a, E), 0, function (u) { return -num(u); });
       case 'p': return map2(ev(x.a, E), 0, function (u) { return num(u) / 100; });
       case 'b': return map2(ev(x.a, E), ev(x.b, E), function (u, v) { return calc2(x.o, u, v); });
@@ -132,7 +135,7 @@ var XLC = (function () {
     return FN[x.n][2](x.a, E);
   }
   function pos(r, E) { var l = r.l + (r.al ? 0 : E.dl), c = r.c + (r.ac ? 0 : E.dc); if (l < 1 || c < 1) err('#REF!', 'En recopiant, la formule sort de la feuille.'); return [l, c]; }
-  function val(f, l, c) { var v = f.c[lt(c) + l]; return v === undefined || v === '' ? null : v; }
+  function val(f, l, c) { var v = f.g ? f.g(lt(c) + l) : f.c[lt(c) + l]; return v === undefined || v === '' ? null : v; }
   function zone(f, l1, c1, l2, c2) { var R = [], i, j; for (i = l1; i <= l2; i++) { R.push([]); for (j = c1; j <= c2; j++) R[i - l1].push(val(f, i, j)); } return { T: R, z: [l1, c1, l2, c2] }; }
   function un1(v) { if (v && v.T) { if (v.T.length === 1 && v.T[0].length === 1) v = v.T[0][0]; else err('#VALEUR!', 'Ici, il faut une seule cellule, pas une plage entière.'); } if (v && v.er) throw v.er; return v; }
   function E1(x, E) { return un1(ev(x, E)); }
@@ -243,7 +246,7 @@ var XLC = (function () {
   function lance(ast, f, dl, dc) {
     try {
       var v = ev(ast, { f: f, dl: dl || 0, dc: dc || 0 });
-      if (v && v.T) { if (v.T.length === 1 && v.T[0].length === 1) v = v.T[0][0]; else return { er: '#VALEUR!', t: lig(v), m: 'Ta formule renvoie plusieurs cellules à la fois. Il faut un seul résultat.' }; }
+      if (v && v.T) { if (v.T.length === 1 && v.T[0].length === 1) v = v.T[0][0]; else return { er: '#VALEUR!', t: lig(v), T: v.T, m: 'Ta formule renvoie plusieurs cellules à la fois. Il faut un seul résultat.' }; }
       if (v && v.er) throw v.er;
       if (typeof v === 'number' && !isFinite(v)) err('#NOMBRE!', 'Le calcul donne un nombre impossible.');
       return { v: v === null ? 0 : v };
@@ -251,6 +254,7 @@ var XLC = (function () {
   }
   function lis(s) { try { return { a: lireF(s) }; } catch (e) { if (e instanceof XE) return { er: e.c, m: e.m, sy: e.sy }; throw e; } }
   return {
+    FN: FN, EN: EN, XE: XE, K: { ev: ev, E1: E1, plage: plage, lig: lig, nbs: nbs, num: num, txt: txt, bool: bool, err: err, arr: arr, trie: trie, som: som, moy: moy, cmp: cmp, rang: rang, lire: lire, crit: crit, zone: zone, map2: map2, T1: T1, pos: pos, tab: tab, dec: dec },
     lis: lis, lance: lance, ser: ser, dt: dt, dtx: dtx, lt: lt, nl: nl, plat: plat,
     calc: function (s, f, dl, dc) { var p = lis(s); return p.er ? p : lance(p.a, f, dl, dc); },
     noms: function (s) { var L = []; (function w(x) { if (!x || typeof x !== 'object') return; if (x.k === 'f') L.push([x.n, x.a.length]); [x.a, x.b].forEach(function (y) { Array.isArray(y) ? y.forEach(w) : w(y); }); })(s); return L; }

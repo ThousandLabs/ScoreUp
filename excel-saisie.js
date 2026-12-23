@@ -28,7 +28,13 @@
     'MOIS.DECALER': ['Date et heure', 'Avance ou recule une date de plusieurs mois.', ['Date_départ', 'La cellule de la date.'], ['Mois', 'Le nombre de mois à ajouter.']], 'FIN.MOIS': ['Date et heure', 'Donne le dernier jour d’un mois.', ['Date_départ', 'La cellule de la date.'], ['Mois', 'Le nombre de mois à ajouter, 0 pour le mois même.']], ANNEE: ['Date et heure', 'Extrait l’année d’une date.'].concat(DS), MOIS: ['Date et heure', 'Extrait le mois d’une date (1 à 12).'].concat(DS), JOUR: ['Date et heure', 'Extrait le jour d’une date.'].concat(DS),
     GAUCHE: ['Texte', 'Garde les premiers caractères.', T0, ['No_car', 'Le nombre de caractères.', 1]], DROITE: ['Texte', 'Garde les derniers caractères.', T0, ['No_car', 'Le nombre de caractères.', 1]], CONCATENER: ['Texte', 'Colle plusieurs textes ensemble.', ['Texte1', 'Le premier texte.'], ['Texte2', 'Le deuxième texte.', 1], ['Texte3', 'Le troisième texte.', 1]]
   };
-  var CA = ['Logique', 'Recherche et référence', 'Maths et trigonométrie', 'Statistiques', 'Date et heure', 'Texte'];
+  var CA = ['Logique', 'Recherche et référence', 'Maths et trigonométrie', 'Statistiques', 'Date et heure', 'Texte', 'Financier', 'Information'];
+  /* les autres fonctions connues du calculateur, d'après leur modèle « NOM(arg;[facultatif]) » */
+  var AU = { 'NB.VIDE': [3, 'Compte les cellules vides.'], 'ARRONDI.SUP': [2, 'Arrondit toujours vers le haut.'], 'ARRONDI.INF': [2, 'Arrondit toujours vers le bas.'], ABS: [2, 'Enlève le signe moins.'], ENT: [2, 'Garde la partie entière.'], 'SI.CONDITIONS': [0, 'Teste plusieurs conditions à la suite, sans SI imbriqués.'], 'MOYENNE.SI.ENS': [3, 'Moyenne avec plusieurs conditions.'], 'MAX.SI.ENS': [3, 'Plus grande valeur avec conditions.'], 'MIN.SI.ENS': [3, 'Plus petite valeur avec conditions.'], RECHERCHEH: [1, 'Comme RECHERCHEV, mais dans la première ligne.'], EQUIVX: [1, 'Version récente d’EQUIV, exacte par défaut.'], DATE: [4, 'Construit une date.'], DATEDIF: [4, 'Durée entre deux dates, en "y", "m" ou "d". Excel ne la propose pas dans sa liste, mais elle marche si on la tape.'], STXT: [5, 'Extrait une partie d’un texte.'], NBCAR: [5, 'Compte les caractères.'], MAJUSCULE: [5, 'Met en majuscules.'], MINUSCULE: [5, 'Met en minuscules.'], SUPPRESPACE: [5, 'Enlève les espaces en trop.'], CONCAT: [5, 'Colle des textes ou une plage.'], RANG: [3, 'Classement d’un nombre dans une liste.'], 'PETITE.VALEUR': [3, 'Donne la 1re, 2e, 3e… plus petite valeur.'] };
+  Object.keys(XLC.FN).sort().forEach(function (n) {
+    if (D[n]) return; var f = XLC.FN[n], a = AU[n], g = (f[3] || '').match(/\(([\s\S]*)\)$/); if (!a && !f[5]) return;
+    D[n] = [a ? CA[a[0]] : f[4], a ? a[1] : f[5]].concat((g && g[1] ? g[1].split(';') : []).map(function (x, i) { var o = /^\[/.test(x); x = x.replace(/[\[\]"]/g, ''); return [x.charAt(0).toUpperCase() + x.slice(1).replace(/ /g, '_'), 'Une valeur, une cellule ou une plage.', o || i >= f[0] ? 1 : 0, /critère\d*$/.test(x) ? 1 : 0]; }));
+  });
   function args(n) { return D[n].slice(2); }
   var FX = null;
   function boite(i) { return document.getElementById('xf' + i); }
@@ -36,6 +42,7 @@
 
   /* ---------- 1. Insérer une fonction ---------- */
   window.xfOuvre = function (i) { if (FX && FX.i === i && boite(i).innerHTML) { xfFerme(); return; } if (FX) xfFerme(); var x = document.getElementById('at' + i), p = x.selectionStart == null ? x.value.length : x.selectionStart; FX = { i: i, p: p, c: 'Logique', q: '' }; liste(); };
+  window.xfOn = function () { return !!(FX && FX.n); };
   window.xfFerme = function () { var b = FX && boite(FX.i); if (b) b.innerHTML = ''; var i = FX && FX.i; FX = null; if (i != null) FOCX(i); };
   function noms() { var q = XLC.plat(FX.q).trim().toLowerCase(); return Object.keys(D).filter(function (n) { return q ? (n + ' ' + XLC.plat(D[n][1])).toLowerCase().indexOf(q) >= 0 : D[n][0] === FX.c; }); }
   function lignes() { var L = noms(); return L.length ? L.map(function (n) { return "<button type='button' class='xfl' data-noic='1' onclick='xfPrend(\"" + n + "\")'><b>" + n + '</b><span>' + esc(D[n][1]) + '</span></button>'; }).join('') : "<p class='mu'>Aucune fonction trouvée.</p>"; }
@@ -48,7 +55,7 @@
     FX.n = n; FX.v = args(n).map(function () { return ''; });
     boite(FX.i).innerHTML = "<div class='xfb' role='dialog' aria-label='Arguments de la fonction'><div class='xfh'><b data-noic='1'>" + n + "</b><button type='button' class='back' onclick='xfRet()'>← Autres fonctions</button></div><p class='xp'>" + esc(D[n][1]) + '</p>' + args(n).map(function (a, k) { return "<div class='xfa'><label for='xa" + k + "' data-noic='1'>" + (a[2] ? a[0] : '<b>' + a[0] + '</b>') + "</label><input class='sti xli xag' type='text' id='xa" + k + "' autocapitalize='off' autocorrect='off' autocomplete='off' spellcheck='false' onfocus='xlF(this);xfD(" + k + ")' oninput='xfV(" + k + ",this.value)' onblur='xfN(" + k + ",this)' onkeydown='if(event.key===\"Enter\"){event.preventDefault();xfOk()}'><span id='xv" + k + "' data-noic='1'></span></div>"; }).join('')
       + "<p class='xp' id='xfd'></p><p class='xp'>Résultat : <b id='xfr' data-noic='1'></b></p><div class='row'><button type='button' class='btn' onclick='xfOk()'>OK</button><button type='button' class='btn s' onclick='xfFerme()'>Annuler</button></div><p class='mu xp'>Les noms en gras sont obligatoires, comme dans Excel.</p></div>";
-    apercu(); document.getElementById('xa0').focus({ preventScroll: true });
+    apercu(); var x0 = document.getElementById('xa0'); if (x0) x0.focus({ preventScroll: true });
   };
   window.xfRet = function () { FX.n = null; liste(); };
   window.xfD = function (k) { var a = args(FX.n)[k], d = document.getElementById('xfd'); if (d) d.innerHTML = '<b>' + a[0] + '</b> : ' + esc(a[1]) + (a[2] ? ' Facultatif.' : ''); };
