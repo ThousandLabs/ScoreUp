@@ -9,6 +9,7 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 | Accueil et annonces de nouveautés | `index.html` › `home:function`, drapeaux `DB.nvNN` |
 | Guide intégré | `index.html` › `Activation et essai gratuit` et les cartes voisines |
 | Traduction anglaise | `index.html` › dictionnaire `"Garde ScoreUp":` (texte français : texte anglais, `{}` pour une partie variable) |
+| Bouton Retour, écran précédent et défilement | `index.html` › `hProf`, `hSync`, `popstate` ; `aide.js` › `PILE`, `retour`, `PASSE` |
 | Codes d'activation | `index.html` › `licParse`, `chkCode`, `chkVie`, `unlock`, `suScan` |
 | Essai de 5 jours | `index.html` › `trialStart`, `trialState`, `trialBanner` |
 | Offre Examens et accès découverte | `index.html` › `EXAM`, `DEC`, `exCheck`, `exStop`, `exBanner`, `codeNon`, `decPaye` |

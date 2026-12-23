@@ -153,9 +153,51 @@
   window.retourRub = function () {
     if (view === 'reg' && tmp.rg) { rgG(''); return true; }
     if (view === 'info' && tmp.gt) { gdT(''); return true; }
-    if (view === 'help') { go('info'); return true; }
     return false;
   };
+
+  /* ---------- Retour à l'écran précédent, à la même hauteur ----------
+     PILE : écrans traversés depuis l'accueil (vue, élément, défilement, blocs ouverts). Une séance (PASSE) n'y entre pas :
+     en sortir ramène à l'écran d'où elle a été lancée. Ouvrir un écran déjà dans la pile y revient. */
+  window.PILE = [];
+  var PASSE = /^(quiz|exq|anq|flash|res)$/, SOUS = ['rg', 'rgq', 'gt', 'gq', 'ho', 'f', 'fq', 'ct', 'eb', 'ato'], ici = { v: view, c: cur }, geste = '', vient = null;
+  try { history.scrollRestoration = 'manual'; } catch (e) { }
+  function blocs() { return [].slice.call(document.querySelectorAll('#app details')); }
+  function photo() { var t = {}; SOUS.forEach(function (k) { t[k] = tmp[k]; }); return { v: ici.v, c: ici.c, y: window.scrollY, d: blocs().map(function (x) { return x.open; }), t: t }; }
+  function existe(e) { return !/^(set|ast|exp|edq)$/.test(e.v) || !!gs(e.c); }
+  function dernier() { while (PILE.length && !existe(PILE[PILE.length - 1])) PILE.pop(); return PILE.pop() || { v: 'home', c: null, y: 0, d: [], t: {} }; }
+  function remet(e) {
+    var D = blocs(); if (e.d.length === D.length) D.forEach(function (x, i) { x.open = e.d[i]; });
+    /* un écran qui finit de se charger peut être trop court au premier essai */
+    var stop = false, fin = function () { stop = true; }; ['touchstart', 'wheel', 'keydown'].forEach(function (n) { window.addEventListener(n, fin, { once: true, passive: true }); });
+    [0, 60, 250].forEach(function (ms) { var f = function () { if (!stop && ici.v === e.v && ici.c === e.c) window.scrollTo(0, e.y); }; if (ms) setTimeout(f, ms); else f(); });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    geste = t.closest('.pr-nav,#mnov') ? 'menu' : t.closest('.back,.pr-bk') ? 'retour' : '';
+    if (geste) setTimeout(function () { geste = ''; }, 0);
+  }, true);
+  window.retour = function () { vient = dernier(); view = vient.v; cur = vient.c; tmp.cf = 0; R(); };
+  var R2 = window.R;
+  window.R = function (k) {
+    if (view !== ici.v || cur !== ici.c) {
+      var e = vient, g = geste, seance = SESS && PASSE.test(ici.v); geste = '';
+      if (!e && g === 'retour' && view === 'home') { e = dernier(); view = e.v; cur = e.c; }
+      if (!e) {
+        for (var i = PILE.length - 1; i >= 0; i--) if (PILE[i].v === view && PILE[i].c === cur) { e = PILE[i]; PILE.length = i; break; }
+        if (e && (g === 'menu' || (view === 'home' && tmp.note))) e = null;
+        else if (!e && view !== 'home' && g !== 'retour' && view !== ici.v && !PASSE.test(ici.v)) { if (g === 'menu' && document.querySelector('.pr-nav')) PILE.length = Math.min(PILE.length, 1); if (!(g === 'menu' && PILE.length && document.querySelector('.pr-nav'))) PILE.push(photo()); }
+      }
+      if (view === 'home') PILE.length = 0;
+      if (e) SOUS.forEach(function (x) { if (e.t[x] !== undefined) tmp[x] = e.t[x]; });
+      vient = null; ici = { v: view, c: cur };
+      R2(e ? true : k); ici = { v: view, c: cur };
+      if (e) { remet(e); if (seance && view !== 'home') suToast('Séance gardée : reprends-la depuis l’accueil.'); }
+      return;
+    }
+    vient = null; R2(k); ici = { v: view, c: cur };
+  };
+
   MNI.forEach(function (m, i) { if (m && m[0] === 'info') m[2] = 'Aide et guide'; }); for (var i = MNI.length - 1; i >= 0; i--) if (MNI[i] && MNI[i][0] === 'help') MNI.splice(i, 1);
   try { if (document.getElementById('app').innerHTML) R(true); } catch (e) { }
 })();
