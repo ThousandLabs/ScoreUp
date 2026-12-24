@@ -63,4 +63,4 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 - `proto/` ne contient plus qu'une page qui renvoie vers ScoreUp : ne pas y remettre l'appli.
 - ScoreUp tutoie.
 
-`.github/verifier.mjs` contrôle la page à chaque envoi. Publication : GitHub Pages depuis `main`.
+`.github/verifier.mjs` contrôle la page à chaque envoi. Publication : GitHub Pages depuis `main`. Copie de secours : https://thousandlabs.pages.dev/ScoreUp/ (Cloudflare), refaite toute seule quelques minutes après chaque envoi sur `main` par le programme « miroir » du compte Cloudflare.

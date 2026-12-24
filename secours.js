@@ -12,7 +12,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var SEC = '';
+  var SEC = 'https://thousandlabs.pages.dev/ScoreUp/';
   var TAG = '#secours=', MAX = 1000000, DUREE = 15 * 60000;
   var ICI = SEC && location.href.indexOf(SEC) === 0, AUTRE = ICI ? APPURL : SEC;
   /* Clés reprises : tout ce qui n'est pas ici (séance en cours, feuille libre) reste sur l'ancien site */
