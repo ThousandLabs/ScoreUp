@@ -58,6 +58,8 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 - Ne jamais renommer les clés `qcm_*` : données et licences des utilisateurs.
 - Une ancienne version reste servie tant que l'utilisateur n'a pas accepté la mise à jour. Sur l'écran d'activation, c'est `AIDE` (`sw.js`) qui la propose.
 - Plusieurs applis Thousand Labs partagent le même domaine : ne toucher qu'aux caches `scoreup-v*`.
+- Toute nouvelle clé de `DB` à conserver doit être reprise dans `cleanPlus` (`index.html`), sinon elle se perd à la restauration d'une sauvegarde.
+- `proto/` ne contient plus qu'une page qui renvoie vers ScoreUp : ne pas y remettre l'appli.
 - ScoreUp tutoie.
 
 `.github/verifier.mjs` contrôle la page à chaque envoi. Publication : GitHub Pages depuis `main`.
