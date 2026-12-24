@@ -102,7 +102,7 @@
     var s = x.value, p = XLC.lis(s); if (p.er) { o.innerHTML = "<b class='xer'>" + esc(p.er) + '</b> ' + esc(p.m); return; }
     var L = cells(f).map(function (c) { var r = XLC.lance(p.a, f.sh, c[1], c[2]); return [c[0], r]; }), k = L.filter(function (z) { return z[1].er; })[0];
     montre(f, function (c, k) { var r = L[k][1]; return r.er ? "<span class='xer'>" + esc(r.er) + '</span>' : aff(r.v, fmt(f.sh, c[0])); });
-    o.innerHTML = L.slice(0, 6).map(function (z) { return '<span>' + z[0] + ' : <b' + (z[1].er ? " class='xer'" : '') + '>' + (z[1].er ? esc(z[1].er) : aff(z[1].v, fmt(f.sh, z[0])) || '(vide)') + '</b></span>'; }).join('') + (k ? '<br>' + esc(k[1].m) : "<br><i>Ce que donnerait ta formule. Compare avec le tableau avant de corriger.</i>");
+    o.innerHTML = L.slice(0, 6).map(function (z) { return '<span>' + z[0] + ' : <b' + (z[1].er ? " class='xer'" : '') + '>' + (z[1].er ? esc(z[1].er) : aff(z[1].v, fmt(f.sh, z[0])) || '(vide)') + '</b></span>'; }).join(' ') + (k ? '<br>' + esc(k[1].m) : "<br><i>Ce que donnerait ta formule. Compare avec le tableau avant de corriger.</i>");
   };
   window.xlQui = function () { return route0() === 'xlex' ? EXF : atCur(); };
   function route0() { return document.querySelector('[data-xlex]') ? 'xlex' : 'atl'; }
