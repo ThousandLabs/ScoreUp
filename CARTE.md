@@ -30,6 +30,7 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 | Question « Quelle est ta filière ? », filière saisie à la main | `catalogue.js` › `V.filiere`, `MOTS`, `filProche` |
 | Réglages (six rubriques), aide par sujets, bouton « ? » | `aide.js` › `RB`, `SUJ`, `AP` ; les textes restent dans `V.reg`, `V.info`, `V.help` |
 | Écoles et filières | `index.html` › `SCHOOLS`, complétées par `PLUS` et `LIC` (licences du site de l’ISM, en tête) dans `catalogue.js` ; séries proches dans `PROCHE`, ateliers dans `FA` |
+| Site de secours (copie chez un autre hébergeur, transfert des données et de la licence) | `secours.js` › `SEC` (adresse ; vide = carte masquée), `CLES` (clés reprises), `secGo`, `pose` |
 | Calculatrice flottante | `calculatrice.js` |
 | Hors ligne et versions | `sw.js` › `CACHE`, `AIDE` |
 | Séries par code de 4 caractères | `series/` |
@@ -50,7 +51,7 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 
 ## Pièges connus
 
-- Ordre de chargement : `ateliers.js`, `excel-calcul.js`, `atelier-excel.js`, `excel-fonctions.js` (juste après `excel-calcul.js`), `excel-saisie.js`, `feuille-excel.js`, `nouvelle-interface.js`, `catalogue.js`, `aide.js`. Tout nouveau fichier doit entrer dans `ASSETS` (`sw.js`).
+- Ordre de chargement : `ateliers.js`, `excel-calcul.js`, `atelier-excel.js`, `excel-fonctions.js` (juste après `excel-calcul.js`), `excel-saisie.js`, `feuille-excel.js`, `nouvelle-interface.js`, `catalogue.js`, `secours.js`, `aide.js`. Tout nouveau fichier doit entrer dans `ASSETS` (`sw.js`).
 - `load()` garde tous les champs de `DB` : ne pas revenir à une liste fermée, sinon la progression des ateliers s’efface au redémarrage.
 - Atelier Excel : une formule est jugée sur 9 feuilles tirées au hasard. Toute feuille fabriquée (`mk`) doit garder la même forme et contenir le cas limite (égalité avec le seuil).
 - Une bonne réponse nettement plus longue que les autres se devine : équilibrer les choix.

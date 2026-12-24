@@ -26,7 +26,7 @@
     ['pro', 'Mon profil', '🎓', /prénom|école|langue/i, function () { var p = atProf(), s = mySchool(); return [myName(), p ? p.n : s ? s.nom : ''].filter(Boolean).join(' · ') || 'Prénom, école, filière, langue'; }],
     ['rev', 'Révision', '🎯', /outils de révision|objectif|édition|série de jours/i, function () { var o = OPT(), n = RVK.filter(function (k) { return o[k[0]] || (k[0] === 'atl' && o.atl !== 0); }).length; return 'Objectif : ' + GM().gl + ' questions par jour · ' + n + ' outil' + (n > 1 ? 's' : '') + ' actif' + (n > 1 ? 's' : ''); }],
     ['aff', 'Affichage', '🎨', /interface|apparence|accueil|confort/i, function () { return 'Taille du texte, mode sombre, interface'; }],
-    ['don', 'Données et installation', '💾', /données|zone sensible|version|installer/i, function () { return DB.sets.length + ' série' + (DB.sets.length > 1 ? 's' : '') + ' · sauvegarde, installation, version'; }],
+    ['don', 'Données et installation', '💾', /données|zone sensible|version|installer|secours/i, function () { return DB.sets.length + ' série' + (DB.sets.length > 1 ? 's' : '') + ' · sauvegarde, installation, version'; }],
     ['lic', 'Licence', '🔑', /licence/i, function () { return ACT ? 'ScoreUp est activé' : 'Activer ScoreUp, voir ton essai'; }],
     ['aid', 'Aide et contact', '💬', /./, function () { return 'Guide, WhatsApp, inviter un camarade'; }]
   ];
