@@ -36,6 +36,7 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 | Séries par code de 4 caractères | `series/` |
 | Vidéo de démonstration | `video/demo.mp4` (hors cache) ; `aide.js` › `demo`, `demoLi` (la taille affichée est aussi dans le dictionnaire de `catalogue.js`) ; à refilmer si l’interface change beaucoup |
 | Brochure | `brochures/data.js`, `brochures/build.js` |
+| Licence en ligne (réactivation par le code, un appareil à la fois, serveur Cloudflare `licences`) | `tl-licence.js` (identique dans les 5 applis web) ; branchement : `index.html` › `suChk`, `TLC.sync`, `TLC.revoke` |
 
 ## À chaque changement visible
 
@@ -50,6 +51,7 @@ Site : https://thousandlabs.github.io/ScoreUp/ — Dépôt : https://github.com/
 - Un accès découverte ne doit jamais donner ce tarif, ni compter comme un achat dans les statistiques.
 
 ## Pièges connus
+- Licence en ligne : ne jamais changer le préfixe `TL-LIC/v1|` ni les noms d'appli (`scoreup`, `grandline`, `budget`, `nexus`, `power`) dans `tl-licence.js` : les licences déjà enregistrées seraient perdues. Le serveur ne reçoit qu'une empreinte du code et l'identifiant aléatoire de l'appareil.
 
 - Ordre de chargement : `ateliers.js`, `excel-calcul.js`, `atelier-excel.js`, `excel-fonctions.js` (juste après `excel-calcul.js`), `excel-saisie.js`, `feuille-excel.js`, `nouvelle-interface.js`, `catalogue.js`, `secours.js`, `aide.js`. Tout nouveau fichier doit entrer dans `ASSETS` (`sw.js`).
 - `load()` garde tous les champs de `DB` : ne pas revenir à une liste fermée, sinon la progression des ateliers s’efface au redémarrage.
